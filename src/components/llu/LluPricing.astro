@@ -55,7 +55,7 @@ const tiers = [
             <div>
               <a class="llu-btn llu-btn--wide" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{href.startsWith("http") ? CTA_LABEL : "Book your free fit call"}</a>
               <p class="llu-cap llu-mt-16">
-                <span class="llu-num">{t.seatsLeft} of {t.seatsTotal}</span> seats left.{offer.dealLive && <>{" "}{t.regular} plus HST from December 1.</>}
+                <span class="llu-num">{t.seatsLeft} of {t.seatsTotal}</span> seats left.{offer.dealLive && <>{" "}{t.regular} plus HST after Black Friday.</>}
               </p>
             </div>
           </div>
@@ -65,8 +65,8 @@ const tiers = [
 
     <div class="llu-ruled llu-ruled--3 llu-mt-48">
       <div>
-        <p class="llu-eyebrow">{offer.dealLive ? "The deadline" : "When we start"}</p>
-        <p class="llu-mt-8">{offer.dealLive ? `Black Friday pricing ends ${offer.dealEndsLong}. No extensions.` : `${offer.startDateLong}.`}</p>
+        <p class="llu-eyebrow">{offer.dealLive ? "The deadline" : "The program"}</p>
+        <p class="llu-mt-8">{offer.dealLive ? `Black Friday pricing ends ${offer.dealEndsLong}. No extensions.` : "Six live calls over 6 weeks."}</p>
       </div>
       <div>
         <p class="llu-eyebrow">Ways to pay</p>

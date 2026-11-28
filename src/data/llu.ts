@@ -47,7 +47,7 @@ export const offer = {
   promoLine: "20% off with code BLACKFRIDAY at checkout.",
   dealBarLong: "20% off with code BLACKFRIDAY. Group cohort $960 (regular $1,200). Ends Mon, Nov 30, 11:59 pm ET.",
   dealBarShort: "20% off until Nov 30",
-  regularFrom: "On December 1 they go back to $1,200 and $2,297.",
+  regularFrom: "After Black Friday they go back to $1,200 and $2,297.",
   group: {
     name: "Group cohort",
     price: dealLive ? "$960" : "$1,200",
@@ -61,7 +61,7 @@ export const offer = {
     forWho: "You want the room, the weekly call, the rebuild workshop and every tool.",
     includes: [
       "6 weeks in the Land and Level Up community",
-      "6 live group calls on Wednesdays (with a holiday break)",
+      "6 live group calls on Wednesdays",
       "Resume and LinkedIn rebuild workshop, with hot seats",
       "Every ClearCareer AI tool: 17 Claude skills and the 6-tool Career Suite, sent to you the day you join",
     ],
@@ -74,14 +74,14 @@ export const offer = {
     seatsTotal: 4,
     seatsLeft: 4, // hand-set
     mode: "Done with you + done for you",
-    modeLine: "I do the first drafts and the research for you. Then we finish it together, 1:1, before the holidays.",
+    modeLine: "I do the first drafts and the research for you. Then we finish it together, 1:1, by the end of week 2.",
     forWho: "You want all of that, plus me doing the heavy lifting with you.",
     includes: [
       "Everything in the group cohort",
       "Done for you: I draft your resume, LinkedIn headline and About section from your intake",
       "Done for you: your list of 50+ target companies and your first named hiring managers",
       "Done for you: your salary research report, with your anchor, target and walk-away numbers",
-      "Done with you: 2 to 3 hours 1:1 with me to polish it all, finished before the holidays",
+      "Done with you: 2 to 3 hours 1:1 with me to polish it all, finished by the end of week 2",
     ],
   },
   paying: "Pay in full by card. In Canada, you can also spread it out monthly with Klarna (up to 12 months). Klarna is for Canadian clients only, so from the US it's one payment by card.",
