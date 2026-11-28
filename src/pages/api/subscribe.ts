@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { buildBoldConversion, SITE_URL, DISCOVERY_CALL_URL } from '../../lib/email/index.js';
 import type { EmailData } from '../../lib/email/types.js';
-import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, CONSENT_VERSION } from '../../lib/consent.js';
+import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, ADVENT_CONSENT_TEXT, CONSENT_VERSION } from '../../lib/consent.js';
 import { LLU_PITCH } from '../../data/llu-pitch.js';
 
 export const prerender = false;
@@ -24,6 +24,7 @@ const LIST_IDS: Record<string, number> = {
   'linkedin-boolean': 3,
   'layoff-survival-kit': 3,
   'canadian-remote-companies': 3,
+  'advent-2026': 3,
 };
 
 // ── Testimonial Pool (rotated per lead magnet) ───────────────────────────
@@ -111,6 +112,8 @@ const LEAD_MAGNETS: Record<string, {
   playbook: string;
   webUrl: string;
   ctaGroup: string;
+  /** Button label in the delivery email. Defaults to "Read the Full Playbook". */
+  ctaText?: string;
   pdfUrl?: string;
   sheetUrl?: string;
   imageUrl?: string;
@@ -213,6 +216,13 @@ const LEAD_MAGNETS: Record<string, {
     webUrl: `${SITE_URL}/resources/canadian-remote-companies`,
     ctaGroup: 'company-lists',
   },
+  'advent-2026': {
+    subject: 'Your advent calendar is open',
+    playbook: 'The ClearCareer Advent Calendar: 24 Days of Small Career Wins',
+    webUrl: `${SITE_URL}/advent`,
+    ctaText: 'Open the Calendar',
+    ctaGroup: 'strategy',
+  },
 };
 
 // ── Email Sending ──────────────────────────────────────────────────────────
@@ -225,7 +235,7 @@ function buildEmailData(magnet: typeof LEAD_MAGNETS[string], index: number, cons
   return {
     productName: magnet.playbook,
     primaryCta: {
-      text: 'Read the Full Playbook',
+      text: magnet.ctaText ?? 'Read the Full Playbook',
       url: magnet.webUrl,
     },
     downloadCta: magnet.pdfUrl
@@ -325,7 +335,10 @@ export const POST: APIRoute = async ({ request }) => {
       'Accept': 'application/json',
     };
     const listIds = consent && NURTURE_LIST_ID ? [listId, NURTURE_LIST_ID] : [listId];
-    const consentWording = source === 'newsletter' ? NEWSLETTER_CONSENT_TEXT : CONSENT_TEXT;
+    const consentWording =
+      source === 'newsletter' ? NEWSLETTER_CONSENT_TEXT
+      : source === 'advent-2026' ? ADVENT_CONSENT_TEXT
+      : CONSENT_TEXT;
     const attributes: Record<string, string | boolean> = {
       SOURCE: source || 'website',
       MARKETING_CONSENT: consent,

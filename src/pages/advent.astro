@@ -1,0 +1,22 @@
+---
+/**
+ * ClearCareer Advent Calendar: 24 doors, one small job-search challenge a day, December 1 to 24.
+ *
+ * Mockup status: the page is noindex and left out of the sitemap and the nav until launch.
+ * Add ?preview=1 for the mockup controls (theme switcher, pretend-date slider, skip signup).
+ * Challenges live in src/data/advent.ts. Themes live in src/styles/advent.css.
+ */
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AdventCalendar from "@components/advent/AdventCalendar";
+import stats from "@data/stats.json";
+import "@/styles/advent.css";
+
+const title = "24 Days of Small Career Wins | ClearCareer Advent Calendar";
+const description =
+  "One door a day until Christmas Eve. Behind each one is a small job-search challenge you can finish in 15 minutes or less.";
+const proof = `${stats.coached} professionals coached · ${stats.collectiveRaises} in collective raises · ${stats.clientSatisfaction} satisfaction`;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <AdventCalendar client:load proof={proof} />
+</BaseLayout>

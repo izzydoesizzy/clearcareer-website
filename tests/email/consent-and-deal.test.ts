@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildEmail as buildBoldConversion } from '../../src/lib/email/templates/bold-conversion';
 import { dealIsLive, dealPostscript } from '../../src/lib/email/deal';
-import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT } from '../../src/lib/consent';
+import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, ADVENT_CONSENT_TEXT } from '../../src/lib/consent';
 import type { EmailData } from '../../src/lib/email/types';
 
 const base: EmailData = {
@@ -44,5 +44,6 @@ describe('Black Friday P.S. and opt-in rules', () => {
   it('keeps the wording free of em dashes', () => {
     expect(CONSENT_TEXT).not.toMatch(/[—–]/);
     expect(NEWSLETTER_CONSENT_TEXT).not.toMatch(/[—–]/);
+    expect(ADVENT_CONSENT_TEXT).not.toMatch(/[—–]/);
   });
 });

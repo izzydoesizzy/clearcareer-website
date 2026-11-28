@@ -19,7 +19,7 @@ export default defineConfig({
   } : {}),
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => { const p = new URL(page).pathname.replace(/\/$/, ''); return !['/book-a-call', '/booked', '/welcome', '/onboarding', '/roi', '/testimonial-variations'].includes(p) && !p.startsWith('/team/') && !p.endsWith('-old'); } }),
+    sitemap({ filter: (page) => { const p = new URL(page).pathname.replace(/\/$/, ''); return !['/book-a-call', '/booked', '/welcome', '/onboarding', '/roi', '/testimonial-variations', '/advent'].includes(p) && !p.startsWith('/team/') && !p.endsWith('-old'); } }),
     react(),
   ],
   redirects: {
