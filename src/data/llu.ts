@@ -11,17 +11,17 @@ import { checkoutLinks } from "../lib/checkout";
 
 
 // ── Destinations ────────────────────────────────────────────────────────────
-// Black Friday is checked when the site builds. A daily job (src/pages/api/cron/deal.ts)
+// The deal (December Glow Up) is checked when the site builds. A daily job (src/pages/api/cron/deal.ts)
 // rebuilds the site just after the deadline, so the page switches to regular prices on its own.
 export const dealLive = dealIsLive();
 
-// Stripe payment links, one per tier (Black Friday and regular). See src/lib/checkout.ts.
+// Stripe payment links, one per tier (deal and regular). See src/lib/checkout.ts.
 // Until they're set, both buttons open the book-a-call form, so they are never a dead end.
 const links = checkoutLinks(import.meta.env);
 export const GROUP_CHECKOUT_URL: string = links.group || "/book-a-call";
 export const PRIVATE_CHECKOUT_URL: string = links.private || "/book-a-call";
 
-export const CTA_LABEL = "Claim my founding seat";
+export const CTA_LABEL = "Book a free fit call";
 
 // ── The offer (confirmed by Izzy, November 21, 2026) ────────────────────────
 export const offer = {
@@ -37,17 +37,18 @@ export const offer = {
   seatsTotal: 16,
   seatsLeft: 16, // hand-set, true count as of November 21, 2026
   currency: "CAD",
-  /** Black Friday pricing. Regular prices apply from December 1, 2026. No extensions. */
-  dealEndsLong: "Monday, November 30 at 11:59 pm ET",
-  dealEndsShort: "November 30",
+  /** December Glow Up pricing (replaces Black Friday, Nov 28). Regular prices apply after Dec 24, 2026. */
+  dealName: "December Glow Up",
+  dealEndsLong: "Thursday, December 24 at 11:59 pm ET",
+  dealEndsShort: "December 24",
   dealLine: "I haven't priced it this low since 2021.",
   /** Text for the sticky bar. Built from the same prices, so one edit changes everything. */
-  dealBarLabel: "Black Friday",
-  promoCode: "BLACKFRIDAY",
-  promoLine: "20% off with code BLACKFRIDAY at checkout.",
-  dealBarLong: "20% off with code BLACKFRIDAY. Group cohort $960 (regular $1,200). Ends Mon, Nov 30, 11:59 pm ET.",
-  dealBarShort: "20% off until Nov 30",
-  regularFrom: "After Black Friday they go back to $1,200 and $2,297.",
+  dealBarLabel: "Glow Up",
+  promoCode: "GLOWUP",
+  promoLine: "20% off with code GLOWUP at checkout.",
+  dealBarLong: "20% off with code GLOWUP. Group cohort $960 (regular $1,200). Ends Dec 24, 11:59 pm ET.",
+  dealBarShort: "20% off until Dec 24",
+  regularFrom: "After December 24 they go back to $1,200 and $2,297.",
   group: {
     name: "Group cohort",
     price: dealLive ? "$960" : "$1,200",
@@ -374,7 +375,7 @@ export const objections: { q: string; a: string[]; proof: string }[] = [
     q: "“Money is tight right now.”",
     a: [
       "I get it. You're watching every dollar, and that's the right instinct.",
-      `So do the math with me. At a $100,000 salary, one month without a paycheque is $8,333 before tax. The group cohort is ${dealLive ? "$960 with code BLACKFRIDAY" : "$1,200"} plus HST, for the full 6 weeks.`,
+      `So do the math with me. At a $100,000 salary, one month without a paycheque is $8,333 before tax. The group cohort is ${dealLive ? "$960 with code GLOWUP" : "$1,200"} plus HST, for the full 6 weeks.`,
       "In Canada, you can spread it out monthly with Klarna. From the US, it's one payment by card. Either way, there's a 7-day money-back guarantee, as long as your rebuild work hasn't started.",
     ],
     proof:

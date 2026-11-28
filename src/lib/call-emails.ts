@@ -52,7 +52,7 @@ export function callTime(d: Date, withDay = true): string {
 }
 
 const priceOf = (p: { price: number; regular: number }) => money(dealIsLive() ? p.price : p.regular);
-const deadlineLine = () => (dealIsLive() ? ` Black Friday pricing ends ${offer.dealEndsLong}, and I won't extend it.` : '');
+const deadlineLine = () => (dealIsLive() ? ` ${offer.dealName} pricing ends ${offer.dealEndsLong}.` : '');
 
 /** What their numbers say, in plain words, written to them. */
 const DIAGNOSIS_LINE: Record<DiagnosisKey, string> = {
@@ -267,7 +267,7 @@ ${numbersBlock(c.answers)}
 ${key ? P(`From what I see, ${esc(DIAGNOSIS_LINE[key])} That's what we'd dig into.`) : ''}
 ${c.bookUrl ? button('Pick a time', c.bookUrl) : button('Pick a time', `${SITE_URL}/book-a-call`)}
 ${P('Something holding you back? Hit reply and ask me. Sometimes the question you\'d bring to the call I can answer in two lines by email.')}
-${dealIsLive() ? small(`Heads up: Black Friday pricing ends ${esc(offer.dealEndsLong)}.`) : ''}
+${dealIsLive() ? small(`Heads up: ${offer.dealName} pricing ends ${esc(offer.dealEndsLong)}.`) : ''}
 ${sign()}`);
   return { subject, html };
 }
@@ -403,7 +403,7 @@ ${hey(c)}
 ${P("Looks like we missed each other today. Zero guilt here. I've been the person juggling ten things and losing track of the eleventh.")}
 ${P("If you still want to talk, pick a new time. Same call, same answers.")}
 ${button('Pick a new time', c.bookUrl || `${SITE_URL}/book-a-call`)}
-${dealIsLive() ? P(`One honest heads up: Black Friday pricing ends ${esc(offer.dealEndsLong)}, so sooner is better if you want it.`) : ''}
+${dealIsLive() ? P(`One honest heads up: ${offer.dealName} pricing ends ${esc(offer.dealEndsLong)}, so sooner is better if you want it.`) : ''}
 ${P('And if something bigger is going on, hit reply. I mean it.')}
 ${sign()}`);
   return { subject, html };

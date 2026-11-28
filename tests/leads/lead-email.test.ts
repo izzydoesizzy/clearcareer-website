@@ -52,7 +52,7 @@ describe('lead brief email', () => {
     expect(leadScore(top)).toEqual({ score: 100, grade: 'Hot' });
     expect(leadScore({ ...top, ready: NOT_READY })).toEqual({ score: 49, grade: 'Cool' });
     expect(programValue('Group cohort', new Date('2026-11-25T12:00:00Z')).label).toBe('$960');
-    expect(programValue('Group cohort', new Date('2026-12-02T12:00:00Z')).label).toBe('$1,200');
+    expect(programValue('Group cohort', new Date('2026-12-28T12:00:00Z')).label).toBe('$1,200');
     expect(programValue('Not sure yet', new Date('2026-11-25T12:00:00Z')).label).toBe('$960 to $1,837.60');
   });
 });

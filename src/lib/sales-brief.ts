@@ -47,7 +47,7 @@ export function predictObjections(a: BookCallAnswers, d: Diagnosis): Objection[]
   const recPrice = rec.program === PROGRAMS.private.name ? price(PROGRAMS.private) : g;
   const monthly = a.targetSalary > 0 ? a.targetSalary / 12 : 0;
   const employed = a.situation.startsWith('Still employed');
-  const deadline = dealIsLive() ? ` Black Friday pricing ends ${offer.dealEndsLong}, no extensions.` : '';
+  const deadline = dealIsLive() ? ` ${offer.dealName} pricing ends ${offer.dealEndsLong}.` : '';
 
   // Money
   const moneyWhy: string[] = [];
@@ -323,7 +323,7 @@ ${objHtml}
 ${H('Facts you can use')}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${row('Prices', `${PROGRAMS.group.name}: ${money(price(PROGRAMS.group))}. ${PROGRAMS.private.name}: ${money(price(PROGRAMS.private))}. CAD plus HST, full 6 weeks.${live ? ` Regular ${money(PROGRAMS.group.regular)} and ${money(PROGRAMS.private.regular)}.` : ''}`)}
-${live ? row('Deadline', `Black Friday pricing ends ${esc(offer.dealEndsLong)}. No extensions. ${esc(offer.dealLine)}`) : ''}
+${live ? row('Deadline', `${esc(offer.dealName)} pricing ends ${esc(offer.dealEndsLong)}. ${esc(offer.dealLine)}`) : ''}
 ${row('Start', `${esc(offer.startDateLong)}. First Wednesday call ${esc(offer.firstCallLong)}.`)}
 ${row('Seats', `${offer.seatsLeft} of ${offer.seatsTotal} left (group ${offer.group.seatsLeft}, private ${offer.private.seatsLeft}), as set by hand in src/data/llu.ts. Only quote it if it's current.`)}
 ${row('Paying', esc(offer.paying))}

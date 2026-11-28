@@ -3,7 +3,7 @@
  *
  *   PUBLIC_GROUP_CHECKOUT_URL / PUBLIC_PRIVATE_CHECKOUT_URL   one link per program, at the regular price
  *
- * Black Friday is a Stripe promotion code (BLACKFRIDAY, 20% off, expires Nov 30 at 11:59 pm ET),
+ * The December Glow Up deal is a Stripe promotion code (GLOWUP, 20% off, expires Dec 24 at 11:59 pm ET),
  * so the same links work before and after the deal. The older *_REGULAR variables still work as a
  * fallback. No link sends people to the book-a-call form instead of a dead end.
  */
