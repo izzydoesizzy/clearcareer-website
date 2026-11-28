@@ -1,17 +1,15 @@
 /* ─────────────────────────────────────────────────────────────────────────
    ClearCareer Advent Calendar  (/advent)
 
-   Three Christmas themes, switched with [data-advent-theme] on the .adv root:
-     classic  deep evergreen, red, cream and gold, perforated stamp doors
-     cozy     a wooden advent house with a snowy red roof
-     eve      Christmas Eve night sky with gold-trimmed doors
+   Christmas Eve theme: a night sky with stars and snow, a pine garland, and
+   red, green and cream doors with gold trim.
 
    Door movement is driven by GSAP in AdventCalendar.tsx. This file owns the
    look, the resting states and the ambient motion (snow, glow, lights).
    ───────────────────────────────────────────────────────────────────────── */
 
 .adv {
-  /* Icon palette, shared by every theme (icons sit on the cream inside of a door). */
+  /* Icon palette. The icons sit on the cream inside of a door. */
   --ic-red: #c8372d;
   --ic-red-dark: #9a251e;
   --ic-green: #2f7453;
@@ -33,13 +31,9 @@
   --adv-ink: #2c1b12;
   --adv-ink-soft: #6a5444;
   --adv-snow: #ffffff;
-  --adv-snow-shade: #dfeaf3;
   --adv-pine-1: #1f5a3f;
   --adv-pine-2: #2f7a55;
   --adv-pine-3: #16432f;
-  --adv-stem: #6b4a2e;
-  --adv-holly: #2f7a55;
-  --adv-holly-dark: #1c5038;
   --adv-berry: #d03a30;
   --adv-berry-dark: #a3261f;
   --adv-bow: #cf362d;
@@ -51,71 +45,8 @@
   --adv-bulb-gold: #ffd15c;
   --adv-bulb-green: #4fd08a;
   --adv-bulb-white: #fff4d2;
-  --door-radius: 6px;
 
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  overflow: clip;
-  background: var(--adv-bg);
-  color: var(--adv-fg);
-  font-family: var(--font-sans);
-}
-
-/* ── Theme: Classic ───────────────────────────────────────────────────── */
-
-.adv[data-advent-theme='classic'] {
-  --adv-bg: radial-gradient(120% 60% at 50% 0%, #34734f 0%, #2a6044 40%, #22513a 100%);
-  --adv-fg: #fff6e0;
-  --adv-fg-muted: rgba(255, 246, 224, 0.78);
-  --adv-accent: #b7281f;
-  --adv-accent-dark: #8f1c15;
-  --adv-wire: rgba(255, 246, 224, 0.5);
-  --door-0: #11301f;
-  --door-1: #b3261e;
-  --door-2: #fff3da;
-  --door-3: #e2b452;
-  --num-0: var(--adv-foil);
-  --num-1: var(--adv-foil);
-  --num-2: linear-gradient(#a8231b, #a8231b);
-  --num-3: linear-gradient(#17392b, #17392b);
-  --trim-0: rgba(236, 193, 98, 0.75);
-  --trim-1: rgba(253, 235, 179, 0.8);
-  --trim-2: rgba(23, 57, 43, 0.5);
-  --trim-3: rgba(23, 57, 43, 0.55);
-  --door-radius: 2px;
-}
-
-/* ── Theme: Cozy Cabin ────────────────────────────────────────────────── */
-
-.adv[data-advent-theme='cozy'] {
-  --adv-bg: radial-gradient(110% 60% at 50% 0%, #245a52 0%, #1a443f 45%, #12322f 100%);
-  --adv-fg: #fff6e0;
-  --adv-fg-muted: rgba(255, 246, 224, 0.8);
-  --adv-accent: #c2414b;
-  --adv-accent-dark: #992f38;
-  --adv-wire: rgba(255, 246, 224, 0.5);
-  --adv-board: #4a1e24;
-  --adv-roof: #c94550;
-  --adv-roof-dark: #8d2a34;
-  --door-0: #e8c283;
-  --door-1: #2f5f48;
-  --door-2: #c5424c;
-  --door-3: #a9cbb4;
-  --num-0: linear-gradient(#fffaf0, #fffaf0);
-  --num-1: linear-gradient(#fffaf0, #fffaf0);
-  --num-2: linear-gradient(#fffaf0, #fffaf0);
-  --num-3: linear-gradient(#fffaf0, #fffaf0);
-  --trim-0: rgba(255, 255, 255, 0.6);
-  --trim-1: rgba(236, 193, 98, 0.7);
-  --trim-2: rgba(255, 226, 190, 0.6);
-  --trim-3: rgba(255, 255, 255, 0.7);
-  --door-radius: 12px;
-}
-
-/* ── Theme: Christmas Eve ─────────────────────────────────────────────── */
-
-.adv[data-advent-theme='eve'] {
+  /* Christmas Eve palette: night sky, red, green and cream doors, gold trim */
   --adv-bg: linear-gradient(180deg, #030620 0%, #081238 46%, #15245c 100%);
   --adv-fg: #fff6e0;
   --adv-fg-muted: rgba(235, 238, 255, 0.78);
@@ -136,6 +67,14 @@
   --trim-2: rgba(185, 132, 39, 0.85);
   --trim-3: rgba(236, 193, 98, 0.9);
   --door-radius: 8px;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--adv-bg);
+  color: var(--adv-fg);
+  font-family: var(--font-sans);
 }
 
 /* ── Sky: stars and falling snow ──────────────────────────────────────── */
@@ -151,7 +90,6 @@
 .adv-stars {
   position: absolute;
   inset: 0;
-  display: none;
   background-image:
     radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
     radial-gradient(1.2px 1.2px at 28% 8%, #ffe9a8 50%, transparent 51%),
@@ -170,11 +108,7 @@
   animation: adv-stars 5s ease-in-out infinite alternate;
 }
 
-.adv[data-advent-theme='eve'] .adv-stars {
-  display: block;
-}
-
-@keyframes adv-stars {
+.adv @keyframes adv-stars {
   from { opacity: 0.65; }
   to { opacity: 1; }
 }
@@ -235,19 +169,10 @@
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3));
 }
 
-.adv[data-advent-theme='cozy'] .adv-garland {
-  display: none;
-}
-
 .adv-top {
   display: flex;
   justify-content: center;
-  padding: 20px 16px 0;
-}
-
-.adv[data-advent-theme='classic'] .adv-top,
-.adv[data-advent-theme='eve'] .adv-top {
-  padding-top: 4px;
+  padding: 4px 16px 0;
 }
 
 .adv-logo {
@@ -401,12 +326,6 @@
   position: relative;
 }
 
-.adv-roof,
-.adv-gable,
-.adv-spray {
-  display: none;
-}
-
 .adv-board {
   position: relative;
   transition: filter 0.9s ease, opacity 0.9s ease;
@@ -420,66 +339,6 @@
   filter: blur(9px) saturate(0.85) brightness(0.8);
   pointer-events: none;
   user-select: none;
-}
-
-/* Cozy Cabin: wooden house with a snowy roof */
-.adv[data-advent-theme='cozy'] .adv-stage {
-  margin-top: clamp(8px, 2vw, 20px);
-}
-
-.adv[data-advent-theme='cozy'] .adv-roof {
-  display: block;
-  position: relative;
-  z-index: 2;
-  width: calc(100% + clamp(20px, 5vw, 64px));
-  margin: 0 calc(clamp(20px, 5vw, 64px) / -2) -1px;
-  height: clamp(86px, 17vw, 190px);
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
-}
-
-.adv[data-advent-theme='cozy'] .adv-gable {
-  display: block;
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: clamp(34px, 7.4vw, 84px);
-  width: clamp(40px, 8vw, 92px);
-  transform: translateX(-50%);
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
-}
-
-.adv[data-advent-theme='cozy'] .adv-spray {
-  display: block;
-  position: absolute;
-  z-index: 4;
-  top: clamp(52px, 12vw, 138px);
-  width: clamp(92px, 19vw, 230px);
-  pointer-events: none;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
-}
-
-.adv[data-advent-theme='cozy'] .adv-spray--left {
-  left: clamp(-22px, -2vw, -8px);
-}
-
-.adv[data-advent-theme='cozy'] .adv-spray--right {
-  right: clamp(-22px, -2vw, -8px);
-  transform: scaleX(-1);
-}
-
-.adv[data-advent-theme='cozy'] .adv-board {
-  padding: clamp(42px, 8vw, 96px) clamp(14px, 3.4vw, 44px) clamp(18px, 3.4vw, 44px);
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 25%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.14)),
-    var(--adv-board);
-  border: clamp(8px, 1.4vw, 16px) solid var(--adv-roof);
-  border-top: 0;
-  border-radius: 0 0 14px 14px;
-  box-shadow:
-    inset 0 0 0 2px rgba(0, 0, 0, 0.25),
-    inset 0 30px 40px -20px rgba(0, 0, 0, 0.5),
-    0 30px 50px -18px rgba(0, 0, 0, 0.55);
 }
 
 /* ── The grid of doors ────────────────────────────────────────────────── */
@@ -743,15 +602,9 @@
   opacity: 0.85;
 }
 
-/* Pale doors get a dark padlock so it stays visible. */
-.adv[data-advent-theme='classic'] .adv-cell[data-colour='2'],
-.adv[data-advent-theme='classic'] .adv-cell[data-colour='3'],
-.adv[data-advent-theme='eve'] .adv-cell[data-colour='2'] {
+/* The cream door gets a dark padlock so it stays visible. */
+.adv-cell[data-colour='2'] {
   --lock: var(--adv-gold-dark);
-}
-
-.adv[data-advent-theme='cozy'] .adv-cell {
-  --lock: #fffaf0;
 }
 
 /* Gold wax seal on a finished day */
@@ -773,57 +626,8 @@
   100% { opacity: 1; transform: rotate(-12deg) scale(1); }
 }
 
-/* Classic: perforated stamp edges */
-.adv[data-advent-theme='classic'] .adv-face,
-.adv[data-advent-theme='classic'] .adv-recess {
-  --p: clamp(4px, 0.62vw, 7px);
-  --hole: calc(var(--p) * 0.6);
-  -webkit-mask:
-    linear-gradient(#000 0 0) center / calc(100% - var(--p) * 2) calc(100% - var(--p) * 2) no-repeat,
-    radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 0.6px)) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
-  mask:
-    linear-gradient(#000 0 0) center / calc(100% - var(--p) * 2) calc(100% - var(--p) * 2) no-repeat,
-    radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 0.6px)) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
-}
-
-.adv[data-advent-theme='classic'] .adv-face--front::before {
-  content: '';
-  position: absolute;
-  inset: 11%;
-  border: 1.5px solid var(--trim);
-  border-radius: 2px;
-  opacity: 0.85;
-}
-
-.adv[data-advent-theme='classic'] .adv-corners {
-  display: none;
-}
-
-/* Cozy Cabin: rounded tiles with a finger notch */
-.adv[data-advent-theme='cozy'] .adv-face--front {
-  -webkit-mask: radial-gradient(circle at 50% 0, transparent 9.5%, #000 calc(9.5% + 0.7px));
-  mask: radial-gradient(circle at 50% 0, transparent 9.5%, #000 calc(9.5% + 0.7px));
-}
-
-.adv[data-advent-theme='cozy'] .adv-face--front::before {
-  content: '';
-  position: absolute;
-  inset: 7%;
-  border: 1.5px solid var(--trim);
-  border-radius: 8px;
-  opacity: 0.55;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 30% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat;
-  mask: linear-gradient(#000 0 0) top / 100% 30% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat;
-}
-
-.adv[data-advent-theme='cozy'] .adv-corners {
-  inset: 9%;
-  width: 82%;
-  height: 82%;
-}
-
-/* Christmas Eve: gold double trim */
-.adv[data-advent-theme='eve'] .adv-face--front::before {
+/* Gold double trim on every door */
+.adv-face--front::before {
   content: '';
   position: absolute;
   inset: 6%;
@@ -831,7 +635,7 @@
   border-radius: 5px;
 }
 
-.adv[data-advent-theme='eve'] .adv-face--front::after {
+.adv-face--front::after {
   content: '';
   position: absolute;
   inset: 10.5%;
@@ -840,13 +644,13 @@
   opacity: 0.6;
 }
 
-.adv[data-advent-theme='eve'] .adv-corners {
+.adv-corners {
   inset: 12%;
   width: 76%;
   height: 76%;
 }
 
-.adv[data-advent-theme='eve'] .adv-recess {
+.adv-recess {
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(236, 193, 98, 0.35);
 }
 
@@ -869,10 +673,6 @@
   display: grid;
   place-items: center;
   padding: 16px;
-}
-
-.adv[data-advent-theme='cozy'] .adv-gate {
-  top: clamp(86px, 17vw, 190px);
 }
 
 .adv-gate-card {
@@ -1463,7 +1263,7 @@
   pointer-events: none;
 }
 
-/* ── Mockup controls (only with ?preview=1) ───────────────────────────── */
+/* ── Test controls (?preview=1, local and preview builds only) ────────── */
 
 .adv-controls {
   position: fixed;

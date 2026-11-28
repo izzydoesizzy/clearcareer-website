@@ -10,22 +10,14 @@ import {
 } from '../../data/advent';
 import { ADVENT_CONSENT_TEXT } from '../../lib/consent';
 import { AdventIconSvg, starPath } from './icons';
-import { CornerStars, Garland, GableOrnament, LightString, Padlock, PineSpray, Roof, Seal, Snowdrift } from './decor';
+import { CornerStars, Garland, LightString, Padlock, Seal, Snowdrift } from './decor';
 import { Sparkles } from './Sparkles';
-
-type Theme = 'classic' | 'cozy' | 'eve';
-
-const THEMES: { id: Theme; label: string }[] = [
-  { id: 'classic', label: 'Classic' },
-  { id: 'cozy', label: 'Cozy Cabin' },
-  { id: 'eve', label: 'Christmas Eve' },
-];
 
 /** Door colours, laid out so no two neighbours match in the six-column grid. */
 const COLOURS = [0, 1, 2, 3, 1, 0, 2, 0, 1, 0, 3, 1, 1, 3, 0, 2, 0, 2, 3, 2, 1, 3, 1, 0];
 
-/** Which door colours are pale in each theme, so the card header can switch to dark text. */
-const LIGHT_DOORS: Record<Theme, number[]> = { classic: [2, 3], cozy: [0, 3], eve: [2] };
+/** The cream door. Its card header needs dark text. */
+const LIGHT_DOOR = 2;
 
 /** Where an open door comes to rest, in degrees. Hinged on the left, swinging toward you. */
 const OPEN_ANGLE = -80;
@@ -55,9 +47,17 @@ function centreOf(el: Element) {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, rect: r };
 }
 
-export default function AdventCalendar({ proof }: { proof: string }) {
+interface Props {
+  proof: string;
+  /**
+   * Lets ?preview=1 show the test controls (pretend date, skip signup, reset progress).
+   * True on local and Vercel preview builds only, so nobody can open doors early on the live site.
+   */
+  allowPreview?: boolean;
+}
+
+export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState<Theme>('classic');
   const [preview, setPreview] = useState(false);
   const [previewDay, setPreviewDay] = useState<number | null>(null);
   const [realDay, setRealDay] = useState(0);
@@ -103,9 +103,7 @@ export default function AdventCalendar({ proof }: { proof: string }) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const wanted = params.get('theme') as Theme | null;
-    if (wanted && THEMES.some((t) => t.id === wanted)) setTheme(wanted);
-    if (params.get('preview') === '1') {
+    if (allowPreview && params.get('preview') === '1') {
       setPreview(true);
       const day = params.get('day');
       if (day !== null && day !== '') setPreviewDay(Math.max(0, Math.min(TOTAL, Number(day) || 0)));
@@ -553,18 +551,13 @@ export default function AdventCalendar({ proof }: { proof: string }) {
     }
   };
 
-  /* ── Mockup controls ─────────────────────────────────────────────────── */
+  /* ── Test controls (local and preview builds only) ───────────────────── */
 
   const setParam = (key: string, value: string | null) => {
     const url = new URL(window.location.href);
     if (value === null) url.searchParams.delete(key);
     else url.searchParams.set(key, value);
     window.history.replaceState(null, '', url);
-  };
-
-  const chooseTheme = (id: Theme) => {
-    setTheme(id);
-    setParam('theme', id);
   };
 
   const chooseDay = (day: number) => {
@@ -625,10 +618,10 @@ export default function AdventCalendar({ proof }: { proof: string }) {
   }
 
   const cardColour = active !== null ? COLOURS[active - 1] : 0;
-  const cardLight = LIGHT_DOORS[theme].includes(cardColour);
+  const cardLight = cardColour === LIGHT_DOOR;
 
   return (
-    <div className="adv" data-advent-theme={theme} data-ready={mounted ? 'true' : 'false'}>
+    <div className="adv" data-ready={mounted ? 'true' : 'false'}>
       <div className="adv-sky" aria-hidden="true">
         <div className="adv-stars" />
         <div className="adv-snowfall adv-snowfall--far" />
@@ -670,11 +663,6 @@ export default function AdventCalendar({ proof }: { proof: string }) {
 
         <section className="adv-stage" aria-label="Advent calendar">
           <div className="adv-house" data-gated={gated ? 'true' : 'false'}>
-            <Roof className="adv-roof" />
-            <GableOrnament className="adv-gable" />
-            <PineSpray className="adv-spray adv-spray--left" />
-            <PineSpray className="adv-spray adv-spray--right" />
-
             <div className="adv-board" ref={boardRef}>
               <ol className="adv-grid">
                 {adventChallenges.map((c) => {
@@ -947,15 +935,8 @@ export default function AdventCalendar({ proof }: { proof: string }) {
       <canvas className="adv-sparkles" ref={canvasRef} aria-hidden="true" />
 
       {preview && (
-        <div className="adv-controls" role="group" aria-label="Mockup controls">
-          <span className="adv-controls-label">Mockup controls</span>
-          <span className="adv-controls-group">
-            {THEMES.map((t) => (
-              <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => chooseTheme(t.id)}>
-                {t.label}
-              </button>
-            ))}
-          </span>
+        <div className="adv-controls" role="group" aria-label="Test controls">
+          <span className="adv-controls-label">Test controls</span>
           <label className="adv-controls-group">
             Pretend it's
             <input
