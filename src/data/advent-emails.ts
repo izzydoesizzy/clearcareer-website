@@ -42,12 +42,12 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 2,
-    subject: 'The stuff you call "not a big deal"',
-    preheader: "Five wins you've been waving off.",
+    subject: 'The $67 million bullet',
+    preheader: "David had no idea. Let's find yours.",
     note: [
-      'Here\'s something I hear on almost every call: "Oh, that? That was my job."',
-      'Then we dig, and it turns out that "job" kept a client from walking, or saved the team a week every month.',
-      'Today we catch five of those before you wave them off again. They go straight into your career project. Next week, they become the numbers on your resume.',
+      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
+      'So I asked what 30% meant in real numbers, and we did the math on the spot. 200,000 extra units. $67 million in additional revenue. He had no idea.',
+      'Most people have a number like that hiding behind "that was just my job." Today we catch five of your wins and do the math on each one. Rounded down, so you can defend every number in an interview.',
     ],
   },
   {
@@ -62,12 +62,12 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 4,
-    subject: 'Your job search needs a spreadsheet',
-    preheader: "Seven columns. Ten minutes. Then it's the weekend.",
+    subject: 'Your search, in numbers',
+    preheader: 'Two routes to the same goal. Very different weeks.',
     note: [
-      "If a client paid you to run a project, you wouldn't keep the whole thing in your head. You'd track it.",
-      'Your search deserves the same. Seven columns, five companies, one next action each.',
-      'And "next action" gets to be tiny. "Find one person on the marketing team" counts.',
+      "Today's a little brave. We're looking at your real numbers: applications, replies, interviews.",
+      "If they're rough, I want you to hear this first: that's the system, not you. The average application gets a callback about 8.5% of the time. That's a lot of silence for good people.",
+      'Then we compare two routes to the same goal: more applications, or direct emails to real people. One of them gives you your evenings back.',
     ],
     signoff: 'Have a great weekend,',
   },
@@ -94,12 +94,12 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 7,
-    subject: 'Grab a highlighter',
-    preheader: "We're only counting today. No rewriting.",
+    subject: 'How much of your resume is selling?',
+    preheader: 'Paste your bullets. Get the honest report.',
     note: [
       'New week. This is the week your resume starts sounding like you.',
       'Your resume is an ad, not a biography. And the ads that work have numbers in them.',
-      "So today we count. Paste your bullets in, see what lights up, see what doesn't. No fixing yet. No judgment either. Most resumes I see start with almost nothing highlighted.",
+      "So today we audit every bullet with the same five checks recruiters run in their heads. No fixing yet, and no judgment either. Most resumes I see start with almost nothing quantified. That's what this week is for.",
     ],
   },
   {
@@ -114,22 +114,22 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 9,
-    subject: '30% of what?',
-    preheader: 'David found $67 million hiding in one bullet.',
+    subject: 'Score it before you apply',
+    preheader: 'Six parts. 12 points. One honest call.',
     note: [
-      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
-      'So I asked what 30% meant in real numbers, and we did the math on the spot. It turned out to be 50%. 200,000 extra units. $67 million in additional revenue. He had no idea.',
-      'The big number was always there. Today we go find yours.',
+      "Here's a pattern I see all the time. Someone applies to everything that looks close. Forty applications, fifty, sixty. Each one gets a rushed resume and no follow-up. Nothing comes back, and they decide the problem is them.",
+      "The problem usually isn't you. It's the spread.",
+      'So today you get the tool I use to decide: six parts, 0 to 2 points each. A 9 or higher, go all in. Under 6, let it go without guilt.',
     ],
   },
   {
     day: 10,
     subject: 'The top third of your resume',
-    preheader: 'Six boxes. Tick one more than you had this morning.',
+    preheader: 'Six pieces in, one summary out.',
     note: [
       "Here's the thing about your professional summary. It sits in the top third of the page, and that's where 80% of the attention goes.",
       'So every word up there has to earn its spot. "Experienced professional seeking a challenging opportunity" earns nothing.',
-      "Six elements. Check which ones you've got. Add one you don't.",
+      'Today you fill in six pieces and the summary builds itself. Your keywords from day 9 and your numbers from day 2 are right there to pick from.',
     ],
   },
   {
@@ -145,22 +145,22 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 12,
-    subject: 'A window, your phone, 10 minutes',
-    preheader: 'No photographer needed.',
+    subject: 'Find the person, not the posting',
+    preheader: 'One name. One email address. Tuesday you send.',
     note: [
-      "Saturday project! And you don't need a photographer or a ring light.",
-      'Stand facing a window. Prop your phone on some books. Take 20 shots and smile in most of them.',
-      "You'll hate the first five. Everybody does. Keep going until you relax. That's the one.",
+      "Saturday project! And it's the one most job seekers skip.",
+      "Applying puts you in a pile. An email to the person who'd manage you puts you in a conversation. But first you need their name, and their address.",
+      'Today we find both for one company on your list: a LinkedIn search to find them, six likely email addresses, and how to check your best guess before you hit send.',
     ],
   },
   {
     day: 13,
-    subject: "Tell people you're looking",
-    preheader: 'The quiet version counts too.',
+    subject: 'Two settings, 15 minutes',
+    preheader: 'A new photo and Open to Work. Then enjoy your Sunday.',
     note: [
-      "This one takes five minutes, and it's the one people put off the longest.",
-      "I get it. Turning on Open to Work feels like announcing something. But if people don't know you're looking, they can't help you.",
-      "Employed and keeping it quiet? There's a setting that shows it to recruiters only, not your whole network.",
+      'A light one for Sunday. Two jobs, both done once.',
+      "Stand facing a window and take 20 photos with your phone. You'll hate the first five. Everybody does. Keep going until you relax. That's the one.",
+      "Then turn on Open to Work. If people don't know you're looking, they can't help you. Employed and keeping it quiet? There's a setting that only shows it to recruiters.",
     ],
   },
   {
@@ -237,12 +237,12 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 21,
-    subject: "For the requirement you don't have",
-    preheader: 'One sentence, ready before they ask.',
+    subject: "For the requirements you don't have",
+    preheader: 'Every gap, answered before they ask.',
     note: [
-      'Every posting has that one line that makes your stomach drop. "Aah crap, I don\'t have that."',
+      'Every posting has those lines that make your stomach drop. "Aah crap, I don\'t have that."',
       'The reality is, almost nobody has everything on the list. The people who get the offer have an honest answer ready.',
-      'So we write yours today. One sentence. X, Y, Z.',
+      "Today we tick off what you've got, see your real match, and write an answer for every gap. Then your career project tells you the five objections they'll have, and how to answer each one.",
     ],
   },
   {

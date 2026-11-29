@@ -97,7 +97,22 @@ export interface ExamplesBlock {
 
 /** One-off tools with their own logic. `email` is how the daily email explains them. */
 export interface CustomBlock {
-  kind: 'cost' | 'percent' | 'gap' | 'numbers' | 'xyz' | 'highlighter' | 'planner';
+  kind:
+    | 'cost'
+    | 'percent'
+    | 'gap'
+    | 'numbers'
+    | 'xyz'
+    | 'planner'
+    | 'impact'
+    | 'funnel'
+    | 'audit'
+    | 'fit'
+    | 'summary'
+    | 'keywordcheck'
+    | 'people'
+    | 'gaps'
+    | 'floor';
   id: string;
   label: string;
   email: string[];
@@ -148,7 +163,7 @@ export type ToolBlock =
 
 /** The minimum weekly cadence from "Project-Manage Your Job Search". Used by door 24. */
 export const WEEKLY_CADENCE = [
-  { key: 'outreach', label: 'outreach messages', one: 'outreach message', min: 5, max: 10, day: 'Tuesday' },
+  { key: 'outreach', label: 'outreach messages', one: 'outreach message', min: 5, max: 20, day: 'Tuesday' },
   { key: 'applications', label: 'tailored applications', one: 'tailored application', min: 2, max: 3, day: 'Wednesday' },
   { key: 'chats', label: 'informational chats', one: 'informational chat', min: 1, max: 2, day: 'Thursday' },
   { key: 'comments', label: 'real LinkedIn comments', one: 'real LinkedIn comment', min: 3, max: 5, day: 'Monday' },
@@ -207,12 +222,24 @@ export const adventTools: Record<number, ToolBlock[]> = {
       kind: 'worksheet',
       id: 'werent-there',
       label: 'The "If You Weren\'t There" test',
-      save: 'Day 2: Wins I used to call no big deal',
       hint: 'Would things have fallen apart? Would deadlines have been missed? Would errors have gone uncaught? Would customers have been lost?',
       groups: [1, 2, 3, 4, 5].map((n) => ({
         title: `Win ${n}`,
         lines: ['Something you did that you call "not a big deal"', "What would have happened if you weren't there?"],
       })),
+    },
+    {
+      kind: 'impact',
+      id: 'impact',
+      label: 'The Impact Calculator',
+      save: 'Day 2: My wins, with numbers',
+      email: [
+        'Pick the kind of win, then multiply.',
+        'Time saved: people × times a week × minutes saved × 48 working weeks ÷ 60 = hours a year.',
+        'Money: dollars a month × 12. Revenue: deals × average value. Errors avoided: (before minus after) a month × 12.',
+        'Example: 40 people × 2 times a week × 25 minutes × 48 ÷ 60 = 1,600 hours a year.',
+        "Round down to two significant figures: 1,543 becomes 1,500. That's the number you can defend in any interview.",
+      ],
     },
   ],
   3: [
@@ -245,9 +272,22 @@ export const adventTools: Record<number, ToolBlock[]> = {
   ],
   4: [
     {
+      kind: 'funnel',
+      id: 'funnel',
+      label: 'Your search math',
+      save: 'Day 4: My search math',
+      email: [
+        'Your reply rate: real replies ÷ applications sent. The average application gets a callback about 8.5% of the time (Indeed, 2024).',
+        'Applications you need each week: the conversations you want ÷ your reply rate ÷ the weeks you have.',
+        "Example: 6 conversations at a 3% reply rate takes 200 applications. Over 8 weeks, that's 25 a week.",
+        'The other route: one client sent 27 targeted emails and got 13 replies. At that rate, 6 conversations take about 13 emails.',
+        "That's one person's result, not a promise. It's why we go direct.",
+      ],
+    },
+    {
       kind: 'snippets',
       id: 'tracker',
-      label: 'Your tracker, ready to paste',
+      label: 'Bonus: your tracker, ready to paste',
       hint: 'Copy, click cell A1 in a new Google Sheet, paste. Each heading lands in its own column. For Status, use: Researching, Networking, Applied, Interviewing, Offer.',
       items: [
         {
@@ -267,6 +307,8 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'Your target salary divided by 12 is one month.',
         'Divided by 52 is one week. Divided by 260 working days is one day.',
         'Example: $130,000 a year is $10,833 a month, $2,500 a week and $500 a day.',
+        'Your runway: savings (plus any severance or EI) ÷ what you spend in a month = months you can search.',
+        'The average search takes 5.5 months (U.S. Bureau of Labor Statistics, 2025). Senior roles often take 6 to 9 months (LinkedIn, 2024).',
       ],
     },
     {
@@ -296,16 +338,27 @@ export const adventTools: Record<number, ToolBlock[]> = {
       hint: 'Paste each reply here as it comes in.',
       groups: [{ title: 'What they said', lines: ['Reply 1', 'Reply 2', 'Reply 3'] }],
     },
+    {
+      kind: 'snippets',
+      id: 'strengths-prompt',
+      label: 'Then ask your project for the pattern',
+      items: [
+        {
+          text: "Look at my wins from day 2 and what people said about me on day 6. Give me my top 3 strengths, each with one piece of proof from my notes, one line each. Then write one sentence I could open 'tell me about yourself' with.",
+        },
+      ],
+    },
   ],
   7: [
     {
-      kind: 'highlighter',
-      id: 'highlighter',
-      label: 'The highlighter test',
+      kind: 'audit',
+      id: 'audit',
+      label: 'Your resume audit',
+      save: 'Day 7: My resume audit',
       email: [
-        'Go through your resume one bullet at a time.',
-        'Highlight every number: dollars, percentages, headcounts, timelines.',
-        'Count the bullets with nothing highlighted. Those are the ones we fix this week.',
+        'Every bullet gets five checks: it starts with a strong action verb, it has a number, it shows a result, it runs 10 to 30 words, and it avoids weak phrases like "responsible for", "helped" or "worked on".',
+        'Score each bullet out of 5. Count how many have a number at all.',
+        'Circle your three lowest scores. Those are the ones we fix tomorrow.',
       ],
     },
   ],
@@ -332,32 +385,49 @@ export const adventTools: Record<number, ToolBlock[]> = {
         },
       ],
     },
-  ],
-  9: [
     {
       kind: 'percent',
       id: 'percent',
-      save: 'Day 9: Bullet with raw numbers',
-      label: 'Percentage and raw numbers, together',
+      label: 'Got a percentage? Show what it was out of',
       email: [
         'Take the new number minus the old number, divide by the old number, and multiply by 100.',
         'Then write both: "Increased by 40%, from 50,000 to 70,000."',
       ],
     },
   ],
+  9: [
+    {
+      kind: 'fit',
+      id: 'fit',
+      label: 'The Fit Score',
+      save: 'Day 9: Fit Score and keywords',
+      email: [
+        'Score six parts, 0 to 2 each: skills match (2 means you have 80% or more of the required skills), experience level, industry fit, location, growth potential, and pay (no pay listed scores 1).',
+        'Stuck between two scores? Pick the lower one.',
+        '9 to 12: apply this week, then email the hiring manager. 6 to 8: consider it, and close the gap with one strong example. 0 to 5: skip it.',
+        "Then circle the words the posting repeats. If they're true for you and missing from your resume, add them.",
+      ],
+    },
+    {
+      kind: 'snippets',
+      id: 'fit-prompt',
+      label: 'Scored it 6 or more? Ask your project',
+      items: [
+        {
+          text: "Here's a job posting I scored [your score] out of 12. Using my resume and notes in this project, tell me the 3 changes that would make my resume a stronger match. Only use real experience from my notes.",
+        },
+      ],
+    },
+  ],
   10: [
     {
-      kind: 'checklist',
-      id: 'summary-six',
-      label: 'The 6 elements',
-      tally: 'in your summary',
-      items: [
-        { title: 'Your job title', detail: "The title you're targeting or have held. It must be immediately clear what you do." },
-        { title: 'Years of experience', detail: 'Specific number. "8+ years" or "12 years." Not "extensive experience."' },
-        { title: 'Industry specialization', detail: "If you've worked in healthcare, fintech, SaaS, education, or government, say so. Even adjacent experience counts." },
-        { title: '2-3 in-demand skills', detail: 'Pulled directly from the job posting. What are the things you specialize in that their role requires?' },
-        { title: 'A hook achievement', detail: 'One juicy, specific metric that makes someone go, "Oh, that\'s interesting."' },
-        { title: 'Social proof', detail: 'Have you worked for companies people recognize? Mention them.' },
+      kind: 'summary',
+      id: 'summary',
+      label: 'Your summary, in six pieces',
+      save: 'Day 10: My professional summary',
+      email: [
+        'Six pieces: your job title, years of experience, industry, 2 or 3 in-demand skills from real postings, one hook achievement with a number, and names people recognise.',
+        'The shape: [Title] with [years] years in [industry]. [Hook achievement]. Specializes in [skills]. Previously at [names].',
       ],
     },
     {
@@ -372,13 +442,6 @@ export const adventTools: Record<number, ToolBlock[]> = {
         },
       ],
     },
-    {
-      kind: 'notes',
-      id: 'summary-text',
-      label: 'Your summary, updated',
-      save: 'Day 10: My professional summary',
-      fields: [{ label: 'Your professional summary', rows: 5 }],
-    },
   ],
   11: [
     {
@@ -390,6 +453,12 @@ export const adventTools: Record<number, ToolBlock[]> = {
       text: '[Target role] | [Key skills or tools] | [Who you help or what you deliver]',
       count: { unit: 'characters', max: 220, note: 'LinkedIn gives your headline 220 characters.' },
       slots: 3,
+    },
+    {
+      kind: 'keywordcheck',
+      id: 'headline-keywords',
+      label: 'Keywords from day 9',
+      email: ["Check your headline against the words the posting you scored on day 9 kept repeating. Recruiters search for those exact words."],
     },
     {
       kind: 'examples',
@@ -404,6 +473,20 @@ export const adventTools: Record<number, ToolBlock[]> = {
   ],
   12: [
     {
+      kind: 'people',
+      id: 'people',
+      label: 'Find the person, then their email',
+      save: "Day 12: Who I'm reaching out to",
+      email: [
+        'On LinkedIn, search People with the title in quotes, like "Head of Marketing", then filter by Current company.',
+        'Email patterns to try, most common first: first.last@, first@, firstlast@, flast@ (first initial, then last name), firstl@ (first name, then last initial), first_last@.',
+        "To check one: find any real email at the company (a press release, a job post) to see the pattern. Or start a new email in Gmail, type the address and hover over it. If a name or photo pops up, it's probably real.",
+        'One person, one best guess, one email. Never send to five guesses at once.',
+      ],
+    },
+  ],
+  13: [
+    {
       kind: 'checklist',
       id: 'photo',
       label: 'Your 10-minute shoot',
@@ -416,8 +499,6 @@ export const adventTools: Record<number, ToolBlock[]> = {
         { title: 'Pick, crop, upload', detail: 'Crop to square. Your face fills about 60% of the frame. Upload it to LinkedIn.' },
       ],
     },
-  ],
-  13: [
     {
       kind: 'checklist',
       id: 'open-to-work',
@@ -528,6 +609,16 @@ export const adventTools: Record<number, ToolBlock[]> = {
       ],
     },
     { kind: 'timer', id: 'star-timer', label: 'Say it out loud', seconds: 90 },
+    {
+      kind: 'snippets',
+      id: 'story-ideas',
+      label: 'Want the other three stories? Ask your project',
+      items: [
+        {
+          text: 'Using my wins and notes in this project, give me 10 specific stories I could tell in STAR format. For each one: the skill it shows, and the interview questions it answers.',
+        },
+      ],
+    },
   ],
   20: [
     {
@@ -556,12 +647,25 @@ export const adventTools: Record<number, ToolBlock[]> = {
   ],
   21: [
     {
-      kind: 'template',
-      id: 'redirect',
-      save: 'Day 21: My redirect',
-      label: 'Your redirect',
-      text: "I don't have direct experience with [X: what they asked for], but I DO have experience with [Y: the closest thing you've done], which is similar because [Z: the specific connection].",
-      long: ['Z: the specific connection'],
+      kind: 'gaps',
+      id: 'gaps',
+      label: 'Every requirement, ticked or answered',
+      save: 'Day 21: My redirects',
+      email: [
+        'List the posting\'s requirements, one per line. Tick everything you can back up with real work.',
+        'Your match: ticked ÷ total. 80% or more is a strong match. 50% to 79% is worth applying, with a plan for the gaps.',
+        'For each gap: "I don\'t have direct experience with X, but I DO have experience with Y, which is similar because Z."',
+      ],
+    },
+    {
+      kind: 'snippets',
+      id: 'objections-prompt',
+      label: 'Then ask your project for their objections',
+      items: [
+        {
+          text: 'Based on this job description and my resume in this project, what are the top 5 objections a hiring manager might have about my candidacy? For each objection, give me a strong response I can use in the interview. Only use real experience from my notes.',
+        },
+      ],
     },
     {
       kind: 'snippets',
@@ -591,6 +695,17 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'The middle is your target: what you would be happy accepting.',
         'The high end (the 75th percentile) is your opening ask.',
         'Behind the door there is a lookup with 2026 ranges for 50 roles in Toronto, Vancouver, Calgary, Montreal and Ottawa.',
+      ],
+    },
+    {
+      kind: 'floor',
+      id: 'floor',
+      label: 'Your floor',
+      save: 'Day 22: My salary floor',
+      email: [
+        'Add up a month of real costs: housing, utilities, transport, food, insurance, debt, childcare, savings and everything else. Times 12, plus a 15% buffer.',
+        "That's what you need to take home. Before tax, the salary has to be higher.",
+        "If your floor is above the market's low end, that's a mismatch. Better to know now than at the offer stage.",
       ],
     },
   ],
@@ -626,6 +741,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
         '1 to 2 informational chats.',
         '3 to 5 real LinkedIn comments.',
         'Give each one a day. Put it in your calendar with a time.',
+        'Did the search math on day 4? Use the number of emails a week it gave you for outreach.',
       ],
     },
   ],
