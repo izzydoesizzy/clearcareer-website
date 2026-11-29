@@ -21,16 +21,16 @@ export const QUALIFY = {
   minYears: 5,
 };
 
-/** The two programs. Prices in CAD, before HST. Black Friday prices apply until the deal ends. */
+/** The two programs. Prices in CAD, before HST. Deal prices apply until the deal ends. */
 /** "$1,200", or "$1,837.60" when there are cents. */
 export const cad = (n: number) =>
   `$${n.toLocaleString('en-CA', Number.isInteger(n) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-/** Black Friday promotion code (Stripe). */
-export const PROMO = { code: 'BLACKFRIDAY', percentOff: 20 };
+/** December Glow Up promotion code (Stripe). It must exist in Stripe, 20% off, expiring Dec 24 at 11:59 pm ET. */
+export const PROMO = { code: 'GLOWUP', percentOff: 20 };
 
 export const PROGRAMS = {
-  // Black Friday: 20% off with code BLACKFRIDAY (Stripe promotion code, ends Nov 30 at 11:59 pm ET).
+  // December Glow Up: 20% off with code GLOWUP (Stripe promotion code, ends Dec 24 at 11:59 pm ET).
   group: { name: 'Group cohort', price: 960, regular: 1200 },
   private: { name: 'Group plus private 1:1 rebuild', price: 1837.6, regular: 2297 },
 } as const;

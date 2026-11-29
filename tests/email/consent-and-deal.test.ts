@@ -20,7 +20,7 @@ describe('Black Friday P.S. and opt-in rules', () => {
     const without = buildBoldConversion({ ...base, dealPostscript: false });
     if (dealIsLive()) {
       expect(withIt).toContain('/land-and-level-up?utm_source=email');
-      expect(withIt).toContain('Black Friday pricing ends Monday, November 30');
+      expect(withIt).toContain('December Glow Up pricing ends Thursday, December 24');
     }
     expect(without).not.toContain('/land-and-level-up');
   });
@@ -32,13 +32,13 @@ describe('Black Friday P.S. and opt-in rules', () => {
   });
 
   it('stops advertising after the deal ends', () => {
-    expect(dealIsLive(new Date('2026-11-30T23:00:00-05:00'))).toBe(true);
-    expect(dealIsLive(new Date('2026-12-01T00:30:00-05:00'))).toBe(false);
-    expect(dealPostscript('r', 'light', new Date('2026-11-25T12:00:00Z'))).toContain('Black Friday');
-    const between = dealPostscript('r', 'light', new Date('2026-12-03T12:00:00Z'));
-    expect(between).toContain('Founding seats are open');
-    expect(between).not.toContain('Black Friday');
-    expect(dealPostscript('r', 'light', new Date('2026-12-08T12:00:00Z'))).toBe('');
+    expect(dealIsLive(new Date('2026-12-24T23:00:00-05:00'))).toBe(true);
+    expect(dealIsLive(new Date('2026-12-25T00:30:00-05:00'))).toBe(false);
+    expect(dealPostscript('r', 'light', new Date('2026-12-10T12:00:00Z'))).toContain('December Glow Up');
+    const between = dealPostscript('r', 'light', new Date('2026-12-28T12:00:00Z'));
+    expect(between).toContain('Seats are open');
+    expect(between).not.toContain('Glow Up');
+    expect(dealPostscript('r', 'light', new Date('2027-01-02T12:00:00Z'))).toBe('');
   });
 
   it('keeps the wording free of em dashes', () => {

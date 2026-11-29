@@ -1,0 +1,42 @@
+---
+/**
+ * "The December Glow Up": two free live workshops in mid-December, open to anyone, that lead into the
+ * 6-week program. PLACEHOLDERS: every [BRACKETED] value below is still to be filled in by Izzy
+ * (dates, times, topics). Do not publish with brackets showing.
+ */
+import LluButton from "./LluButton.astro";
+
+const workshops = [
+  { n: "Workshop 1", when: "[DATE], mid-December, [TIME]", title: "[WORKSHOP 1 TOPIC]", body: "[One sentence: what you'll walk away with.]" },
+  { n: "Workshop 2", when: "[DATE], mid-December, [TIME]", title: "[WORKSHOP 2 TOPIC]", body: "[One sentence: what you'll walk away with.]" },
+];
+---
+
+<section class="llu-band" id="glow-up">
+  <div class="llu-wrap">
+    <div class="llu-head">
+      <p class="llu-eyebrow">The December Glow Up</p>
+      <h2 class="llu-h2">Two free workshops to kick things off.</h2>
+      <p class="llu-lead">
+        Before the 6-week program starts, join me live for two workshops. They're free and open to anyone, so you can see
+        how I work before you decide.
+      </p>
+    </div>
+
+    <div class="llu-grid llu-grid--2 llu-mt-48">
+      {workshops.map((w) => (
+        <div class="llu-card">
+          <p class="llu-eyebrow">{w.n}</p>
+          <p class="llu-strong llu-mt-8">{w.when}</p>
+          <h3 class="llu-title llu-mt-16">{w.title}</h3>
+          <p class="llu-cap llu-mt-8">{w.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="llu-center-row llu-mt-48">
+      <LluButton />
+    </div>
+    <p class="llu-cap llu-center llu-mt-16">Then the 6-week Land and Level Up program starts in January.</p>
+  </div>
+</section>
