@@ -22,6 +22,13 @@ export interface TemplateBlock {
   /** Let people write this many versions side by side. */
   slots?: number;
   hint?: string;
+  /**
+   * Title it's saved under in the career project (day 1), e.g. "Day 8: Resume bullet (XYZ)".
+   * Adds a "Copy for my project" button that copies the work under that heading.
+   */
+  save?: string;
+  /** Replaces the short "paste it into your career project" line under the buttons. */
+  saveHint?: string;
 }
 
 export interface SnippetsBlock {
@@ -40,6 +47,13 @@ export interface WorksheetBlock {
   label: string;
   groups: { title: string; hint?: string; lines: string[] }[];
   hint?: string;
+  /**
+   * Title it's saved under in the career project (day 1), e.g. "Day 8: Resume bullet (XYZ)".
+   * Adds a "Copy for my project" button that copies the work under that heading.
+   */
+  save?: string;
+  /** Replaces the short "paste it into your career project" line under the buttons. */
+  saveHint?: string;
 }
 
 export interface ChecklistBlock {
@@ -58,6 +72,13 @@ export interface StoryBlock {
   parts: { title: string; hint: string }[];
   /** The word range that lands in the right speaking time. */
   target: { min: number; max: number; seconds: string };
+  /**
+   * Title it's saved under in the career project (day 1), e.g. "Day 8: Resume bullet (XYZ)".
+   * Adds a "Copy for my project" button that copies the work under that heading.
+   */
+  save?: string;
+  /** Replaces the short "paste it into your career project" line under the buttons. */
+  saveHint?: string;
 }
 
 export interface TimerBlock {
@@ -80,6 +101,37 @@ export interface CustomBlock {
   id: string;
   label: string;
   email: string[];
+  /**
+   * Title it's saved under in the career project (day 1), e.g. "Day 8: Resume bullet (XYZ)".
+   * Adds a "Copy for my project" button that copies the work under that heading.
+   */
+  save?: string;
+  /** Replaces the short "paste it into your career project" line under the buttons. */
+  saveHint?: string;
+}
+
+/** Free-text boxes for something worth keeping, like a finished summary or a list of companies. */
+export interface NotesBlock {
+  kind: 'notes';
+  id: string;
+  label: string;
+  hint?: string;
+  fields: { label: string; placeholder?: string; rows?: number }[];
+  save: string;
+  saveHint?: string;
+}
+
+/**
+ * A gentle invitation to Land and Level Up, with a free call for anyone unsure. Day 5 only.
+ * The only links out of any door. No dates, seats or prices: it has to be true all month.
+ */
+export interface PitchBlock {
+  kind: 'pitch';
+  id: string;
+  heading: string;
+  body: string[];
+  program: { label: string; href: string };
+  call: { lead: string; label: string; href: string };
 }
 
 export type ToolBlock =
@@ -90,7 +142,9 @@ export type ToolBlock =
   | StoryBlock
   | TimerBlock
   | ExamplesBlock
-  | CustomBlock;
+  | CustomBlock
+  | NotesBlock
+  | PitchBlock;
 
 /** The minimum weekly cadence from "Project-Manage Your Job Search". Used by door 24. */
 export const WEEKLY_CADENCE = [
@@ -102,13 +156,43 @@ export const WEEKLY_CADENCE = [
 
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const;
 
+/**
+ * Day 1: the instructions for the Claude or ChatGPT project that holds the whole search.
+ * Everything saved with "Copy for my project" goes in under a "Day N: ..." heading.
+ */
+export const PROJECT_INSTRUCTIONS = `You're my job search coach. I'm [your name], a [your current or most recent title] with [years] years in [your industry]. I'm looking for a [target role] role in [city, or remote].
+
+This project holds my whole search. I'll keep adding my work to it: my career map, my wins, resume bullets, my LinkedIn headline, target companies, outreach messages, interview stories and salary numbers. Each piece starts with a heading like "Day 8: Resume bullet (XYZ)". If there are two versions of something, the newer one wins.
+
+When you help me:
+- Use what's already in this project. Don't ask me for things I've already given you.
+- Use real numbers from my wins. If a number is missing, ask me for it. Never make one up.
+- Never invent experience, titles or results.
+- Write like a person talking. Short sentences. No buzzwords like "results-driven" or "detail-oriented".
+- Resume bullets follow this shape: Achieved X, as measured by Y, by doing Z.
+- Messages and emails stay under 100 words, with one clear ask.
+- Be direct. If something I wrote is weak, tell me, and show me a stronger version.`;
+
+/** How to add something to the project, spelled out once on day 1. */
+export const PROJECT_SAVE_HOW =
+  "In Claude, add it to the project's knowledge as text. In ChatGPT, paste it into a chat inside the project.";
+
 export const adventTools: Record<number, ToolBlock[]> = {
   1: [
+    {
+      kind: 'template',
+      id: 'project-instructions',
+      label: 'Your project instructions',
+      hint: "Fill in the blanks, hit Copy, and paste it into the project's instructions. Every chat in the project starts from here.",
+      text: PROJECT_INSTRUCTIONS,
+    },
     {
       kind: 'worksheet',
       id: 'map',
       label: 'Your 5-column career map',
       hint: 'Three per column. First thing that comes to mind wins.',
+      save: 'Day 1: My career map',
+      saveHint: `Then add it to your career project. ${PROJECT_SAVE_HOW}`,
       groups: [
         { title: 'Must Haves', hint: 'The non-negotiables in your next role.', lines: ['A minimum salary to live on. What is the number?', 'Remote, hybrid, or in-office', ''] },
         { title: 'Types of Work', hint: 'What makes you lose track of time?', lines: ['Managing people and building teams', 'Doing research and analysis', ''] },
@@ -120,14 +204,15 @@ export const adventTools: Record<number, ToolBlock[]> = {
   ],
   2: [
     {
-      kind: 'cost',
-      id: 'cost',
-      label: 'What one more month costs',
-      email: [
-        'Your target salary divided by 12 is one month.',
-        'Divided by 52 is one week. Divided by 260 working days is one day.',
-        'Example: $130,000 a year is $10,833 a month, $2,500 a week and $500 a day.',
-      ],
+      kind: 'worksheet',
+      id: 'werent-there',
+      label: 'The "If You Weren\'t There" test',
+      save: 'Day 2: Wins I used to call no big deal',
+      hint: 'Would things have fallen apart? Would deadlines have been missed? Would errors have gone uncaught? Would customers have been lost?',
+      groups: [1, 2, 3, 4, 5].map((n) => ({
+        title: `Win ${n}`,
+        lines: ['Something you did that you call "not a big deal"', "What would have happened if you weren't there?"],
+      })),
     },
   ],
   3: [
@@ -135,7 +220,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
       kind: 'template',
       id: 'company-prompt',
       label: 'The company list prompt',
-      hint: 'Paste it into ChatGPT, Claude or any AI assistant.',
+      hint: 'Paste it into a new chat inside your career project.',
       text: "I'm looking for a new role as a [your target title] in [your industry or interest area]. Create a prospective company list of organizations I should target. Include: company name, URL, brief description, and location. Format as a table.",
     },
     {
@@ -149,6 +234,13 @@ export const adventTools: Record<number, ToolBlock[]> = {
         { label: 'Hidden teams', text: 'Show me companies like these that are housed within larger organizations, like venture studios within IBM or innovation labs within banks.' },
         { label: 'More like my favourites', text: "Here are the ones I'm most interested in. Find patterns and give me 20 more companies like these." },
       ],
+    },
+    {
+      kind: 'notes',
+      id: 'top-ten',
+      label: 'Your 10',
+      save: 'Day 3: My target companies',
+      fields: [{ label: 'The 10 companies you picked, one per line', rows: 6 }],
     },
   ],
   4: [
@@ -168,14 +260,25 @@ export const adventTools: Record<number, ToolBlock[]> = {
   ],
   5: [
     {
-      kind: 'worksheet',
-      id: 'werent-there',
-      label: 'The "If You Weren\'t There" test',
-      hint: 'Would things have fallen apart? Would deadlines have been missed? Would errors have gone uncaught? Would customers have been lost?',
-      groups: [1, 2, 3, 4, 5].map((n) => ({
-        title: `Win ${n}`,
-        lines: ['Something you did that you call "not a big deal"', "What would have happened if you weren't there?"],
-      })),
+      kind: 'cost',
+      id: 'cost',
+      label: 'What one more month costs',
+      email: [
+        'Your target salary divided by 12 is one month.',
+        'Divided by 52 is one week. Divided by 260 working days is one day.',
+        'Example: $130,000 a year is $10,833 a month, $2,500 a week and $500 a day.',
+      ],
+    },
+    {
+      kind: 'pitch',
+      id: 'pitch',
+      heading: 'Want to make that number smaller?',
+      body: [
+        "That weekly number is the reason I built Land and Level Up. We rebuild your resume and LinkedIn together, then work your real search live, as a group, with me right there with you.",
+        "If working together gets you hired even one week sooner, that's one week of that number back in your pocket.",
+      ],
+      program: { label: 'See Land and Level Up', href: '/land-and-level-up' },
+      call: { lead: "Not sure it's a fit? Let's talk it through.", label: 'Book a free fit call', href: '/book-a-call' },
     },
   ],
   6: [
@@ -188,6 +291,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'worksheet',
       id: 'evidence',
+      save: "Day 6: What people say I'm great at",
       label: 'Your Evidence note',
       hint: 'Paste each reply here as it comes in.',
       groups: [{ title: 'What they said', lines: ['Reply 1', 'Reply 2', 'Reply 3'] }],
@@ -209,6 +313,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'xyz',
       id: 'xyz',
+      save: 'Day 8: Resume bullet (XYZ)',
       label: 'Build your bullet, then score it',
       email: [
         'The formula: Achieved X, as measured by Y, by doing Z.',
@@ -232,6 +337,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'percent',
       id: 'percent',
+      save: 'Day 9: Bullet with raw numbers',
       label: 'Percentage and raw numbers, together',
       email: [
         'Take the new number minus the old number, divide by the old number, and multiply by 100.',
@@ -266,11 +372,19 @@ export const adventTools: Record<number, ToolBlock[]> = {
         },
       ],
     },
+    {
+      kind: 'notes',
+      id: 'summary-text',
+      label: 'Your summary, updated',
+      save: 'Day 10: My professional summary',
+      fields: [{ label: 'Your professional summary', rows: 5 }],
+    },
   ],
   11: [
     {
       kind: 'template',
       id: 'headline',
+      save: 'Day 11: My LinkedIn headline',
       label: 'Headline builder',
       hint: 'Target Role + Key Skills + Who You Help. Name real tools: "SEO, Paid Media, HubSpot" beats "experienced in marketing."',
       text: '[Target role] | [Key skills or tools] | [Who you help or what you deliver]',
@@ -343,6 +457,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'template',
       id: 'outreach',
+      save: 'Day 15: My outreach email',
       label: 'Your outreach email',
       hint: 'Three parts: why them, one thing you did, a small ask. Write it, send it, clear the fields, go again.',
       text: "Hi [first name],\n\nYour [post, talk or project] caught my attention, especially [the specific thing you noticed].\n\nI'm a [your role], and I recently [one relevant accomplishment, with a number].\n\nWould you be open to a 15-minute chat in the next couple of weeks? I'd love to hear how your team thinks about [the topic].\n\n[Your name]",
@@ -355,6 +470,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'template',
       id: 'micro-ask',
+      save: 'Day 16: My micro-ask',
       label: 'Your micro-ask',
       hint: 'One specific question they can answer in a line or two.',
       text: "Hi [Name], I'm researching companies in [industry] and your background caught my attention. Quick question: what were some of the top competitors you considered before joining [Company]?",
@@ -385,12 +501,13 @@ export const adventTools: Record<number, ToolBlock[]> = {
       kind: 'template',
       id: 'event-prompt',
       label: 'Find the event',
-      hint: 'Paste it into ChatGPT, Claude or any AI assistant.',
+      hint: 'Paste it into a new chat inside your career project.',
       text: 'Make a list of conferences and events related to [your industry] in [your city]. Output the result as a 5 column table: Name, Location, Date, Description, Website URL.',
     },
     {
       kind: 'template',
       id: 'volunteer-email',
+      save: 'Day 18: Event volunteer email',
       label: 'The volunteer email',
       hint: 'Still employed? Swap the "between jobs" line for your own reason the ticket is out of reach.',
       text: "Hi [organizer name],\n\nI hope you're having a nice week!\n\nI wanted to reach out because I just came across the upcoming [event name] event in [city] on [date]. I'm a [profession] looking to learn from the industry leaders in [industry or field].\n\nI'm currently between jobs, which makes the admission price a barrier for me to attend. Knowing that, I would still love to be involved. Are there any opportunities to volunteer with the event?\n\nThanks for your time! I'm excited to find ways to bring value to this incredible event! I look forward to hearing from you!\n\n[Your name]\n[Job title]\n[LinkedIn URL]",
@@ -400,6 +517,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'story',
       id: 'star',
+      save: 'Day 19: Story 1, my biggest success',
       label: 'Your biggest-success story',
       target: { min: 150, max: 200, seconds: '60 to 90 seconds' },
       parts: [
@@ -415,6 +533,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'story',
       id: 'tmay',
+      save: 'Day 20: Tell me about yourself',
       label: 'Your "Tell me about yourself"',
       target: { min: 110, max: 150, seconds: 'under 60 seconds' },
       parts: [
@@ -427,10 +546,10 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'snippets',
       id: 'tmay-prompt',
-      label: 'Stuck? Get a first draft from AI, then rewrite it in your own words',
+      label: 'Stuck? Ask your career project for a first draft, then rewrite it in your own words',
       items: [
         {
-          text: 'Here\'s my resume and a brief origin story of my career. Write a 60-second "tell me about yourself" answer following this structure: who I am, what I\'ve done, and why I\'m excited about this role.',
+          text: 'Using my resume and my notes in this project, write a 60-second "tell me about yourself" answer following this structure: who I am, what I\'ve done, and why I\'m excited about this role.',
         },
       ],
     },
@@ -439,6 +558,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'template',
       id: 'redirect',
+      save: 'Day 21: My redirect',
       label: 'Your redirect',
       text: "I don't have direct experience with [X: what they asked for], but I DO have experience with [Y: the closest thing you've done], which is similar because [Z: the specific connection].",
       long: ['Z: the specific connection'],
@@ -464,6 +584,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'numbers',
       id: 'numbers',
+      save: 'Day 22: My salary numbers',
       label: 'Find your three numbers',
       email: [
         'The low end of the market range (the 25th percentile) is your walk-away.',
@@ -477,6 +598,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'template',
       id: 'ask-script',
+      save: 'Day 23: My salary ask',
       label: 'Your ask, word for word',
       text: "I've done some research on the market rate for this role, and based on my experience and the scope of this position, I was hoping we could get closer to [your target number]. I'm basing that on [data point 1] and [data point 2]. Is there flexibility there?",
     },
@@ -495,6 +617,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
     {
       kind: 'planner',
       id: 'planner',
+      save: 'Day 24: My January plan',
       label: 'Your week of January 4',
       email: [
         'Your minimum for the week:',

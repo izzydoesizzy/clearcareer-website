@@ -1873,6 +1873,104 @@
   }
 }
 
+/* "Copy" plus "Copy for my project" */
+.adv-copies {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  margin-left: auto;
+  text-align: right;
+}
+
+.adv-copies-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.adv-copies-hint {
+  max-width: 320px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--adv-ink-soft);
+}
+
+.adv-copy[data-quiet='true'] {
+  background: #fff;
+  color: var(--adv-ink);
+  box-shadow: inset 0 0 0 1px rgba(106, 84, 68, 0.3);
+}
+
+.adv-copy[data-quiet='true'][data-copied='true'] {
+  background: #1f5a3f;
+  color: #fff8e8;
+  box-shadow: none;
+}
+
+/* Day 5: the invitation */
+.adv-pitch {
+  margin: 0;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b1640, #030620);
+  color: #fff6e0;
+  box-shadow: inset 0 0 0 1px rgba(236, 193, 98, 0.55), 0 10px 24px -14px rgba(3, 6, 32, 0.8);
+}
+
+.adv-pitch-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  color: var(--adv-gold-light);
+}
+
+.adv-pitch-text {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 246, 224, 0.92);
+}
+
+.adv-pitch-actions {
+  margin: 14px 0 12px;
+}
+
+.adv-pitch-call {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(255, 246, 224, 0.8);
+}
+
+.adv-pitch-call a {
+  color: var(--adv-gold-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.adv-pitch a:focus-visible {
+  outline: 3px solid var(--adv-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .adv-copies {
+    justify-items: stretch;
+    text-align: left;
+    width: 100%;
+  }
+
+  .adv-copies-buttons {
+    justify-content: flex-start;
+  }
+}
+
 /* ── Closing section and footer ───────────────────────────────────────── */
 
 .adv-cta {

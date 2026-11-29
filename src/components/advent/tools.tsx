@@ -6,6 +6,8 @@ import type {
   ChecklistBlock,
   CustomBlock,
   ExamplesBlock,
+  NotesBlock,
+  PitchBlock,
   SnippetsBlock,
   StoryBlock,
   TemplateBlock,
@@ -86,7 +88,7 @@ const toNumber = (text: string | undefined) => {
 };
 const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
+function CopyButton({ text, label = 'Copy', quiet = false }: { text: string; label?: string; quiet?: boolean }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -111,12 +113,29 @@ function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) 
   };
 
   return (
-    <button type="button" className="adv-copy" data-copied={copied ? 'true' : 'false'} onClick={copy}>
+    <button type="button" className="adv-copy" data-quiet={quiet ? 'true' : 'false'} data-copied={copied ? 'true' : 'false'} onClick={copy}>
       <svg viewBox="0 0 16 16" aria-hidden="true">
         {copied ? <path d="M3 8.5l3.2 3.2L13 5" /> : <path d="M5.5 5.5V3H13v7.5h-2.5M3 5.5h7.5V13H3z" />}
       </svg>
       <span aria-live="polite">{copied ? 'Copied!' : label}</span>
     </button>
+  );
+}
+
+/** The work under its project heading, so the AI knows what it's looking at. */
+export const forProject = (title: string, text: string) => `## ${title}\n\n${text.trim()}\n`;
+
+/** "Copy" plus "Copy for my project". Without a save title, just "Copy". */
+function Copies({ text, save, saveHint, label = 'Copy' }: { text: string; save?: string; saveHint?: string; label?: string }) {
+  if (!save) return <CopyButton text={text} label={label} />;
+  return (
+    <span className="adv-copies">
+      <span className="adv-copies-buttons">
+        <CopyButton text={text} label={label} quiet />
+        <CopyButton text={forProject(save, text)} label="Copy for my project" />
+      </span>
+      <span className="adv-copies-hint">{saveHint ?? 'Then paste it into your career project.'}</span>
+    </span>
   );
 }
 
@@ -245,7 +264,7 @@ function TemplateTool({ block }: { block: TemplateBlock }) {
               {size} of {block.count.max} {block.count.unit}. {block.count.note}
             </span>
           )}
-          <CopyButton text={output} />
+          <Copies text={output} save={block.save} saveHint={block.saveHint} />
         </div>
       </div>
     </Block>
@@ -309,7 +328,7 @@ function WorksheetTool({ block }: { block: WorksheetBlock }) {
         ))}
       </div>
       <div className="adv-tool-foot">
-        <CopyButton text={asText} label="Copy all" />
+        <Copies text={asText} label="Copy all" save={block.save} saveHint={block.saveHint} />
       </div>
     </Block>
   );
@@ -369,7 +388,7 @@ function StoryTool({ block }: { block: StoryBlock }) {
         <span className="adv-count" data-over={words > max ? 'true' : 'false'}>
           {words} words. Aim for {min} to {max}, which is {seconds} out loud. {verdict}
         </span>
-        <CopyButton text={story} />
+        <Copies text={story} save={block.save} saveHint={block.saveHint} />
       </div>
     </Block>
   );
@@ -497,7 +516,7 @@ function PercentTool({ block }: { block: CustomBlock }) {
           </p>
           <div className="adv-preview-foot">
             <span className="adv-count">Swap in your own verb: grew, cut, lifted, shortened.</span>
-            <CopyButton text={result.sentence} />
+            <Copies text={result.sentence} save={block.save} saveHint={block.saveHint} />
           </div>
         </div>
       )}
@@ -683,7 +702,7 @@ function NumbersTool({ block }: { block: CustomBlock }) {
               <dd>{high ? dollars(high) : '?'}</dd>
             </div>
           </dl>
-          <CopyButton text={note} />
+          <Copies text={note} save={block.save} saveHint={block.saveHint} />
         </div>
       )}
     </Block>
@@ -740,7 +759,7 @@ function XyzTool({ block }: { block: CustomBlock }) {
             ))}
           </ul>
           <div className="adv-tool-foot">
-            <CopyButton text={bullet} label="Copy bullet" />
+            <Copies text={bullet} label="Copy bullet" save={block.save} saveHint={block.saveHint} />
           </div>
         </div>
       )}
@@ -829,17 +848,85 @@ function PlannerTool({ block }: { block: CustomBlock }) {
       <div className="adv-preview">
         <p>{plan}</p>
         <div className="adv-preview-foot">
-          <CopyButton text={plan} label="Copy the plan" />
+          <Copies text={plan} label="Copy the plan" save={block.save} saveHint={block.saveHint} />
         </div>
       </div>
     </Block>
   );
 }
 
+/* ── Notes: free-text boxes for something worth keeping ───────────────── */
+
+function NotesTool({ block }: { block: NotesBlock }) {
+  const { values, set } = useWork(block.id);
+  const text = block.fields
+    .map((field, i) => {
+      const value = (values[String(i)] ?? '').trim();
+      return block.fields.length > 1 && value ? `${field.label}:\n${value}` : value;
+    })
+    .filter(Boolean)
+    .join('\n\n');
+
+  return (
+    <Block label={block.label} hint={block.hint}>
+      <div className="adv-fields">
+        {block.fields.map((field, i) => (
+          <label key={i} className="adv-field">
+            <span className="adv-field-label">{field.label}</span>
+            <textarea
+              className="adv-input"
+              rows={field.rows ?? 4}
+              placeholder={field.placeholder}
+              value={values[String(i)] ?? ''}
+              onChange={(e) => set(String(i), e.target.value)}
+            />
+          </label>
+        ))}
+      </div>
+      {text && (
+        <div className="adv-tool-foot">
+          <Copies text={text} save={block.save} saveHint={block.saveHint} />
+        </div>
+      )}
+    </Block>
+  );
+}
+
+/* ── Day 5: a gentle invitation, with a call for anyone unsure ────────── */
+
+function PitchTool({ block, day }: { block: PitchBlock; day: number }) {
+  const tag = `utm_source=advent&utm_medium=door&utm_campaign=advent-${String(day).padStart(2, '0')}`;
+  return (
+    <section className="adv-pitch" data-rise>
+      <h3 className="adv-pitch-heading">{block.heading}</h3>
+      {block.body.map((para, i) => (
+        <p key={i} className="adv-pitch-text">
+          {para}
+        </p>
+      ))}
+      <div className="adv-pitch-actions">
+        <a className="adv-btn adv-btn--primary adv-btn--small" href={`${block.program.href}?${tag}`} target="_blank" rel="noopener">
+          {block.program.label}
+        </a>
+      </div>
+      <p className="adv-pitch-call">
+        {block.call.lead}{' '}
+        <a href={`${block.call.href}?${tag}`} target="_blank" rel="noopener">
+          {block.call.label}
+        </a>
+      </p>
+    </section>
+  );
+}
+
 /* ── Putting a door's tools together ──────────────────────────────────── */
 
-function ToolView({ block }: { block: ToolBlock }) {
+function ToolView({ block, day }: { block: ToolBlock; day: number }) {
   switch (block.kind) {
+    case 'notes':
+      return <NotesTool block={block} />;
+    case 'pitch':
+      return <PitchTool block={block} day={day} />;
     case 'template':
       return <TemplateTool block={block} />;
     case 'snippets':
@@ -877,7 +964,7 @@ export function AdventTools({ day }: { day: number }) {
   return (
     <div className="adv-tools">
       {blocks.map((block) => (
-        <ToolView key={block.id} block={block} />
+        <ToolView key={block.id} block={block} day={day} />
       ))}
     </div>
   );

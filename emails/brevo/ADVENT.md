@@ -11,11 +11,11 @@ Send each one as a scheduled Brevo campaign to the list "Advent Calendar 2026" (
 
 | Door | Send (Toronto) | Subject | Preview text | File |
 |---|---|---|---|---|
-| 1 | 2026-12-01 07:00 ET | Door 1: five columns before anything else | Grab a pen. This one takes 15 minutes. | advent-01.html |
-| 2 | 2026-12-02 07:00 ET | What does one more month cost you? | One number. One sticky note. | advent-02.html |
+| 1 | 2026-12-01 07:00 ET | Door 1: give your search a home | One project, one prompt, one map. About 20 minutes. | advent-01.html |
+| 2 | 2026-12-02 07:00 ET | The stuff you call "not a big deal" | Five wins you've been waving off. | advent-02.html |
 | 3 | 2026-12-03 07:00 ET | Stop looking for jobs. Start picking companies. | One prompt gets you a list in about two minutes. | advent-03.html |
 | 4 | 2026-12-04 07:00 ET | Your job search needs a spreadsheet | Seven columns. Ten minutes. Then it's the weekend. | advent-04.html |
-| 5 | 2026-12-05 07:00 ET | The stuff you call "not a big deal" | A lighter one for Saturday. No resume needed. | advent-05.html |
+| 5 | 2026-12-05 07:00 ET | What does one more month cost you? | One number. One sticky note. And a question for you. | advent-05.html |
 | 6 | 2026-12-06 07:00 ET | Three texts. That's all today. | Let the people who know your work tell you what they see. | advent-06.html |
 | 7 | 2026-12-07 07:00 ET | Grab a highlighter | We're only counting today. No rewriting. | advent-07.html |
 | 8 | 2026-12-08 07:00 ET | One bullet. That's it. | Achieved X, as measured by Y, by doing Z. | advent-08.html |

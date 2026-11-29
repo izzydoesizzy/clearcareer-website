@@ -31,22 +31,23 @@ export const ADVENT_INVITATION = {
 export const adventEmailCopy: AdventEmailCopy[] = [
   {
     day: 1,
-    subject: 'Door 1: five columns before anything else',
-    preheader: 'Grab a pen. This one takes 15 minutes.',
+    subject: 'Door 1: give your search a home',
+    preheader: 'One project, one prompt, one map. About 20 minutes.',
     note: [
       "Welcome to day 1. I'm so glad you're here.",
-      "Quick confession. I have ADHD, and a job search without a target is my grocery store nightmare. No list. Zig-zagging the aisles. An hour later I'm exhausted and I still forgot the milk.",
-      "So before we touch a resume, we make the list. Five columns. Three things in each. That's today.",
+      "Quick confession. I have ADHD, and a job search without a plan is my grocery store nightmare. No list. Zig-zagging the aisles. An hour later I'm exhausted and I still forgot the milk.",
+      'So today we make the list, and we give it a home: one Claude or ChatGPT project that holds your whole search. Every day this month, what you make goes in there.',
+      "By Christmas Eve you'll have an assistant that knows your wins, your numbers and your stories. No more starting from a blank chat.",
     ],
   },
   {
     day: 2,
-    subject: 'What does one more month cost you?',
-    preheader: 'One number. One sticky note.',
+    subject: 'The stuff you call "not a big deal"',
+    preheader: "Five wins you've been waving off.",
     note: [
-      "Money gets tight when you're between roles. I've been there. I didn't have money to burn either.",
-      "Today's number isn't here to scare you. It's here to give the next 23 days a reason.",
-      'When 15 minutes feels like a lot this month, look at the sticky note.',
+      'Here\'s something I hear on almost every call: "Oh, that? That was my job."',
+      'Then we dig, and it turns out that "job" kept a client from walking, or saved the team a week every month.',
+      'Today we catch five of those before you wave them off again. They go straight into your career project. Next week, they become the numbers on your resume.',
     ],
   },
   {
@@ -72,13 +73,13 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 5,
-    subject: 'The stuff you call "not a big deal"',
-    preheader: 'A lighter one for Saturday. No resume needed.',
+    subject: 'What does one more month cost you?',
+    preheader: 'One number. One sticky note. And a question for you.',
     note: [
-      'Happy Saturday!',
-      'Here\'s something I hear on almost every call: "Oh, that? That was my job."',
-      'Then we dig, and it turns out that "job" kept a client from walking, or saved the team a week every month.',
-      'Today we catch five of those before you wave them off again.',
+      'Happy Saturday! A short one today.',
+      "Money gets tight when you're between roles. I've been there. I didn't have money to burn either.",
+      "Today's number isn't here to scare you. It's here to give the rest of this month a reason.",
+      'When 15 minutes feels like a lot, look at the sticky note.',
     ],
   },
   {

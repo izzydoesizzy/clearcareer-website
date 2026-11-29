@@ -69,6 +69,34 @@ describe('what is built into each door', () => {
     for (const c of adventChallenges) expect(c).not.toHaveProperty('link');
   });
 
+  it('only ever links out from the day 5 invitation', () => {
+    const pitches = Object.entries(adventTools).flatMap(([day, blocks]) => blocks.filter((b) => b.kind === 'pitch').map(() => Number(day)));
+    expect(pitches).toEqual([5]);
+    const withoutPitch = Object.values(adventTools).flat().filter((b) => b.kind !== 'pitch');
+    expect(JSON.stringify(withoutPitch)).not.toMatch(/href|\/land-and-level-up|\/book-a-call/);
+    const pitch = adventTools[5].find((b) => b.kind === 'pitch');
+    expect(pitch && 'program' in pitch && pitch.program.href).toBe('/land-and-level-up');
+    expect(pitch && 'call' in pitch && pitch.call.href).toBe('/book-a-call');
+  });
+
+  it('saves the work worth keeping into the career project, under its own day', () => {
+    const saves = Object.entries(adventTools).flatMap(([day, blocks]) =>
+      blocks.flatMap((b) => ('save' in b && b.save ? [{ day: Number(day), title: b.save }] : [])),
+    );
+    expect(new Set(saves.map((s) => s.day)).size).toBeGreaterThanOrEqual(15);
+    for (const { day, title } of saves) expect(title.startsWith(`Day ${day}: `), title).toBe(true);
+    expect(new Set(saves.map((s) => s.title)).size).toBe(saves.length);
+  });
+
+  it('sets up the career project on day 1, before anything else', () => {
+    const day1 = adventTools[1];
+    expect(day1[0].kind).toBe('template');
+    expect(day1[0].id).toBe('project-instructions');
+    expect(adventChallenges[0].title).toBe('Set up your career project');
+    expect(adventChallenges[4].title).toBe('Do the one-month math');
+    expect(adventTools[5][0].kind).toBe('cost');
+  });
+
   it('uses unique ids, so saved work never collides', () => {
     const ids = Object.values(adventTools).flat().map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);
