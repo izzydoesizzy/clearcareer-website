@@ -64,6 +64,16 @@ const utm = (day: number) => `utm_source=email&amp;utm_medium=advent&amp;utm_cam
 
 /** The door on the site. "sub=1" tells the page this person already signed up. */
 export const adventDoorUrl = (day: number) => `${SITE_URL}/advent?door=${day}&amp;sub=1&amp;${utm(day)}`;
+/** A star link: opens the door with this many stars given. */
+export const adventRateUrl = (day: number, stars: number) => `${SITE_URL}/advent?door=${day}&amp;sub=1&amp;rate=${stars}&amp;${utm(day)}`;
+
+/** One quiet line: how useful was today's door, 1 to 5. */
+function RATE(day: number): string {
+  const links = [1, 2, 3, 4, 5]
+    .map((n) => `<a href="${adventRateUrl(day, n)}" style="display:inline-block;min-width:30px;padding:4px 0;color:${C.goldDark};font-weight:700;text-decoration:none;" aria-label="${n} ${n === 1 ? 'star' : 'stars'}">&#9733;&nbsp;${n}</a>`)
+    .join(' ');
+  return `<p style="margin:16px 0 0;font-family:${FONTS.body};font-size:14px;line-height:1.6;color:${C.inkSoft};" class="email-text-muted">How useful was today's door? ${links}</p>`;
+}
 
 const P = (h: string, extra = '') =>
   `<p style="margin:0 0 16px;font-family:${FONTS.body};font-size:16px;line-height:1.7;color:${C.ink};${extra}" class="email-text">${h}</p>`;
@@ -176,6 +186,7 @@ ${NUMBERED(c.steps)}
 ${tools}
 ${c.example ? BEFORE_AFTER(c.example.before, c.example.after) : ''}
 <p style="margin:18px 0 6px;font-family:${FONTS.heading};font-size:20px;line-height:1.35;color:${C.redText};" class="email-heading">${esc(c.closer)}</p>
+${RATE(c.day)}
 </td></tr></table>`;
 }
 

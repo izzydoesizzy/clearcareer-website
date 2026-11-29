@@ -51,6 +51,136 @@ function writeStore(key: string, value: string) {
   }
 }
 
+/* ── How useful was this door? ──────────────────────────────────────── */
+
+function readRatings(): Record<string, number> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ADVENT_STORAGE.ratings) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function raterId(): string {
+  try {
+    let id = localStorage.getItem(ADVENT_STORAGE.rater) || '';
+    if (!/^[a-z0-9]{8,32}$/i.test(id)) {
+      const bytes = new Uint8Array(9);
+      crypto.getRandomValues(bytes);
+      id = Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 16);
+      localStorage.setItem(ADVENT_STORAGE.rater, id);
+    }
+    return id;
+  } catch {
+    return Math.random().toString(36).slice(2, 14).padEnd(10, '0');
+  }
+}
+
+/** Saves the stars here, and sends them (anonymously) to Izzy's ratings sheet. */
+export function sendRating(day: number, stars: number, comment = '') {
+  const all = readRatings();
+  all[String(day)] = stars;
+  writeStore(ADVENT_STORAGE.ratings, JSON.stringify(all));
+  const body = JSON.stringify({ day, stars, id: raterId(), comment });
+  fetch('/api/advent/rate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {
+    /* A rating that doesn't arrive is fine. */
+  });
+}
+
+const STAR_PATH = 'M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z';
+
+function DoorRating({ day }: { day: number }) {
+  const [stars, setStars] = useState(0);
+  const [hover, setHover] = useState(0);
+  const [comment, setComment] = useState('');
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    setStars(readRatings()[String(day)] ?? 0);
+    setHover(0);
+    setComment('');
+    setSent(false);
+    const sync = () => setStars(readRatings()[String(day)] ?? 0);
+    window.addEventListener('advent-rated', sync);
+    return () => window.removeEventListener('advent-rated', sync);
+  }, [day]);
+
+  const rate = (n: number) => {
+    setStars(n);
+    setSent(false);
+    sendRating(day, n);
+  };
+  const shown = hover || stars;
+
+  return (
+    <div className="adv-rate" data-rated={stars ? 'true' : 'false'}>
+      <div className="adv-rate-row">
+        <span className="adv-rate-label" id={`adv-rate-${day}`}>
+          How useful was today's door?
+        </span>
+        <span className="adv-rate-stars" role="radiogroup" aria-labelledby={`adv-rate-${day}`} onPointerLeave={() => setHover(0)}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={stars === n}
+              aria-label={n === 1 ? '1 star' : `${n} stars`}
+              className="adv-star"
+              data-on={n <= shown ? 'true' : 'false'}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(n)}
+              onClick={() => rate(n)}
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d={STAR_PATH} />
+              </svg>
+            </button>
+          ))}
+        </span>
+        {stars > 0 && (
+          <span className="adv-rate-thanks" role="status">
+            Thanks. That helps me make these better.
+          </span>
+        )}
+      </div>
+      {stars > 0 && stars <= 3 && (
+        <form
+          className="adv-rate-more"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!comment.trim()) return;
+            sendRating(day, stars, comment.trim());
+            setSent(true);
+          }}
+        >
+          {sent ? (
+            <p className="adv-rate-sent">Got it. Thank you for telling me.</p>
+          ) : (
+            <>
+              <label className="sr-only" htmlFor={`adv-rate-more-${day}`}>
+                What would have made it more useful?
+              </label>
+              <input
+                id={`adv-rate-more-${day}`}
+                className="adv-input"
+                type="text"
+                maxLength={500}
+                placeholder="What would have made it more useful?"
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+              />
+              <button type="submit" className="adv-link" disabled={!comment.trim()}>
+                Send
+              </button>
+            </>
+          )}
+        </form>
+      )}
+    </div>
+  );
+}
+
 function centreOf(el: Element) {
   const r = el.getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, rect: r };
@@ -132,7 +262,15 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
     // Links in the daily emails look like /advent?door=8&sub=1. "sub" means this person already
     // signed up, so they aren't asked for their email again on a new device.
     const door = Number(params.get('door'));
-    if (Number.isInteger(door) && door >= 1 && door <= TOTAL) wantedDoor.current = door;
+    if (Number.isInteger(door) && door >= 1 && door <= TOTAL) {
+      wantedDoor.current = door;
+      // The star links in the emails add rate=1 to 5.
+      const rate = Number(params.get('rate'));
+      if (Number.isInteger(rate) && rate >= 1 && rate <= 5) {
+        sendRating(door, rate);
+        window.dispatchEvent(new Event('advent-rated'));
+      }
+    }
     if (params.get('sub') === '1') {
       writeStore(ADVENT_STORAGE.unlocked, 'true');
       setUnlocked(true);
@@ -141,6 +279,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
       const url = new URL(window.location.href);
       url.searchParams.delete('door');
       url.searchParams.delete('sub');
+      url.searchParams.delete('rate');
       window.history.replaceState(null, '', url);
     }
     try {
@@ -1026,6 +1165,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
               <p className="adv-closer" data-rise>
                 {challenge.closer}
               </p>
+              <DoorRating day={challenge.day} />
               <div className="adv-card-actions" data-rise>
                 <button
                   type="button"

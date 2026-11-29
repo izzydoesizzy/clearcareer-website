@@ -106,6 +106,36 @@ export function google(env: GoogleEnv) {
       });
     },
 
+    /** The id of a file this app created with this exact name, oldest first, or ''. */
+    async findFile(name: string, mimeType: string): Promise<string> {
+      const q = `name = '${name.replace(/'/g, "\\'")}' and mimeType = '${mimeType}' and trashed = false`;
+      const r = await call(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&orderBy=createdTime&fields=files(id)&pageSize=1`);
+      const j = (await r.json()) as { files?: { id: string }[] };
+      return j.files?.[0]?.id ?? '';
+    },
+
+    /** A new spreadsheet in the Drive root, with these tabs and their rows already filled in. */
+    async createSheet(name: string, tabs: { title: string; rows: (string | number)[][] }[]): Promise<string> {
+      const r = await call('https://sheets.googleapis.com/v4/spreadsheets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          properties: { title: name },
+          sheets: tabs.map((t, i) => ({ properties: { sheetId: i, title: t.title, gridProperties: { frozenRowCount: 1 } } })),
+        }),
+      });
+      const { spreadsheetId } = (await r.json()) as { spreadsheetId: string };
+      await call(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values:batchUpdate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          valueInputOption: 'USER_ENTERED',
+          data: tabs.map((t) => ({ range: `${t.title}!A1`, values: t.rows })),
+        }),
+      });
+      return spreadsheetId;
+    },
+
     /** Update cells in the row whose column B equals `email`. Columns are letters, e.g. { H: 'Yes' }. */
     async updateRowByEmail(sheetId: string, tab: string, email: string, cells: Record<string, string>) {
       const r = await call(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(`${tab}!B:B`)}`);

@@ -58,6 +58,14 @@ describe('advent daily emails', () => {
     }
   });
 
+  it('asks how useful the door was, with five star links to that same door', () => {
+    for (const e of emails) {
+      expect(visible(e.html), `door ${e.day}`).toContain("How useful was today's door?");
+      for (let n = 1; n <= 5; n++) expect(e.html, `door ${e.day} star ${n}`).toContain(`/advent?door=${e.day}&amp;sub=1&amp;rate=${n}&amp;`);
+      expect(e.html).not.toContain('rate=6');
+    }
+  });
+
   it('only links to the door and to Land and Level Up (and, on day 5, the free call)', () => {
     for (const e of emails) {
       const body = e.html.slice(e.html.indexOf('<body'), e.html.indexOf('<!-- Social Links -->'));

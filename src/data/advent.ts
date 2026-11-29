@@ -46,6 +46,10 @@ export const ADVENT_STORAGE = {
   work: 'advent_2026_work',
   /** Set by the door passcode: every door open, whatever the date. */
   master: 'advent_2026_master',
+  /** Stars given to each door, { "9": 4 }. */
+  ratings: 'advent_2026_ratings',
+  /** A random id, so a changed rating replaces the old one. Never an email. */
+  rater: 'advent_2026_rater',
 } as const;
 export const ADVENT_SOURCE = 'advent-2026';
 
