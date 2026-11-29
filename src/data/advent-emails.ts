@@ -49,6 +49,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
       "The same work gets posted under different names. Client Partner, Account Manager, Customer Success Manager. If you only search one, you never see the others.",
       'So today your career project reads your resume and finds the names employers actually use. Then we set alerts on LinkedIn, Indeed and Google, and new postings come to you.',
       "Keep the searches simple: three titles, quotes around each, OR in capitals. Pile on more and LinkedIn quietly stops working.",
+      'Then we put an AI on the morning shift. It finds new postings every weekday and scores each one out of 100, so you only open the good ones.',
     ],
   },
   {
@@ -117,11 +118,11 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   {
     day: 9,
     subject: 'Score it before you apply',
-    preheader: 'Six parts. 12 points. One honest call.',
+    preheader: 'Six quick calls. One score out of 100.',
     note: [
       "Here's a pattern I see all the time. Someone applies to everything that looks close. Forty applications, fifty, sixty. Each one gets a rushed resume and no follow-up. Nothing comes back, and they decide the problem is them.",
       "The problem usually isn't you. It's the spread.",
-      'So today you get the tool I use to decide: six parts, 0 to 2 points each. A 9 or higher, go all in. Under 6, let it go without guilt.',
+      'So today you get the tool I use to decide: six quick calls, turned into a score out of 100. 75 or higher, go all in. Under 50, let it go without guilt.',
     ],
   },
   {

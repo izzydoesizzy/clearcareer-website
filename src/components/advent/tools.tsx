@@ -1466,7 +1466,7 @@ function FitTool({ block }: { block: CustomBlock }) {
   const role = posting.split('\n').map((l) => l.trim()).find(Boolean) ?? 'The posting';
   const text = [
     `Posting: ${role}`,
-    complete ? `Fit Score: ${result.total} of 12 (${result.verdict})` : `Fit Score: ${scored.length} of 6 parts scored`,
+    complete ? `Fit Score: ${result.score} out of 100 (${result.verdict})` : `Fit Score: ${scored.length} of 6 parts scored`,
     FIT_PARTS.map((p, i) => `${p.label}: ${values[`p:${p.key}`] !== undefined && values[`p:${p.key}`] !== '' ? parts[i] : '?'}`).join(', '),
     words.length ? `Keywords it repeats: ${words.join(', ')}` : '',
     resume && missing.length ? `Missing from my resume: ${missing.join(', ')}` : '',
@@ -1503,7 +1503,7 @@ function FitTool({ block }: { block: CustomBlock }) {
         })}
       </div>
       <div className="adv-verdict" data-verdict={complete ? result.verdict : 'pending'}>
-        <span className="adv-verdict-score">{complete ? `${result.total}/12` : `${scored.length}/6`}</span>
+        <span className="adv-verdict-score">{complete ? `${result.score}/100` : `${scored.length} of 6`}</span>
         <span>
           <strong>{complete ? result.verdict : 'Score all six parts'}</strong>
           {complete ? ` ${result.advice}` : ' Stuck between two? Pick the lower one.'}

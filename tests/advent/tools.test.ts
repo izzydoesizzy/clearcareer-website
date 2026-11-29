@@ -110,7 +110,8 @@ describe('what is built into each door', () => {
     expect(fit && fit.kind === 'prompt' && fit.text).toBeTruthy();
     const fitText = fit && fit.kind === 'prompt' ? fit.text : '';
     for (const part of ['Skills match', 'Experience level', 'Industry fit', 'Location or remote', 'Growth potential', 'Compensation']) expect(fitText).toContain(part);
-    expect(fitText).toContain('9 to 12 APPLY, 6 to 8 CONSIDER, 0 to 5 SKIP');
+    expect(fitText).toContain('75 to 100 APPLY, 50 to 74 CONSIDER, under 50 SKIP');
+    expect(JSON.stringify(adventTools) + JSON.stringify(adventChallenges)).not.toMatch(/out of 12|9 to 12|\/12\b/);
     expect(fitText.endsWith('Job posting:\n[Paste the job posting here]')).toBe(true);
     const gap = adventTools[21].find((b) => b.kind === 'prompt');
     expect(gap && gap.kind === 'prompt' && gap.attach).toEqual(['gaps', 'fit']);
@@ -144,6 +145,19 @@ describe('what is built into each door', () => {
     expect(adventTools[2].find((b) => b.kind === 'titles')?.fold).toBeTruthy();
   });
 
+  it('writes a daily job scout that works on its own and scores every posting out of 100', () => {
+    const scout = adventTools[2].find((b) => b.id === 'scout-prompt');
+    const text = scout && scout.kind === 'prompt' ? scout.text : '';
+    expect(text).toContain("A scheduled task can't see this project or ask me questions");
+    expect(text).toContain('every weekday morning');
+    expect(text).toContain('Never make up a posting.');
+    for (const part of ['skills match', 'experience level', 'industry fit', 'location or remote', 'growth potential', 'pay']) expect(text).toContain(part);
+    expect(text).toContain('divide by 12 and multiply by 100 for a score out of 100');
+    expect(text).toContain('Show only the postings that score 50 or more');
+    const setup = adventTools[2].find((b) => b.id === 'alerts-setup');
+    expect(setup && setup.kind === 'checklist' && setup.items.some((i) => i.detail?.includes('open Scheduled in the sidebar'))).toBe(true);
+  });
+
   it('has one prompt on day 21, covering the gaps and the objections', () => {
     const prompts = adventTools[21].filter((b) => b.kind === 'prompt');
     expect(prompts).toHaveLength(1);
@@ -157,7 +171,7 @@ describe('what is built into each door', () => {
   });
 
   it('opens with job titles and alerts on day 2, with wins on day 6 and the three texts on day 16', () => {
-    expect(adventTools[2].map((b) => b.kind)).toEqual(['prompt', 'checklist', 'titles']);
+    expect(adventTools[2].map((b) => b.kind)).toEqual(['prompt', 'prompt', 'checklist', 'titles']);
     expect(adventTools[6].some((b) => b.kind === 'impact')).toBe(true);
     expect(adventTools[16].some((b) => b.id === 'ask-three')).toBe(true);
     expect(adventChallenges.map((c) => c.icon)).toHaveLength(new Set(adventChallenges.map((c) => c.icon)).size);

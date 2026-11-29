@@ -75,13 +75,14 @@ export const adventChallenges: AdventChallenge[] = [
     day: 2,
     pillar: 'Get clear',
     title: 'Find your job titles and set alerts',
-    minutes: 15,
+    minutes: 20,
     intro:
-      "Searching one job title is like fishing with one hook. The job you want might be posted under a name you've never typed into a search bar. Today your career project finds those names, then we set alerts so new postings come to you.",
+      "Searching one job title is like fishing with one hook. The job you want might be posted under a name you've never typed into a search bar. Today your career project finds those names, sets up your alerts, and writes a daily scout that brings you new postings already scored for fit.",
     steps: [
-      "Copy the prompt below into a new chat inside your career project. It finds your titles and writes every alert search for you.",
-      "Paste each search where it goes and switch on the alert. Tick them off below as you go.",
-      "Save what it gives you to your career project. Days 3 and 13 use your titles.",
+      "Copy the first prompt into a new chat inside your career project. It finds your titles and writes every alert search for you.",
+      "Paste each search where it goes and switch on the alert.",
+      "Then copy the second prompt into the same chat. It writes your daily job scout: a task that finds new postings every weekday morning and scores how well each one fits you, out of 100.",
+      "Paste the scout into Scheduled in ChatGPT or Claude. Tick everything off below as you go.",
     ],
     closer: 'Three titles. Three alerts. Now the jobs come looking for you.',
     icon: 'bell',
@@ -183,11 +184,11 @@ export const adventChallenges: AdventChallenge[] = [
     title: 'Score a job before you apply',
     minutes: 15,
     intro:
-      'Applying to everything that looks close is how good people burn out. So before you spend an hour on an application, we score the posting. Six parts, 12 points, one honest call.',
+      'Applying to everything that looks close is how good people burn out. So before you spend an hour on an application, we score the posting. Six quick calls, one score out of 100, one honest call.',
     steps: [
       "Paste one real posting you're thinking about into the box below.",
       'Score the six parts, 0 to 2 each. Stuck between two? Pick the lower one.',
-      'Read the call: 9 to 12, apply this week. 6 to 8, consider it. Under 6, let it go without guilt.',
+      'Read the call: 75 or more, apply this week. 50 to 74, consider it. Under 50, let it go without guilt.',
       'Check the keywords. The ones missing from your resume are what we add this week.',
       'Copy the score and keywords into your career project.',
     ],

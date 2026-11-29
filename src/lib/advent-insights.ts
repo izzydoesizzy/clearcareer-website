@@ -243,11 +243,16 @@ export const FIT_PARTS = [
 
 export type FitVerdict = 'APPLY' | 'CONSIDER' | 'SKIP';
 
-export function fitScore(parts: number[]): { total: number; verdict: FitVerdict; advice: string } {
+/**
+ * Six parts, 0 to 2 each, shown as a score out of 100 (total / 12 x 100).
+ * 75 or more: apply. 50 to 74: consider. Under 50: skip.
+ */
+export function fitScore(parts: number[]): { total: number; score: number; verdict: FitVerdict; advice: string } {
   const total = parts.reduce((sum, p) => sum + Math.max(0, Math.min(2, p)), 0);
-  if (total >= 9) return { total, verdict: 'APPLY', advice: 'A strong match. Apply this week, then find the hiring manager and send a short email.' };
-  if (total >= 6) return { total, verdict: 'CONSIDER', advice: 'Worth applying, with gaps. Look at where you lost points and close one with a strong example.' };
-  return { total, verdict: 'SKIP', advice: 'A weak match. Spend the hour on a better one.' };
+  const score = Math.round((total / 12) * 100);
+  if (score >= 75) return { total, score, verdict: 'APPLY', advice: 'A strong match. Apply this week, then find the hiring manager and send a short email.' };
+  if (score >= 50) return { total, score, verdict: 'CONSIDER', advice: 'Worth applying, with gaps. Look at where you lost points and close one with a strong example.' };
+  return { total, score, verdict: 'SKIP', advice: 'A weak match. Spend the hour on a better one.' };
 }
 
 /** Skills match from ticked requirements: 80%+ scores 2, 50% to 79% scores 1. Same bands as the Fit Score. */

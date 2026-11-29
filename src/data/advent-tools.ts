@@ -313,15 +313,39 @@ When we're done, give me the final version under the heading "Day 2: My job titl
 Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
     {
+      kind: 'prompt',
+      id: 'scout-prompt',
+      label: 'Then put an AI on the morning shift: your daily job scout',
+      hint: 'Paste it into the same career project chat. It writes a scheduled task that finds new postings every weekday and scores how well each one fits you, out of 100.',
+      text: `Write me a scheduled task for a daily job scout, using my resume, my career map and the job titles we picked in this project. I'll paste it into the Scheduled page in ChatGPT or Claude.
+
+A scheduled task can't see this project or ask me questions, so put everything it needs inside the task itself:
+- My 3 job titles and where I'm searching (a city, or remote).
+- My must-haves, my dealbreakers and my target salary.
+- A short summary of my experience: years, industries, key skills and 2 or 3 real wins.
+
+Tell the task to do this every weekday morning:
+1. Search the web for postings for my 3 titles, near me or remote, posted in the last 2 days. Check LinkedIn, Indeed and company career pages.
+2. Skip anything that hits a dealbreaker, and anything without a real, working link. Never make up a posting.
+3. Score each one with the Fit Score. Six parts, 0 to 2 each: skills match (2 = I have 80% or more of the required skills, 1 = 50% to 79%, 0 = under 50%), experience level, industry fit, location or remote, growth potential, and pay (2 = meets my target, 1 = within 15% below it or not listed, 0 = lower). If it's between two scores, pick the lower one. Add them up, divide by 12 and multiply by 100 for a score out of 100.
+4. Show only the postings that score 50 or more, best first, in a table: score, title, company, location, pay if listed, one line on why it fits or what's missing, and the link. 75 or more means apply this week.
+5. If nothing new scores 50 or more, say so in one line.
+
+Write the task in plain language, ready to paste, in one code block. Then give it to me under the heading "Day 2: My daily job scout" so I can save it to this project.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
+    },
+    {
       kind: 'checklist',
       id: 'alerts-setup',
-      label: 'Switch on your alerts',
-      tally: 'alerts on',
+      label: 'Switch everything on',
+      tally: 'done',
       items: [
         { title: 'LinkedIn: paste the search into Jobs', detail: 'Add your location, set Date posted to Past week, then switch on Set alert at the top of the results. Want remote or a certain level? Use the filters, not extra words.' },
         { title: 'Indeed: paste the same search into What', detail: 'Your city (or Remote) in Where. Sort by date, then turn on job alerts for the search.' },
         { title: 'Google Alerts: add one per title', detail: 'Go to google.com/alerts. Show options: At most once a day, Only the best results. Then Create Alert.' },
-        { title: 'Save the titles and searches to your career project' },
+        { title: 'Set up your daily job scout', detail: 'In ChatGPT or Claude, open Scheduled in the sidebar and create a new task. Paste the task your project wrote, and set it for weekdays at 8 am. No Scheduled option on your plan? Paste it into a new chat every Monday morning instead.' },
+        { title: 'Save the titles, searches and scout to your career project' },
       ],
     },
     {
@@ -574,7 +598,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       email: [
         'Score six parts, 0 to 2 each: skills match (2 means you have 80% or more of the required skills), experience level, industry fit, location, growth potential, and pay (no pay listed scores 1).',
         'Stuck between two scores? Pick the lower one.',
-        '9 to 12: apply this week, then email the hiring manager. 6 to 8: consider it, and close the gap with one strong example. 0 to 5: skip it.',
+        'Add the six up, divide by 12 and multiply by 100 for a score out of 100. 75 or more: apply this week, then email the hiring manager. 50 to 74: consider it, and close the gap with one strong example. Under 50: skip it.',
         "Then circle the words the posting repeats. If they're true for you and missing from your resume, add them.",
       ],
     },
@@ -596,7 +620,7 @@ Score six parts, 0 to 2 each. If you're stuck between two scores, pick the lower
 
 Then give me:
 - A table: each part, its score, and one line of evidence from my resume.
-- The total out of 12 and the call: 9 to 12 APPLY, 6 to 8 CONSIDER, 0 to 5 SKIP.
+- My score out of 100 (add the six scores, divide by 12, multiply by 100, round to a whole number) and the call: 75 to 100 APPLY, 50 to 74 CONSIDER, under 50 SKIP.
 - The required skills I'm missing, each with the closest real experience I have.
 - The words this posting keeps repeating that aren't in my resume, and which ones I can honestly add.
 
