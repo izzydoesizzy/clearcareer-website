@@ -1145,6 +1145,36 @@
 }
 
 
+/* The do-it-yourself route, folded under the prompt that does the work */
+.adv-fold {
+  margin-top: 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(185, 132, 39, 0.55);
+  background: rgba(255, 248, 232, 0.6);
+}
+
+.adv-fold > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--adv-ink-soft);
+}
+
+.adv-fold > summary:hover {
+  color: var(--adv-ink);
+}
+
+.adv-fold[open] > summary {
+  border-bottom: 1px dashed rgba(185, 132, 39, 0.4);
+}
+
+.adv-fold > .adv-tool {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
 /* Tap-to-add suggestions and optional extras */
 .adv-suggest {
   margin-top: 6px;

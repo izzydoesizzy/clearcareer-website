@@ -17,11 +17,11 @@ Send each one as a scheduled Brevo campaign to the list "Advent Calendar 2026" (
 | 4 | 2026-12-04 07:00 ET | Your search, in numbers | Two routes to the same goal. Very different weeks. | advent-04.html |
 | 5 | 2026-12-05 07:00 ET | What does one more month cost you? | One number. One sticky note. And a question for you. | advent-05.html |
 | 6 | 2026-12-06 07:00 ET | The $67 million bullet | David had no idea. Let's find yours. | advent-06.html |
-| 7 | 2026-12-07 07:00 ET | How much of your resume is selling? | Paste your bullets. Get the honest report. | advent-07.html |
+| 7 | 2026-12-07 07:00 ET | How much of your resume is selling? | One prompt. The honest report. | advent-07.html |
 | 8 | 2026-12-08 07:00 ET | One bullet. That's it. | Achieved X, as measured by Y, by doing Z. | advent-08.html |
 | 9 | 2026-12-09 07:00 ET | Score it before you apply | Six parts. 12 points. One honest call. | advent-09.html |
 | 10 | 2026-12-10 07:00 ET | The top third of your resume | Six pieces in, one summary out. | advent-10.html |
-| 11 | 2026-12-11 07:00 ET | Your headline is a billboard | Write three. Keep one. | advent-11.html |
+| 11 | 2026-12-11 07:00 ET | Your headline is a billboard | Five drafts. Keep one. | advent-11.html |
 | 12 | 2026-12-12 07:00 ET | Find the person, not the posting | One name. One email address. Tuesday you send. | advent-12.html |
 | 13 | 2026-12-13 07:00 ET | Two settings, 15 minutes | A new photo and Open to Work. Then enjoy your Sunday. | advent-13.html |
 | 14 | 2026-12-14 07:00 ET | Five comments before any messages | People reply to names they recognise. | advent-14.html |

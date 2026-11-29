@@ -97,7 +97,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   {
     day: 7,
     subject: 'How much of your resume is selling?',
-    preheader: 'Paste your bullets. Get the honest report.',
+    preheader: 'One prompt. The honest report.',
     note: [
       'New week. This is the week your resume starts sounding like you.',
       'Your resume is an ad, not a biography. And the ads that work have numbers in them.',
@@ -110,7 +110,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     preheader: 'Achieved X, as measured by Y, by doing Z.',
     note: [
       'Yesterday we counted. Today we fix one. ONE.',
-      'Pick the bullet that starts with "Responsible for." We all have one. Run it through X, Y and Z, then check the score.',
+      'Your career project picks the weakest bullet from yesterday, asks you five quick questions, and rewrites it with X, Y and Z.',
       'If the first try comes out clunky, good. First pancake. Flip it and go again.',
     ],
   },
@@ -131,17 +131,17 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     note: [
       "Here's the thing about your professional summary. It sits in the top third of the page, and that's where 80% of the attention goes.",
       'So every word up there has to earn its spot. "Experienced professional seeking a challenging opportunity" earns nothing.',
-      'Today you fill in six pieces and the summary builds itself. Your keywords from day 9 and your numbers from day 6 are right there to pick from.',
+      'Today your career project drafts three versions from your resume, your wins and the posting you scored. You pick the one that sounds like you.',
     ],
   },
   {
     day: 11,
     subject: 'Your headline is a billboard',
-    preheader: 'Write three. Keep one.',
+    preheader: 'Five drafts. Keep one.',
     note: [
       "Go look at your LinkedIn headline. If it's your job title and nothing else, we've got a low-hanging fruit situation.",
       "It's the first thing a recruiter reads when your name comes up in a search. So let's make it say what you do and who you do it for.",
-      'Write three versions. Read them out loud. Publish the best one before lunch.',
+      'Your career project drafts five. Pick one, read it out loud, and publish it before lunch.',
     ],
     signoff: 'Have a great weekend,',
   },
@@ -224,7 +224,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     preheader: "The first of four stories you'll use in every interview.",
     note: [
       "No interview on the calendar yet? Perfect. This is the time to build your stories, while nobody's waiting on the other side of a video call.",
-      'Start with the easy one: your biggest professional win. Four boxes, one number, 90 seconds out loud.',
+      'Start with the easy one: your biggest professional win. Your career project drafts it from your wins. You say it out loud, 90 seconds.',
       "It'll feel awkward talking to your empty living room. Do it anyway.",
     ],
   },
@@ -245,7 +245,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     note: [
       'Every posting has those lines that make your stomach drop. "Aah crap, I don\'t have that."',
       'The reality is, almost nobody has everything on the list. The people who get the offer have an honest answer ready.',
-      "Today we tick off what you've got, see your real match, and write an answer for every gap. Then your career project tells you the five objections they'll have, and how to answer each one.",
+      "Today your career project checks every requirement against your resume, writes an honest answer for every gap, and tells you the five objections they'll have.",
     ],
   },
   {

@@ -112,7 +112,11 @@ export function buildsOn(day: number): number[] {
 }
 
 export function inputCounts(day: number) {
-  const all = (adventTools[day] ?? []).flatMap((b) => toolInputs(b, day)).filter((i) => !i.optional);
+  // Folded tools are the do-it-yourself route: optional, so they don't count.
+  const all = (adventTools[day] ?? [])
+    .filter((b) => !b.fold)
+    .flatMap((b) => toolInputs(b, day))
+    .filter((i) => !i.optional);
   return {
     typed: all.filter((i) => i.how === 'typed').length,
     picked: all.filter((i) => i.how === 'picked' || i.how === 'ticked').length,
@@ -181,7 +185,8 @@ function blockHtml(block: ToolBlock, day: number): string {
         .join('')}</p>`
     : '<p class="asks"><span data-how="none">Nothing to fill in</span></p>';
   const save = 'save' in block && block.save ? `<p class="save">Saves to the career project as <b>${esc(block.save)}</b></p>` : '';
-  return `<div class="tool"><p class="kind">${esc(kind)}</p><h4>${esc(label)}</h4>${hint}${asks}${body}${save}</div>`;
+  const folded = block.fold ? `<p class="folded">Folded away, optional: “${esc(block.fold)}”</p>` : '';
+  return `<div class="tool"${block.fold ? ' data-fold' : ''}>${folded}<p class="kind">${esc(kind)}</p><h4>${esc(label)}</h4>${hint}${asks}${body}${save}</div>`;
 }
 
 function dayHtml(c: AdventChallenge): string {
@@ -257,6 +262,8 @@ export function buildAdventReview(): string {
   pre { margin: 6px 0 0; padding: 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; font: 0.8125rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
   .tool ul { margin: 0; padding-left: 20px; font-size: 0.9375rem; }
   .ba { margin: 6px 0 0; font-size: 0.9375rem; }
+  .tool[data-fold] { background: #fff; border-style: dashed; opacity: 0.85; }
+  .folded { margin: 0 0 6px; font-size: 0.75rem; font-weight: 700; color: #8a5f12; }
   .save { margin: 8px 0 0; font-size: 0.8125rem; color: #1f5a3f; }
   .closer { margin: 16px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.125rem; color: #a3261f; }
   .key { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }

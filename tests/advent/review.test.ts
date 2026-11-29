@@ -28,6 +28,7 @@ describe('private page with every advent challenge', () => {
       for (const block of blocks) for (const input of toolInputs(block, Number(day))) if (input.from) expect(input.from, `${day} ${block.id}`).toBeLessThanOrEqual(Number(day));
     }
     for (const [from, to] of Object.entries(ADVENT_FEEDS)) for (const d of to) expect(d).toBeGreaterThan(Number(from));
-    expect(inputCounts(2).typed).toBe(3);
+    expect(inputCounts(2).typed).toBe(0);
+    expect(inputCounts(7).typed).toBe(0);
   });
 });

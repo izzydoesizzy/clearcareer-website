@@ -507,11 +507,14 @@ function ChecklistTool({ block }: { block: ChecklistBlock }) {
                 {item.detail && <em>{item.detail}</em>}
               </span>
             </label>
-            {item.uses === 'titles' && titles.length > 0 && (
-              <FromDay day={2}>
-                <span>Your titles: {titles.join(', ')}</span> <CopyButton text={titles.join(', ')} label="Copy" quiet />
-              </FromDay>
-            )}
+            {item.uses === 'titles' &&
+              (titles.length > 0 ? (
+                <FromDay day={2}>
+                  <span>Your titles: {titles.join(', ')}</span> <CopyButton text={titles.join(', ')} label="Copy" quiet />
+                </FromDay>
+              ) : (
+                <p className="adv-tool-hint">Use the 3 titles from your day 2 alerts. They're saved in your career project.</p>
+              ))}
           </li>
         ))}
       </ul>
@@ -1517,12 +1520,7 @@ function FitTool({ block }: { block: CustomBlock }) {
               </li>
             ))}
           </ul>
-          {!audit.text && (
-            <label className="adv-field">
-              <span className="adv-field-label">Paste your resume to see which ones you're missing (or do day 7 first)</span>
-              <textarea className="adv-input" rows={3} value={values.resume ?? ''} onChange={(e) => set('resume', e.target.value)} />
-            </label>
-          )}
+          {!resume && <p className="adv-tool-hint">The prompt below checks these words against the resume in your career project.</p>}
           {resume && (
             <p className="adv-tool-hint">
               {missing.length
@@ -2089,14 +2087,27 @@ function ToolView({ block, day }: { block: ToolBlock; day: number }) {
   }
 }
 
+/** True when someone already typed something into this tool, so a folded tool opens itself. */
+function hasWork(id: string): boolean {
+  if (typeof window === 'undefined') return false;
+  return Object.values(readWork()[id] ?? {}).some((v) => String(v).trim() !== '');
+}
+
 export function AdventTools({ day }: { day: number }) {
   const blocks = adventTools[day];
   if (!blocks?.length) return null;
   return (
     <div className="adv-tools">
-      {blocks.map((block) => (
-        <ToolView key={block.id} block={block} day={day} />
-      ))}
+      {blocks.map((block) =>
+        block.fold ? (
+          <details key={block.id} className="adv-fold" open={hasWork(block.id)}>
+            <summary>{block.fold}</summary>
+            <ToolView block={block} day={day} />
+          </details>
+        ) : (
+          <ToolView key={block.id} block={block} day={day} />
+        ),
+      )}
     </div>
   );
 }
