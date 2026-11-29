@@ -23,6 +23,8 @@ const LIGHT_DOOR = 2;
 /** Where an open door comes to rest, in degrees. Hinged on the left, swinging toward you. */
 const OPEN_ANGLE = -80;
 const TOTAL = adventChallenges.length;
+/** Doors to click, in order, to open everything early. */
+const PASSCODE = [1, 3, 3, 7];
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -62,6 +64,8 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   const [preview, setPreview] = useState(false);
   const [previewDay, setPreviewDay] = useState<number | null>(null);
   const [realDay, setRealDay] = useState(0);
+  /** True once the door passcode has been entered: every door is open, whatever the date. */
+  const [master, setMaster] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [opened, setOpened] = useState<number[]>([]);
   const [done, setDone] = useState<number[]>([]);
@@ -94,13 +98,15 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   const openedRef = useRef<number[]>([]);
   openedRef.current = opened;
 
-  const unlockedThrough = preview && previewDay !== null ? previewDay : realDay;
+  /** The December day it is, for unlocking by date and for highlighting today's door. */
+  const dayNow = preview && previewDay !== null ? previewDay : realDay;
+  const unlockedThrough = master ? TOTAL : dayNow;
   const unlockedThroughRef = useRef(0);
   unlockedThroughRef.current = unlockedThrough;
   const gated = !unlocked;
   const doneSet = useMemo(() => new Set(done), [done]);
   const openedSet = useMemo(() => new Set(opened), [opened]);
-  const today = unlockedThrough >= 1 && unlockedThrough <= TOTAL ? unlockedThrough : null;
+  const today = dayNow >= 1 && dayNow <= TOTAL ? dayNow : null;
   const challenge = active ? adventChallenges[active - 1] : null;
   const overlayOpen = active !== null || finale;
 
@@ -135,6 +141,11 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
     }
     setOpened(readList(ADVENT_STORAGE.opened));
     setDone(readList(ADVENT_STORAGE.done));
+    try {
+      if (localStorage.getItem(ADVENT_STORAGE.master) === '1') setMaster(true);
+    } catch {
+      /* ignore */
+    }
     setRealDay(adventUnlockedThrough());
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -350,6 +361,29 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
     [doorParts],
   );
 
+  /**
+   * Passcode for looking around before a door's date: click doors 1, 3, 3, 7 in that order and
+   * every door opens. Enter it again to lock them. It's a convenience, not security: the
+   * challenges ship in the page either way.
+   */
+  const clicks = useRef<number[]>([]);
+  const enteredPasscode = (day: number) => {
+    clicks.current = [...clicks.current, day].slice(-PASSCODE.length);
+    if (clicks.current.join() !== PASSCODE.join()) return false;
+    clicks.current = [];
+    const next = !master;
+    setMaster(next);
+    try {
+      if (next) localStorage.setItem(ADVENT_STORAGE.master, '1');
+      else localStorage.removeItem(ADVENT_STORAGE.master);
+    } catch {
+      /* ignore */
+    }
+    setNotice(next ? 'Passcode accepted. All 24 doors are open. Enter it again to lock them.' : 'Doors are back on the calendar. They open by date again.');
+    if (next) sparkles.current?.shower(2.5);
+    return true;
+  };
+
   const handleDoor = (day: number) => {
     if (busyDay.current !== null) {
       // A second click skips to the end of the opening.
@@ -357,6 +391,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
       return;
     }
     if (overlayOpen) return;
+    if (enteredPasscode(day)) return;
     if (day > unlockedThrough) {
       rattle(day);
       return;
@@ -638,7 +673,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   /* ── Copy that depends on state ──────────────────────────────────────── */
 
   let progressLine: ReactNode;
-  if (unlockedThrough === 0) {
+  if (dayNow === 0 && !master) {
     progressLine = <>Door 1 opens Tuesday, December 1.</>;
   } else if (gated) {
     progressLine = <>Sign up below and the doors are yours.</>;
@@ -981,10 +1016,10 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
               type="range"
               min={0}
               max={TOTAL}
-              value={unlockedThrough}
+              value={dayNow}
               onChange={(e) => chooseDay(Number(e.target.value))}
             />
-            <output>{unlockedThrough === 0 ? 'November 30' : `December ${unlockedThrough}`}</output>
+            <output>{dayNow === 0 ? 'November 30' : `December ${dayNow}`}</output>
           </label>
           <span className="adv-controls-group">
             <button type="button" onClick={toggleGate}>
