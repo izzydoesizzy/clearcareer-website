@@ -1,0 +1,25 @@
+---
+/**
+ * ClearCareer Advent Calendar: 24 doors, one small job-search challenge a day, December 1 to 24.
+ *
+ * Not launched yet: the page is noindex and left out of the sitemap and the nav.
+ * On local and Vercel preview builds, ?preview=1 shows test controls (pretend date, skip
+ * signup, reset progress). The live site ignores those parameters.
+ * Challenges live in src/data/advent.ts. Styles live in src/styles/advent.css.
+ */
+import BaseLayout from "@layouts/BaseLayout.astro";
+import AdventCalendar from "@components/advent/AdventCalendar";
+import stats from "@data/stats.json";
+import "@/styles/advent.css";
+
+const title = "24 Days of Small Career Wins | ClearCareer Advent Calendar";
+const description =
+  "One door a day until Christmas Eve. Behind each one is a small job-search challenge you can finish in 15 minutes or less.";
+// Doors unlock by date, so testing needs a way to pretend it's mid-December. Never on production.
+const allowPreview = import.meta.env.DEV || process.env.VERCEL_ENV === "preview";
+const proof = `${stats.coached} professionals coached · ${stats.collectiveRaises} in collective raises · ${stats.clientSatisfaction} satisfaction`;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <AdventCalendar client:load proof={proof} allowPreview={allowPreview} />
+</BaseLayout>

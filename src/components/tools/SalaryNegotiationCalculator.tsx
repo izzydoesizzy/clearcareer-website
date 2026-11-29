@@ -1,17 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import EarningsChart from "./EarningsChart";
+import { cumulativeEarnings } from "../../lib/salary-math";
 
 /* ── Calculation Logic ── */
 
-function cumulativeEarnings(base: number, raisePercent: number, years: number): number {
-  let total = 0;
-  let current = base;
-  for (let i = 0; i < years; i++) {
-    total += current;
-    current *= 1 + raisePercent / 100;
-  }
-  return total;
-}
 
 const fmt = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });

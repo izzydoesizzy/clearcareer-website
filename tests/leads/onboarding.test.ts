@@ -128,10 +128,10 @@ describe('payment wording', () => {
 });
 
 describe('email gallery page', () => {
-  it('shows all 31 emails and tells search engines to stay away', async () => {
+  it('shows all 55 emails (31 plus the 24 advent emails) and tells search engines to stay away', async () => {
     const { buildGallery } = await import('../../src/lib/email/gallery');
     const html = buildGallery();
-    expect((html.match(/<section id="e/g) || []).length).toBe(31);
+    expect((html.match(/<section id="e/g) || []).length).toBe(55);
     expect(html).toContain('<meta name="robots" content="noindex, nofollow">');
     expect(html).toContain('https://joinclearcareer.com/images/email/izzy-144.jpg');
     expect(buildGallery({ previewImages: true })).toContain('raw.githubusercontent.com');

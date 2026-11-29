@@ -1,0 +1,106 @@
+import { describe, it, expect } from 'vitest';
+import { adventEmails } from '../../src/lib/email/advent';
+import { adventEmailCopy, ADVENT_INVITATION } from '../../src/data/advent-emails';
+import { adventChallenges } from '../../src/data/advent';
+import { adventTools } from '../../src/data/advent-tools';
+import { ADVENT_CONSENT_TEXT } from '../../src/lib/consent';
+
+const emails = adventEmails();
+/** What a reader sees: tags and entities stripped back to text. */
+const visible = (html: string) =>
+  html
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ');
+const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+describe('advent daily emails', () => {
+  it('has one for each of the 24 doors, with its own subject', () => {
+    expect(emails.map((e) => e.day)).toEqual(adventChallenges.map((c) => c.day));
+    expect(emails).toHaveLength(24);
+    expect(new Set(emails.map((e) => e.subject)).size).toBe(24);
+    expect(new Set(emails.map((e) => e.name)).size).toBe(24);
+    for (const e of emails) {
+      expect(e.subject.length, `door ${e.day} subject`).toBeLessThanOrEqual(60);
+      expect(e.preheader.length, `door ${e.day} preheader`).toBeGreaterThan(10);
+      expect(e.sendAt).toBe(`2026-12-${String(e.day).padStart(2, '0')} 07:00`);
+    }
+  });
+
+  it('links each email to its own door, already signed in', () => {
+    for (const e of emails) {
+      const pad = String(e.day).padStart(2, '0');
+      expect(e.html).toContain(`https://joinclearcareer.com/advent?door=${e.day}&amp;sub=1&amp;utm_source=email&amp;utm_medium=advent&amp;utm_campaign=advent-${pad}`);
+      expect(e.html).toContain(`Open door ${e.day}`);
+    }
+  });
+
+  it('carries the whole challenge, so nobody has to click to do it', () => {
+    for (const e of emails) {
+      const c = adventChallenges[e.day - 1];
+      const seen = visible(e.html);
+      expect(seen, `door ${e.day} title`).toContain(c.title);
+      for (const step of c.steps) expect(seen, `door ${e.day} step`).toContain(squash(step));
+      expect(seen, `door ${e.day} closer`).toContain(c.closer);
+      for (const block of adventTools[e.day]) {
+        if (block.kind === 'template') expect(seen, `door ${e.day} ${block.id}`).toContain(squash(block.text));
+        if (block.kind === 'snippets') for (const item of block.items) expect(seen, `door ${e.day} ${block.id}`).toContain(squash(item.text));
+        if ('email' in block) for (const line of block.email) expect(seen, `door ${e.day} ${block.id}`).toContain(line);
+      }
+    }
+  });
+
+  it('only links to the door and to Land and Level Up', () => {
+    for (const e of emails) {
+      const body = e.html.slice(e.html.indexOf('<body'), e.html.indexOf('<!-- Social Links -->'));
+      const links = [...body.matchAll(/href="([^"]+)"/g)].map((m) => m[1].split('?')[0]);
+      for (const link of links) {
+        expect(['https://joinclearcareer.com/advent', 'https://joinclearcareer.com/land-and-level-up'], `door ${e.day}: ${link}`).toContain(link);
+      }
+      expect(links).toContain('https://joinclearcareer.com/land-and-level-up');
+    }
+  });
+
+  it('gives the same Land and Level Up invitation every day, with nothing that goes out of date', () => {
+    const stale = /founding|December 7|Dec\.? 7|\bseats?\b|Black Friday|\$1,200|\$960|\$2,297|\$49|starts Monday|6-week|16 seats/i;
+    for (const e of emails) {
+      // The header carries the day's own date (door 7 is December 7), which is fine.
+      const seen = visible(e.html).replace(/Door \d+ of 24 \w+, December \d+/, '');
+      expect(seen).toContain(ADVENT_INVITATION.heading);
+      expect(seen).toContain(ADVENT_INVITATION.body);
+      expect(seen, `door ${e.day}`).not.toMatch(stale);
+    }
+  });
+
+  it('has the legal footer: mailing address, unsubscribe, and why they got it', () => {
+    for (const e of emails) {
+      expect(e.html).toContain('710-20 Tubman Ave');
+      expect(e.html).toContain('{{ unsubscribe }}');
+      expect(e.html).toContain('signed up for the ClearCareer advent calendar');
+      expect(e.html).toContain('{{ contact.FIRSTNAME | default : "friend" }}');
+    }
+  });
+
+  it('keeps to the copy rules', () => {
+    const banned = /\b(leverage|utilize|delve|robust|seamless|compelling|comprehensive|innovative|impactful|facilitate|landscape|unlock|embark|harness)\b/i;
+    for (const copy of adventEmailCopy) {
+      const words = [copy.subject, copy.preheader, ...copy.note].join(' ');
+      expect(words, `door ${copy.day}`).not.toMatch(/[—–]/);
+      expect(words, `door ${copy.day}`).not.toMatch(banned);
+      const length = copy.note.join(' ').split(/\s+/).length;
+      expect(length, `door ${copy.day} note length`).toBeGreaterThanOrEqual(35);
+      expect(length, `door ${copy.day} note length`).toBeLessThanOrEqual(120);
+    }
+    for (const e of emails) expect(visible(e.html), `door ${e.day}`).not.toMatch(/[—–]/);
+    expect(ADVENT_CONSENT_TEXT).not.toMatch(/[—–]/);
+    expect(ADVENT_CONSENT_TEXT).toContain('Land and Level Up');
+  });
+
+  it('stays small enough for inboxes not to clip it', () => {
+    for (const e of emails) expect(e.html.length, `door ${e.day}`).toBeLessThan(100_000);
+  });
+});

@@ -1,0 +1,91 @@
+import { describe, it, expect } from 'vitest';
+import { adventChallenges } from '../../src/data/advent';
+import { adventTools, templateBlanks } from '../../src/data/advent-tools';
+import { scoreText } from '../../src/lib/bullet-score';
+import { cumulativeEarnings, dollars, opportunityCost, parseRange, percentChange } from '../../src/lib/salary-math';
+import salaryGuide from '../../src/data/salary-guide-2026.json';
+
+const score = (bullet: string) => scoreText(bullet).filter((c) => c.pass).length;
+
+describe('advent door maths', () => {
+  it('splits a salary the way the Opportunity Cost Calculator does', () => {
+    const cost = opportunityCost(130000);
+    expect(dollars(cost.monthly)).toBe('$10,833');
+    expect(dollars(cost.weekly)).toBe('$2,500');
+    expect(dollars(cost.daily)).toBe('$500');
+    expect(dollars(opportunityCost(100000).monthly)).toBe('$8,333');
+  });
+
+  it('writes a percentage with its raw numbers', () => {
+    expect(percentChange(50000, 70000)).toEqual({ percent: 40, sentence: 'Increased by 40%, from 50,000 to 70,000.' });
+    expect(percentChange(400000, 600000)?.percent).toBe(50);
+    expect(percentChange(100, 80)?.sentence).toBe('Reduced by 20%, from 100 to 80.');
+    expect(percentChange(0, 50)).toBeNull();
+    expect(percentChange(50, 50)).toBeNull();
+  });
+
+  it('compounds a negotiated raise', () => {
+    const gain = (years: number) => cumulativeEarnings(120000, 3, years) - cumulativeEarnings(110000, 3, years);
+    expect(Math.round(gain(1))).toBe(10000);
+    // These are the figures quoted in the door 23 email.
+    expect(Math.round(gain(5) / 1000)).toBe(53);
+    expect(Math.round(gain(10) / 1000)).toBe(115);
+  });
+
+  it('reads every range in the salary guide', () => {
+    expect(parseRange('$70K-$95K')).toEqual({ low: 70000, high: 95000 });
+    expect(parseRange('$140K-$250K+')).toEqual({ low: 140000, high: 250000 });
+    for (const row of salaryGuide) {
+      for (const city of ['toronto', 'vancouver', 'calgary', 'montreal', 'ottawa'] as const) {
+        const range = parseRange(row[city]);
+        expect(range, `${row.role} ${row.level} ${city}: ${row[city]}`).not.toBeNull();
+        expect(range!.high).toBeGreaterThan(range!.low);
+      }
+    }
+  });
+});
+
+describe('bullet scorer shared with the full tool', () => {
+  it('still scores the tool\'s own examples the same way', () => {
+    expect(score('Led 8-person marketing team to 23% conversion increase across 12 client campaigns, generating $1.2M in annual revenue.')).toBe(5);
+    // No strong verb, no number, no result. It passes only on length and on having no listed weak phrase.
+    expect(score('Responsible for managing the marketing team and overseeing various campaigns for multiple clients.')).toBe(2);
+    expect(score('Led cross-functional team of 8 to redesign checkout flow, increasing conversion rate by 23% and generating $1.2M in additional annual revenue.')).toBe(5);
+    expect(scoreText('')).toEqual([]);
+  });
+});
+
+describe('what is built into each door', () => {
+  it('gives every door something to work in', () => {
+    for (const c of adventChallenges) {
+      expect(adventTools[c.day]?.length, `door ${c.day}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('never sends anyone to another page', () => {
+    const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
+    expect(everything).not.toMatch(/https?:\/\//);
+    expect(everything).not.toMatch(/joinclearcareer\.com|\/free-tools\/|\/resources\/|\/blog\//);
+    for (const c of adventChallenges) expect(c).not.toHaveProperty('link');
+  });
+
+  it('uses unique ids, so saved work never collides', () => {
+    const ids = Object.values(adventTools).flat().map((b) => b.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('has blanks to fill in every template', () => {
+    for (const block of Object.values(adventTools).flat()) {
+      if (block.kind !== 'template') continue;
+      const blanks = templateBlanks(block.text);
+      expect(blanks.length, block.id).toBeGreaterThan(0);
+      for (const long of block.long ?? []) expect(blanks, block.id).toContain(long);
+    }
+  });
+
+  it('keeps to the copy rules', () => {
+    const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
+    expect(everything).not.toMatch(/[—–]/);
+    expect(everything).not.toMatch(/\b(leverage|utilize|delve|robust|seamless|compelling|comprehensive|innovative|impactful|facilitate)\b/i);
+  });
+});
