@@ -530,7 +530,7 @@ export const adventTools: Record<number, ToolBlock[]> = {
       kind: 'checklist',
       id: 'five-comments',
       label: 'Your five',
-      tally: 'comments left',
+      tally: 'comments done',
       items: [1, 2, 3, 4, 5].map((n) => ({ title: `Comment ${n}` })),
     },
   ],

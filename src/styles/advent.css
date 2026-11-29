@@ -1835,15 +1835,40 @@
   margin-top: 16px;
 }
 
-@media (min-width: 640px) {
-  .adv-sheet[data-columns='list'] .adv-sheet-group {
+/* The career map: five columns side by side where there's room. */
+@media (min-width: 900px) {
+  .adv-sheet[data-columns='map'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .adv-sheet[data-columns='list'] .adv-sheet-group legend,
-  .adv-sheet[data-columns='list'] .adv-sheet-hint {
+  .adv-sheet[data-columns='map'] .adv-sheet-group:last-child {
     grid-column: 1 / -1;
   }
+}
+
+/* Day 8: the bullet being rewritten */
+.adv-rewriting {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(163, 38, 31, 0.07);
+  box-shadow: inset 3px 0 0 #a3261f;
+}
+
+.adv-rewriting p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--adv-ink);
+}
+
+.adv-score-was {
+  font-weight: 700;
+  color: #1f5a3f;
+}
+
+.adv-pick button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #1f5a3f;
 }
 
 @media (max-width: 520px) {

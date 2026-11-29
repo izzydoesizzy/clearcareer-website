@@ -246,13 +246,42 @@ function Stat({ label, value, big }: { label: string; value: string; big?: boole
 
 /* ── Fill-in template ─────────────────────────────────────────────────── */
 
+/**
+ * Blanks that earlier doors already answered: name, title and industry from day 1, the person
+ * from day 12, the target number from day 22. People can still overwrite them.
+ */
+const KNOWN: Record<string, [string, string | ((v: Record<string, string>) => string)]> = {
+  'your name': ['project-instructions', 'your name'],
+  'your role': ['project-instructions', 'your current or most recent title'],
+  profession: ['project-instructions', 'your current or most recent title'],
+  'job title': ['project-instructions', 'your current or most recent title'],
+  'your industry': ['project-instructions', 'your industry'],
+  industry: ['project-instructions', 'your industry'],
+  'industry or field': ['project-instructions', 'your industry'],
+  'your industry or interest area': ['project-instructions', 'your industry'],
+  'target role': ['project-instructions', 'target role'],
+  'your target title': ['project-instructions', 'target role'],
+  'your city': ['project-instructions', 'city, or remote'],
+  'first name': ['people', 'first'],
+  'your target number': ['numbers', (v) => (toNumber(v.mid) ? dollars(toNumber(v.mid)) : '')],
+};
+
+function knownAnswer(blockId: string, blank: string): string {
+  const hit = KNOWN[blank.toLowerCase()];
+  if (!hit || hit[0] === blockId) return '';
+  const saved = readWork()[hit[0]] ?? {};
+  const value = typeof hit[1] === 'function' ? hit[1](saved) : saved[hit[1]];
+  return (value ?? '').trim();
+}
+
 function TemplateTool({ block }: { block: TemplateBlock }) {
   const { values, set } = useWork(block.id);
   const [slot, setSlot] = useState(0);
   const blanks = useMemo(() => templateBlanks(block.text), [block.text]);
   const slots = block.slots ?? 1;
   const key = (blank: string) => (slots > 1 ? `${slot}:${blank}` : blank);
-  const fill = (blank: string) => values[key(blank)] ?? '';
+  // The day 12 person only goes in the first version: the others are for different people.
+  const fill = (blank: string) => values[key(blank)] ?? (slot > 0 && blank.toLowerCase() === 'first name' ? '' : knownAnswer(block.id, blank));
   const output = block.text.replace(/\[([^\]]+)\]/g, (whole, blank: string) => fill(blank).trim() || whole);
   const size = block.count ? (block.count.unit === 'words' ? countWords(output) : output.length) : 0;
 
@@ -584,8 +613,10 @@ function PercentTool({ block }: { block: CustomBlock }) {
 
 function GapTool({ block }: { block: CustomBlock }) {
   const { values, set } = useWork(block.id);
+  const day22 = useSaved('numbers');
   const offer = toNumber(values.offer);
-  const ask = toNumber(values.ask);
+  const askText = values.ask ?? (toNumber(day22.mid) ? String(toNumber(day22.mid)) : '');
+  const ask = toNumber(askText);
   const raise = values.raise === undefined || values.raise === '' ? 3 : toNumber(values.raise);
   const ready = offer > 0 && ask > offer;
   const gain = (years: number) => cumulativeEarnings(ask, raise, years) - cumulativeEarnings(offer, raise, years);
@@ -604,7 +635,7 @@ function GapTool({ block }: { block: CustomBlock }) {
     <Block label={block.label}>
       <div className="adv-fields adv-fields--three">
         <Field label="Their offer" prefix="$" inputMode="numeric" placeholder="110,000" value={values.offer ?? ''} onChange={(v) => set('offer', v)} />
-        <Field label="Your ask" prefix="$" inputMode="numeric" placeholder="120,000" value={values.ask ?? ''} onChange={(v) => set('ask', v)} />
+        <Field label="Your ask" prefix="$" inputMode="numeric" placeholder="120,000" value={askText} onChange={(v) => set('ask', v)} />
         <Field label="Yearly raise, %" inputMode="decimal" placeholder="3" value={values.raise ?? ''} onChange={(v) => set('raise', v)} />
       </div>
       {ready && (
@@ -791,7 +822,7 @@ function XyzTool({ block }: { block: CustomBlock }) {
           <ul className="adv-pick">
             {worst.map((l) => (
               <li key={l.text}>
-                <button type="button" onClick={() => setMany({ bullet: l.text, manual: '1' })}>
+                <button type="button" aria-pressed={values.before === l.text} onClick={() => setMany({ before: l.text, manual: '', bullet: '' })}>
                   <span className="adv-badge">{l.score}/5</span> {l.text}
                 </button>
               </li>
@@ -799,10 +830,18 @@ function XyzTool({ block }: { block: CustomBlock }) {
           </ul>
         </FromDay>
       )}
+      {values.before && (
+        <div className="adv-rewriting">
+          <span className="adv-snippet-label">Rewriting</span>
+          <p>
+            <span className="adv-badge">{scoreText(values.before).filter((c) => c.pass).length}/5</span> {values.before}
+          </p>
+        </div>
+      )}
       <div className="adv-fields">
-        <Field label="X: what you achieved. Start with a verb." placeholder="Grew social media following from 12K to 89K across 3 platforms" value={values.x ?? ''} onChange={(v) => set('x', v)} />
-        <Field label="Y: how it was measured" placeholder="generating 1,400 inbound leads per quarter" value={values.y ?? ''} onChange={(v) => set('y', v)} />
-        <Field label="Z: what you did to get there" placeholder="creating a daily content calendar and engagement strategy" value={values.z ?? ''} onChange={(v) => set('z', v)} />
+        <Field label="X: what you achieved. Start with a verb." placeholder="Grew social media following from 12K to 89K across 3 platforms" value={values.x ?? ''} onChange={(v) => setMany({ x: v, manual: '' })} />
+        <Field label="Y: how it was measured" placeholder="generating 1,400 inbound leads per quarter" value={values.y ?? ''} onChange={(v) => setMany({ y: v, manual: '' })} />
+        <Field label="Z: what you did to get there" placeholder="creating a daily content calendar and engagement strategy" value={values.z ?? ''} onChange={(v) => setMany({ z: v, manual: '' })} />
       </div>
       <label className="adv-field">
         <span className="adv-field-label">Your bullet. Tweak it here, or paste any bullet to score it.</span>
@@ -817,6 +856,9 @@ function XyzTool({ block }: { block: CustomBlock }) {
         <div className="adv-score" data-score={score}>
           <p className="adv-score-head">
             <strong>{score} of 5.</strong> {verdict}
+            {values.before && bullet !== values.before && (
+              <span className="adv-score-was"> Up from {scoreText(values.before).filter((c) => c.pass).length} before.</span>
+            )}
           </p>
           <ul>
             {checks.map((check) => (
@@ -1398,6 +1440,13 @@ const SUMMARY_FIELDS = [
   { key: 'names', label: 'Names people recognise', placeholder: 'DocuSign and Shopify' },
 ] as const;
 
+/** Day 1 already has the title, years and industry. */
+function knownSummary(key: string): string {
+  const day1 = readWork()['project-instructions'] ?? {};
+  const map: Record<string, string> = { title: 'your current or most recent title', years: 'years', industry: 'your industry' };
+  return (map[key] && day1[map[key]]) || '';
+}
+
 export function buildSummary(v: Record<string, string>): string {
   const t = (k: string) => (v[k] ?? '').trim().replace(/[.\s]+$/, '');
   const years = t('years');
@@ -1417,7 +1466,7 @@ function SummaryTool({ block }: { block: CustomBlock }) {
   const wins = useSaved('werent-there');
   const words = useMemo(() => keywords(fit.posting ?? '', 8), [fit.posting]);
   const numbers = impactRows(impactWork, wins).filter((r) => r.result);
-  const summary = buildSummary(values);
+  const summary = buildSummary({ title: knownSummary('title'), years: knownSummary('years'), industry: knownSummary('industry'), ...values });
   const addSkill = (w: string) => {
     const now = (values.skills ?? '').trim();
     if (now.toLowerCase().includes(w)) return;
@@ -1426,9 +1475,9 @@ function SummaryTool({ block }: { block: CustomBlock }) {
 
   return (
     <Block label={block.label}>
-      <div className="adv-fields adv-fields--three">
+      <div className="adv-fields adv-fields--lookup">
         {SUMMARY_FIELDS.slice(0, 3).map((f) => (
-          <Field key={f.key} label={f.label} placeholder={f.placeholder} value={values[f.key] ?? ''} onChange={(v) => set(f.key, v)} />
+          <Field key={f.key} label={f.label} placeholder={f.placeholder} value={values[f.key] ?? knownSummary(f.key)} onChange={(v) => set(f.key, v)} />
         ))}
       </div>
       <div className="adv-fields">
