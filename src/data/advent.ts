@@ -44,6 +44,8 @@ export const ADVENT_STORAGE = {
   done: 'advent_2026_done',
   /** What people type into the tools inside the doors. */
   work: 'advent_2026_work',
+  /** Set by the door passcode: every door open, whatever the date. */
+  master: 'advent_2026_master',
 } as const;
 export const ADVENT_SOURCE = 'advent-2026';
 
