@@ -916,8 +916,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
             What you'll walk into January with
           </h2>
           <p className="adv-outcomes-sub">
-            {TOTAL} doors, {TIME.min} to {TIME.max} minutes each, about {TIME.hours} hours in all. Every one leaves you
-            with something you'll use, not a pep talk.
+            {TOTAL} doors, {TIME.min} to {TIME.max} minutes each.
           </p>
           <ul className="adv-outcome-grid">
             {ADVENT_OUTCOMES.map((o) => (

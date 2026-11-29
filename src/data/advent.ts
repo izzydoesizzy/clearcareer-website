@@ -485,39 +485,15 @@ export interface AdventOutcome {
 
 /** What someone has by Christmas Eve, for the landing page. Day 24 gets its own line after these. */
 export const ADVENT_OUTCOMES: AdventOutcome[] = [
-  {
-    title: 'A career project that knows you',
-    days: [1],
-    body: 'A Claude or ChatGPT project that holds your resume and everything you build this month, plus prompts that check your work against your own resume. Ask it for a cover letter in March and it already knows your wins.',
-  },
-  {
-    title: 'Your numbers, worked out',
-    days: [2, 4, 5, 22],
-    body: "Five wins with numbers you can defend. Your reply rate against the 8.5% average. What one more month of searching costs you. Your salary target, and the floor you won't go under.",
-  },
-  {
-    title: 'A resume that earns the call',
-    days: [7, 8, 10],
-    body: 'Every bullet scored, your weakest rewritten with real numbers, and a summary that says who you are in three sentences.',
-  },
-  {
-    title: 'A filter for which jobs are worth it',
-    days: [9, 21],
-    body: 'The Fit Score: apply, consider or skip, in 15 minutes. Every gap spotted, with an honest answer ready before the interview.',
-  },
-  {
-    title: 'Conversations already started',
-    days: [3, 11, 12, 13, 14, 15, 16, 17, 18],
-    body: "10 target companies, a headline with the right keywords, the right person and their email, 3 emails that aren't applications, and one January event on your calendar.",
-  },
-  {
-    title: "Interview answers you've said out loud",
-    days: [6, 19, 20, 23],
-    body: 'What three people say you\'re best at, your biggest-success story, a 60-second "Tell me about yourself", and your salary ask, practised until it doesn\'t feel weird.',
-  },
+  { title: 'A career project that knows you', days: [1], body: 'Your resume and every answer in one AI project.' },
+  { title: 'Your numbers', days: [2, 4, 5, 22], body: 'Wins with real numbers, your reply rate and your salary floor.' },
+  { title: 'A sharper resume', days: [7, 8, 10], body: 'Every bullet scored, the weakest rewritten, a new summary.' },
+  { title: 'A filter for jobs', days: [9, 21], body: 'Apply, consider or skip, in 15 minutes.' },
+  { title: 'Conversations started', days: [3, 11, 12, 13, 14, 15, 16, 17, 18], body: '10 target companies, the right people, 3 emails sent.' },
+  { title: 'Interview answers', days: [6, 19, 20, 23], body: 'Your best story and your salary ask, said out loud.' },
 ];
 
-export const ADVENT_FINALE_OUTCOME = 'And on Christmas Eve: your first week of January, planned day by day from your own numbers.';
+export const ADVENT_FINALE_OUTCOME = 'Plus your first week of January, planned.';
 
 /** "Day 1", "Days 2, 4, 5 and 22", "Days 3 and 11 to 18". Runs of three or more collapse. */
 export function adventDayList(days: number[]): string {

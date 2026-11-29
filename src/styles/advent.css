@@ -2422,8 +2422,8 @@
 .adv-outcome-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 32px 0 0;
+  gap: 14px;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -2431,7 +2431,12 @@
 
 .adv-outcome {
   position: relative;
-  padding: 22px 22px 24px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 14px;
+  align-items: start;
+  align-content: start;
+  padding: 18px 18px 20px;
   border: 1px solid rgba(236, 193, 98, 0.35);
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(255, 246, 224, 0.07), rgba(255, 246, 224, 0.025));
@@ -2449,13 +2454,17 @@
   border: 1px solid rgba(236, 193, 98, 0.4);
 }
 
+.adv-outcome > .adv-outcome-icon {
+  grid-row: span 3;
+}
+
 .adv-outcome-icon svg {
   width: 26px;
   height: 26px;
 }
 
 .adv-outcome-days {
-  margin: 14px 0 0;
+  margin: 2px 0 0;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2464,17 +2473,17 @@
 }
 
 .adv-outcome-title {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   line-height: 1.2;
   color: var(--adv-fg);
   text-wrap: balance;
 }
 
 .adv-outcome-body {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   font-size: 0.9688rem;
   line-height: 1.6;
   color: var(--adv-fg-muted);

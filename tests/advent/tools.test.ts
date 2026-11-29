@@ -165,6 +165,10 @@ describe('what the landing page promises', () => {
     expect(Math.abs(parseFloat(time.hours) + (time.hours.endsWith('½') ? 0.5 : 0) - total / 60)).toBeLessThanOrEqual(0.25);
   });
 
+  it('keeps every card to one short line', () => {
+    for (const o of ADVENT_OUTCOMES) expect(o.body.split(/\s+/).length, o.title).toBeLessThanOrEqual(14);
+  });
+
   it('keeps to the copy rules', () => {
     const words = JSON.stringify(ADVENT_OUTCOMES) + ADVENT_FINALE_OUTCOME;
     expect(words).not.toMatch(/[—–]/);
