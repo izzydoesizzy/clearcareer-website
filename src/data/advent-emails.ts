@@ -42,12 +42,13 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 2,
-    subject: 'The $67 million bullet',
-    preheader: "David had no idea. Let's find yours.",
+    subject: 'The job you want has a different name',
+    preheader: 'Find the titles you missed. Then let the postings come to you.',
     note: [
-      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
-      'So I asked what 30% meant in real numbers, and we did the math on the spot. 200,000 extra units. $67 million in additional revenue. He had no idea.',
-      'Most people have a number like that hiding behind "that was just my job." Today we catch five of your wins and do the math on each one. Rounded down, so you can defend every number in an interview.',
+      'Searching one job title is like fishing with one hook.',
+      "The same work gets posted under different names. Client Partner, Account Manager, Customer Success Manager. If you only search one, you never see the others.",
+      'So today your career project reads your resume and finds the names employers actually use. Then we set alerts on LinkedIn, Indeed and Google, and new postings come to you.',
+      "Keep the searches simple: three titles, quotes around each, OR in capitals. Pile on more and LinkedIn quietly stops working.",
     ],
   },
   {
@@ -84,12 +85,13 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 6,
-    subject: "Three texts. That's all today.",
-    preheader: 'Let the people who know your work tell you what they see.',
+    subject: 'The $67 million bullet',
+    preheader: "David had no idea. Let's find yours.",
     note: [
-      'My wife once slipped a note into my lunch box. "I believe in you." I still think about that note.',
-      "Job searching is lonely, and it does a number on your confidence. So today we borrow some from people who've seen you work.",
-      'Send the three texts. Then go enjoy your Sunday.',
+      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
+      'So I asked what 30% meant in real numbers, and we did the math on the spot. 200,000 extra units. $67 million in additional revenue. He had no idea.',
+      'Most people have a number like that hiding behind "that was just my job." Today we catch five of your wins and do the math on each one. Rounded down, so you can defend every number in an interview.',
+      'Grab a coffee. It\'s Sunday, and this one is worth it.',
     ],
   },
   {
@@ -129,7 +131,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     note: [
       "Here's the thing about your professional summary. It sits in the top third of the page, and that's where 80% of the attention goes.",
       'So every word up there has to earn its spot. "Experienced professional seeking a challenging opportunity" earns nothing.',
-      'Today you fill in six pieces and the summary builds itself. Your keywords from day 9 and your numbers from day 2 are right there to pick from.',
+      'Today you fill in six pieces and the summary builds itself. Your keywords from day 9 and your numbers from day 6 are right there to pick from.',
     ],
   },
   {
@@ -181,17 +183,18 @@ export const adventEmailCopy: AdventEmailCopy[] = [
       'Blake was changing fields. Over 200 applications, 10 interviews, zero offers.',
       'Then he sent 27 targeted emails. 13 people replied.',
       'Sending the first one is the scary part. That is TOTALLY normal. Nearly everyone I work with feels it. Send it anyway. Three emails, under 100 words each.',
+      "Not ready to pitch a stranger? There's a one-question version in the door too.",
     ],
     signoff: 'Fortune favours the bold,',
   },
   {
     day: 16,
-    subject: 'Ask one small question',
-    preheader: 'Small asks get answered.',
+    subject: "Three texts. That's all today.",
+    preheader: 'Let the people who know your work tell you what they see.',
     note: [
-      '"Can I pick your brain over coffee?" is a big ask from a stranger. Most people don\'t answer it.',
-      '"What were the top competitors you looked at before joining?" takes them one line. So they answer.',
-      "One person. One question. And when they reply, you've got a real conversation going.",
+      'My wife once slipped a note into my lunch box. "I believe in you." I still think about that note.',
+      "Job searching is lonely, and it does a number on your confidence. So today we borrow some from people who've seen you work.",
+      'Send the three texts today. The replies are worth the wait.',
     ],
   },
   {

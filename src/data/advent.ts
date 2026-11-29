@@ -73,18 +73,18 @@ export const adventChallenges: AdventChallenge[] = [
   },
   {
     day: 2,
-    pillar: 'Your numbers',
-    title: 'Put numbers on the wins you brush off',
+    pillar: 'Get clear',
+    title: 'Find your job titles and set alerts',
     minutes: 15,
     intro:
-      'You\'ve done more than your resume says. Most people wave off their best work with "that was my job." Today we catch five of those wins, then put a number on each one you could defend in any interview.',
+      "Searching one job title is like fishing with one hook. The job you want might be posted under a name you've never typed into a search bar. Today your career project finds those names, then we set alerts so new postings come to you.",
     steps: [
-      'Write down 5 things from your last role you\'d call "not a big deal." For each, ask: what would have happened if I wasn\'t there?',
-      'Run each one through the Impact Calculator below. Pick the kind of win and fill in your best estimates.',
-      "Use the rounded-down number. It's the one you can say with a straight face.",
-      'Hit Copy for my project and add your numbers to your career project.',
+      'Copy the prompt below into a new chat inside your career project. It reads the resume you uploaded yesterday.',
+      "Read the titles it finds. Pick the 3 you'd actually want, and type them in below.",
+      'Copy each search into LinkedIn, Indeed and Google Alerts, and switch on the alert. The clicks are right under each one.',
+      'Hit Copy for my project and save your titles. Days 3 and 13 use them.',
     ],
-    closer: "The number was always there. You just hadn't done the math. Next week it goes on your resume.",
+    closer: 'Three titles. Three alerts. Now the jobs come looking for you.',
     icon: 'bell',
   },
   {
@@ -95,8 +95,7 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'Target companies beat target jobs. Pick the companies first and you stop competing with everyone else on the job boards.',
     steps: [
-      'Fill in your title and industry below, then copy the prompt.',
-      'Paste it into a new chat inside your career project. It can see your map, so the list fits what you actually want.',
+      'Copy the prompt below into a new chat inside your career project. It knows your map and your day 2 titles, so the list fits what you actually want.',
       "Pick the 10 that get you excited. Hiring right now or not, doesn't matter.",
       'Put your 10 in the box below and copy them into your project. Tomorrow they go in a spreadsheet.',
     ],
@@ -137,17 +136,18 @@ export const adventChallenges: AdventChallenge[] = [
   },
   {
     day: 6,
-    pillar: 'Keep going',
-    title: "Ask 3 people what you're good at",
-    minutes: 10,
-    intro: 'Job searching does a number on your confidence. So today we collect evidence.',
+    pillar: 'Your numbers',
+    title: 'Put numbers on the wins you brush off',
+    minutes: 15,
+    intro:
+      'You\'ve done more than your resume says. Most people wave off their best work with "that was my job." Today we catch five of those wins, then put a number on each one you could defend in any interview.',
     steps: [
-      "Pick 3 people who've worked with you. A former boss, a teammate, a client.",
-      'Copy the text below and send it to each one.',
-      'Paste every reply into the Evidence note below.',
-      'Copy them into your career project. On a rough day, ask it to read them back to you.',
+      'Write down 5 things from your last role you\'d call "not a big deal." For each, ask: what would have happened if I wasn\'t there?',
+      'Run each one through the Impact Calculator below. Pick the kind of win and fill in your best estimates.',
+      "Use the rounded-down number. It's the one you can say with a straight face.",
+      'Hit Copy for my project and add your numbers to your career project.',
     ],
-    closer: "Read the replies twice. They see what you've stopped noticing.",
+    closer: "The number was always there. You just hadn't done the math. Next week it goes on your resume.",
     icon: 'mug',
   },
   {
@@ -208,7 +208,7 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'The top third of your resume gets 80% of the attention. Your summary lives there, so it has to earn the spot. Six pieces, three sentences.',
     steps: [
-      'Fill in the six pieces below. Your keywords from day 9 and your numbers from day 2 are there to pick from.',
+      'Fill in the six pieces below. Your keywords from day 9 and your numbers from day 6 are there to pick from.',
       "Read the summary it builds out loud. Fix anything that doesn't sound like you.",
       'Paste it at the top of your resume and into your LinkedIn About.',
       'Copy it into your career project.',
@@ -258,7 +258,6 @@ export const adventChallenges: AdventChallenge[] = [
     steps: [
       'Grab your phone and find a window. Work through the photo steps below and upload the winner.',
       'Then follow the Open to Work clicks. Employed and keeping it quiet? Choose "Recruiters only."',
-      "Search your target title on LinkedIn and see who shows up. That's who you're up against for attention.",
     ],
     closer: 'Visibility creates opportunity. Silence never will.',
     icon: 'holly',
@@ -291,25 +290,24 @@ export const adventChallenges: AdventChallenge[] = [
       'Fill in the email below: something specific you noticed, one thing you accomplished, a 15-minute ask.',
       'Keep it under 100 words. The counter will tell you.',
       'Copy it, send it, and do it twice more. Save the version you like best to your career project.',
+      "Not ready to pitch someone you don't know? Send the micro-ask below instead: one question they can answer in a line.",
     ],
     closer: "Three emails. That's it. You'd be surprised what comes back.",
     icon: 'letter',
   },
   {
     day: 16,
-    pillar: 'Go direct',
-    title: 'Send one micro-ask',
+    pillar: 'Keep going',
+    title: "Ask 3 people what you're good at",
     minutes: 10,
-    intro:
-      'Asking for a job is a big ask. Asking one good question is a small one, and small asks get answered.',
+    intro: 'Job searching does a number on your confidence. So today we collect evidence.',
     steps: [
-      "Pick one person doing work you'd love to do.",
-      'Fill in the message below. One question they can answer in a line or two.',
-      "Send it. Don't wait until your profile is perfect.",
-      'When they reply, close the loop. That message is below too.',
-      'Save your micro-ask to your career project for next time.',
+      "Pick 3 people who've worked with you. A former boss, a teammate, a client.",
+      'Copy the text below and send it to each one.',
+      'Paste every reply into the Evidence note below.',
+      'Copy them into your career project. On a rough day, ask it to read them back to you.',
     ],
-    closer: 'One question. One real connection.',
+    closer: "Read the replies twice. They see what you've stopped noticing.",
     icon: 'gingerbread',
   },
   {
@@ -335,7 +333,7 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "I've walked into conferences for free by sending one short email asking to volunteer. Let's line one up for the new year.",
     steps: [
-      'Copy the first prompt below into an AI assistant to find events in your field for January or February.',
+      'Copy the prompt below into a new chat inside your career project. Check each website before you plan around an event.',
       "Pick one. Look up the speakers and choose 2 people you'd want to meet.",
       'Ticket costs money? Fill in the volunteer email below and send it to the organizer.',
       "Put the event in your calendar, and save the volunteer email to your career project. You'll use it again.",
@@ -387,7 +385,7 @@ export const adventChallenges: AdventChallenge[] = [
       'Use the posting from day 9, or paste a new one. Each requirement gets its own line.',
       'Tick everything you can back up with real work. Your match score updates as you go.',
       'For each gap, fill in Y and Z to finish the redirect.',
-      'Run the objections prompt in your career project. It knows your resume, so the answers are yours.',
+      'Run the prompt below in your career project. It checks every requirement against your resume and gives you their top 5 objections, with answers.',
       'Copy your redirects into your career project.',
     ],
     closer: 'Honest, specific, and ready before they ask.',
@@ -490,11 +488,11 @@ export interface AdventOutcome {
 /** What someone has by Christmas Eve, for the landing page. Day 24 gets its own line after these. */
 export const ADVENT_OUTCOMES: AdventOutcome[] = [
   { title: 'A career project that knows you', days: [1], body: 'Your resume and every answer in one AI project.' },
-  { title: 'Your numbers', days: [2, 4, 5, 22], body: 'Wins with real numbers, your reply rate and your salary floor.' },
+  { title: 'Your numbers', days: [4, 5, 6, 22], body: 'Wins with real numbers, your reply rate and your salary floor.' },
   { title: 'A sharper resume', days: [7, 8, 10], body: 'Every bullet scored, the weakest rewritten, a new summary.' },
-  { title: 'A filter for jobs', days: [9, 21], body: 'Apply, consider or skip, in 15 minutes.' },
+  { title: 'Jobs worth applying to', days: [2, 9, 21], body: 'Alerts for the titles you missed, and an apply-or-skip call in 15 minutes.' },
   { title: 'Conversations started', days: [3, 11, 12, 13, 14, 15, 16, 17, 18], body: '10 target companies, the right people, 3 emails sent.' },
-  { title: 'Interview answers', days: [6, 19, 20, 23], body: 'Your best story and your salary ask, said out loud.' },
+  { title: 'Interview answers', days: [19, 20, 23], body: 'Your best story and your salary ask, said out loud.' },
 ];
 
 export const ADVENT_FINALE_OUTCOME = 'Plus your first week of January, planned.';

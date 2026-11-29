@@ -18,6 +18,7 @@ import type {
 } from '../../data/advent-tools';
 import { scoreText, WEAK_PHRASES } from '../../lib/bullet-score';
 import {
+  alertSearches,
   BENCHMARKS,
   emailPatterns,
   FIT_PARTS,
@@ -265,7 +266,24 @@ const KNOWN: Record<string, [string, string | ((v: Record<string, string>) => st
   'your city': ['project-instructions', 'city, or remote'],
   'first name': ['people', 'first'],
   'your target number': ['numbers', (v) => (toNumber(v.mid) ? dollars(toNumber(v.mid)) : '')],
+  'data point 1': ['numbers', (v) => marketRange(v)],
+  'data point 2': ['impact', (v) => bestWin(v)],
 };
+
+/** Day 22's lookup, as a sentence: "the 2026 market range for Product Manager roles in Toronto, $95,000 to $130,000". */
+function marketRange(v: Record<string, string>): string {
+  const low = toNumber(v.low);
+  const high = toNumber(v.high);
+  if (!low || !high) return '';
+  const city = (v.city || 'toronto').replace(/^./, (c) => c.toUpperCase());
+  return `the 2026 market range${v.role ? ` for ${v.role} roles` : ''} in ${city}, ${dollars(low)} to ${dollars(high)}`;
+}
+
+/** Day 6's first worked-out win: "the impact I've had, like 1,500 hours a year". */
+function bestWin(v: Record<string, string>): string {
+  const row = impactRows(v, readWork()['werent-there'] ?? {}).find((r) => r.result);
+  return row?.result ? `the impact I've had, like ${row.result.phrase}` : '';
+}
 
 function knownAnswer(blockId: string, blank: string): string {
   const hit = KNOWN[blank.toLowerCase()];
@@ -427,6 +445,7 @@ function WorksheetTool({ block }: { block: WorksheetBlock }) {
                 onChange={(e) => set(`${gi}:${li}`, e.target.value)}
               />
             ))}
+            {g.suggestions && <Suggestions group={gi} lines={g.lines.length} items={g.suggestions} values={values} set={set} />}
           </fieldset>
         ))}
       </div>
@@ -437,10 +456,43 @@ function WorksheetTool({ block }: { block: WorksheetBlock }) {
   );
 }
 
+/** Tap to put a suggestion in the first empty line. Used ones disappear. */
+function Suggestions({
+  group,
+  lines,
+  items,
+  values,
+  set,
+}: {
+  group: number;
+  lines: number;
+  items: string[];
+  values: Record<string, string>;
+  set: (key: string, value: string) => void;
+}) {
+  const filled = Array.from({ length: lines }, (_, li) => (values[`${group}:${li}`] ?? '').trim());
+  const free = filled.findIndex((v) => !v);
+  const left = items.filter((item) => !filled.some((v) => v.toLowerCase() === item.toLowerCase()));
+  if (free < 0 || !left.length) return null;
+  return (
+    <ul className="adv-kw adv-kw--pick adv-suggest" aria-label="Suggestions">
+      {left.map((item) => (
+        <li key={item}>
+          <button type="button" onClick={() => set(`${group}:${free}`, item)}>
+            + {item}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ── Checklist ────────────────────────────────────────────────────────── */
 
 function ChecklistTool({ block }: { block: ChecklistBlock }) {
   const { values, set } = useWork(block.id);
+  const titleWork = useSaved('titles');
+  const titles = savedTitles(titleWork);
   const ticked = block.items.filter((_, i) => values[String(i)] === '1').length;
 
   return (
@@ -455,6 +507,11 @@ function ChecklistTool({ block }: { block: ChecklistBlock }) {
                 {item.detail && <em>{item.detail}</em>}
               </span>
             </label>
+            {item.uses === 'titles' && titles.length > 0 && (
+              <FromDay day={2}>
+                <span>Your titles: {titles.join(', ')}</span> <CopyButton text={titles.join(', ')} label="Copy" quiet />
+              </FromDay>
+            )}
           </li>
         ))}
       </ul>
@@ -1084,7 +1141,7 @@ function FromDay({ day, children }: { day: number; children: ReactNode }) {
 const percentText = (n: number) => `${Math.round(n * 1000) / 10}%`;
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
 
-/* ── Day 2: the Impact Calculator ─────────────────────────────────────── */
+/* ── Day 6: the Impact Calculator ─────────────────────────────────────── */
 
 const WIN_SLOTS = 5;
 
@@ -1244,12 +1301,17 @@ function FunnelTool({ block }: { block: CustomBlock }) {
 
   return (
     <Block label={block.label} hint="Best guesses are fine. Nothing you type here leaves your device.">
-      <div className="adv-fields adv-fields--four">
+      <div className="adv-fields adv-fields--two">
         <Field label="Applications sent" inputMode="numeric" placeholder="120" value={values.applications ?? ''} onChange={(v) => set('applications', v)} />
         <Field label="Real replies" inputMode="numeric" placeholder="6" value={values.replies ?? ''} onChange={(v) => set('replies', v)} />
-        <Field label="Interviews" inputMode="numeric" placeholder="3" value={values.interviews ?? ''} onChange={(v) => set('interviews', v)} />
-        <Field label="Offers" inputMode="numeric" placeholder="0" value={values.offers ?? ''} onChange={(v) => set('offers', v)} />
       </div>
+      <details className="adv-more" open={!!(values.interviews || values.offers)}>
+        <summary>Optional: interviews and offers so far</summary>
+        <div className="adv-fields adv-fields--two">
+          <Field label="Interviews" inputMode="numeric" placeholder="3" value={values.interviews ?? ''} onChange={(v) => set('interviews', v)} />
+          <Field label="Offers" inputMode="numeric" placeholder="0" value={values.offers ?? ''} onChange={(v) => set('offers', v)} />
+        </div>
+      </details>
       <div className="adv-fields adv-fields--two">
         <label className="adv-field">
           <span className="adv-field-label">When do you want to be starting?</span>
@@ -1550,7 +1612,7 @@ function SummaryTool({ block }: { block: CustomBlock }) {
         </FromDay>
       )}
       {numbers.length > 0 && (
-        <FromDay day={2}>
+        <FromDay day={6}>
           <span>Your numbers. Build the hook around the biggest one:</span>
           <ul className="adv-plain-list">
             {numbers.map((r) => (
@@ -1613,6 +1675,13 @@ function KeywordCheckTool({ block }: { block: CustomBlock }) {
 
 function PeopleTool({ block }: { block: CustomBlock }) {
   const { values, set } = useWork(block.id);
+  const topTen = useSaved('top-ten');
+  const companies = (topTen['0'] ?? '')
+    .split('\n')
+    .map((c) => c.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').trim())
+    .filter(Boolean);
+  const [other, setOther] = useState(false);
+  const picking = companies.length > 0 && !other && (!values.company || companies.includes(values.company));
   const search = linkedinSearch(values.titles ?? '');
   const emails = emailPatterns(values.first ?? '', values.last ?? '', values.domain ?? '');
   const who = [values.first, values.last].filter(Boolean).join(' ');
@@ -1629,7 +1698,31 @@ function PeopleTool({ block }: { block: CustomBlock }) {
     <Block label={block.label}>
       <div className="adv-fields adv-fields--two">
         <Field label="Job titles to search, separated by commas" placeholder="Head of Marketing, Marketing Director" value={values.titles ?? ''} onChange={(v) => set('titles', v)} />
-        <Field label="Company" placeholder="Wealthsimple" value={values.company ?? ''} onChange={(v) => set('company', v)} />
+        {picking ? (
+          <label className="adv-field">
+            <span className="adv-field-label">Company, from your day 3 list</span>
+            <select
+              className="adv-input"
+              value={values.company ?? ''}
+              onChange={(e) => {
+                if (e.target.value === '__other') {
+                  setOther(true);
+                  set('company', '');
+                } else set('company', e.target.value);
+              }}
+            >
+              <option value="">Pick one</option>
+              {companies.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+              <option value="__other">Someone else</option>
+            </select>
+          </label>
+        ) : (
+          <Field label="Company" placeholder="Wealthsimple" value={values.company ?? ''} onChange={(v) => set('company', v)} />
+        )}
       </div>
       {search && (
         <div className="adv-preview">
@@ -1673,6 +1766,110 @@ function PeopleTool({ block }: { block: CustomBlock }) {
             <Copies text={text} save={block.save} saveHint={block.saveHint} />
           </div>
         </div>
+      )}
+    </Block>
+  );
+}
+
+/* ── Day 2: your titles, and alerts that bring the postings to you ───── */
+
+/** The three titles saved on day 2, for the doors that use them. */
+function savedTitles(work: Record<string, string>): string[] {
+  return alertSearches([work.t1 ?? '', work.t2 ?? '', work.t3 ?? ''], '').titles;
+}
+
+function SearchPanel({ name, search, steps, note }: { name: string; search: string; steps: string[]; note?: string }) {
+  return (
+    <div className="adv-preview adv-alert">
+      <span className="adv-snippet-label">{name}</span>
+      <p>
+        <span className="adv-filled">{search}</span>
+      </p>
+      <ol className="adv-plain-list">
+        {steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      {note && <p className="adv-tool-hint">{note}</p>}
+      <div className="adv-preview-foot">
+        <CopyButton text={search} label="Copy search" />
+      </div>
+    </div>
+  );
+}
+
+function TitlesTool({ block }: { block: CustomBlock }) {
+  const { values, set } = useWork(block.id);
+  const place = values.place ?? knownAnswer(block.id, 'your city');
+  const s = alertSearches([values.t1 ?? '', values.t2 ?? '', values.t3 ?? ''], place);
+  const where = s.city || (s.remote ? 'Remote' : 'your city');
+  const text = s.titles.length
+    ? [
+        `Job titles I'm watching: ${s.titles.join(', ')}`,
+        place ? `Where: ${place}` : '',
+        `LinkedIn job alert: ${s.linkedin}`,
+        `Indeed job alert: ${s.indeed}`,
+        `Google Alerts: ${s.google.join(' | ')}`,
+      ]
+        .filter(Boolean)
+        .join('\n')
+    : '';
+
+  return (
+    <Block label={block.label} hint="Type the 3 titles you'd actually want, 2 to 4 words each, exactly as postings write them.">
+      <div className="adv-fields adv-fields--three">
+        <Field label="Title 1" placeholder="Customer Success Manager" value={values.t1 ?? ''} onChange={(v) => set('t1', v)} />
+        <Field label="Title 2" placeholder="Account Manager" value={values.t2 ?? ''} onChange={(v) => set('t2', v)} />
+        <Field label="Title 3" placeholder="Client Partner" value={values.t3 ?? ''} onChange={(v) => set('t3', v)} />
+      </div>
+      <div className="adv-fields">
+        <Field label="Where you're searching: a city, or Remote" placeholder="Toronto" value={place} onChange={(v) => set('place', v)} />
+      </div>
+      {s.trimmed && <p className="adv-tool-hint">I shortened a long title to five words. Real titles are usually 2 to 4.</p>}
+      {s.titles.length > 0 && (
+        <>
+          <SearchPanel
+            name="LinkedIn job alert"
+            search={s.linkedin}
+            steps={[
+              'On LinkedIn, click Jobs and paste this into the search box. Nothing else in the box.',
+              s.remote && !s.city ? 'Set the location to your country, then turn on the Remote filter.' : `Type ${where} in the location box.`,
+              'Set Date posted to Past week.',
+              'Switch on Set alert at the top of the results, and choose daily emails.',
+            ]}
+            note="Want remote only, or a certain level? Use LinkedIn's filters, not extra words. Too few results, or odd ones? Make one alert per title instead."
+          />
+          <SearchPanel
+            name="Indeed job alert"
+            search={s.indeed}
+            steps={[
+              'On Indeed, paste this into What.',
+              s.remote && !s.city ? 'Type Remote in Where.' : `Type ${where} in Where.`,
+              'Click Find jobs, then sort by date.',
+              'Turn on job alerts for this search (the email box near the top of the results), and pick daily.',
+            ]}
+          />
+          <div className="adv-preview adv-alert">
+            <span className="adv-snippet-label">Google Alerts, one per title</span>
+            <ul className="adv-alert-list">
+              {s.google.map((g) => (
+                <li key={g}>
+                  <span className="adv-filled">{g}</span>
+                  <CopyButton text={g} label="Copy" quiet />
+                </li>
+              ))}
+            </ul>
+            <ol className="adv-plain-list">
+              <li>Go to google.com/alerts and paste one in.</li>
+              <li>Click Show options: At most once a day, Only the best results, your country.</li>
+              <li>Click Create Alert. Then do the next one.</li>
+            </ol>
+            <p className="adv-tool-hint">After day 3, add one for each of your top companies: "Company name" hiring.</p>
+          </div>
+          <div className="adv-preview-foot">
+            <Copies text={text} save={block.save} saveHint={block.saveHint} />
+          </div>
+        </>
       )}
     </Block>
   );
@@ -1786,7 +1983,9 @@ function GapsTool({ block }: { block: CustomBlock }) {
 function FloorTool({ block }: { block: CustomBlock }) {
   const { values, set } = useWork(block.id);
   const numbers = useSaved('numbers');
-  const result = salaryFloor(FLOOR_LINES.map((_, i) => toNumber(values[String(i)])));
+  const lines = FLOOR_LINES.map((_, i) => toNumber(values[String(i)]));
+  const byLine = lines.some((n) => n > 0);
+  const result = salaryFloor(byLine ? lines : [toNumber(values.total)]);
   const low = toNumber(numbers.low);
   const text = result
     ? `Monthly costs: ${dollars(result.monthly)}. A year: ${dollars(result.annual)}. With a 15% buffer: ${dollars(result.floor)} take-home.${low ? ` Market low end: ${dollars(low)}.` : ''}`
@@ -1794,11 +1993,19 @@ function FloorTool({ block }: { block: CustomBlock }) {
 
   return (
     <Block label={block.label} hint="A month of real costs. Be honest about food. Nothing here leaves your device.">
-      <div className="adv-fields adv-fields--three">
-        {FLOOR_LINES.map((line, i) => (
-          <Field key={line} label={line} prefix="$" inputMode="numeric" value={values[String(i)] ?? ''} onChange={(v) => set(String(i), v)} />
-        ))}
-      </div>
+      {!byLine && (
+        <div className="adv-fields adv-fields--two">
+          <Field label="Know your monthly total? Type it once" prefix="$" inputMode="numeric" placeholder="5,500" value={values.total ?? ''} onChange={(v) => set('total', v)} />
+        </div>
+      )}
+      <details className="adv-more" open={byLine}>
+        <summary>{byLine ? 'Your costs, line by line' : 'Or add it up line by line'}</summary>
+        <div className="adv-fields adv-fields--three">
+          {FLOOR_LINES.map((line, i) => (
+            <Field key={line} label={line} prefix="$" inputMode="numeric" value={values[String(i)] ?? ''} onChange={(v) => set(String(i), v)} />
+          ))}
+        </div>
+      </details>
       {result && (
         <>
           <div className="adv-stats">
@@ -1877,6 +2084,8 @@ function ToolView({ block, day }: { block: ToolBlock; day: number }) {
       return <GapsTool block={block} />;
     case 'floor':
       return <FloorTool block={block} />;
+    case 'titles':
+      return <TitlesTool block={block} />;
   }
 }
 

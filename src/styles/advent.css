@@ -1145,6 +1145,52 @@
 }
 
 
+/* Tap-to-add suggestions and optional extras */
+.adv-suggest {
+  margin-top: 6px;
+}
+
+.adv-more {
+  margin-top: 10px;
+}
+
+.adv-more > summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--adv-ink-soft);
+}
+
+.adv-more[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* Day 2: job titles and alerts */
+.adv-alert + .adv-alert {
+  margin-top: 10px;
+}
+
+.adv-alert .adv-filled {
+  overflow-wrap: anywhere;
+}
+
+.adv-alert-list {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adv-alert-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 0.875rem;
+}
+
 .adv-rate {
   margin-top: 16px;
 }

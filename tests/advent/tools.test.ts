@@ -99,7 +99,7 @@ describe('what is built into each door', () => {
 
   it('gives the analysis doors a prompt to run against their own resume', () => {
     const prompts = Object.entries(adventTools).flatMap(([day, blocks]) => blocks.filter((b) => b.kind === 'prompt').map((b) => ({ day: Number(day), b })));
-    expect(prompts.map((p) => p.day).sort((x, y) => x - y)).toEqual([2, 7, 9, 10, 11, 21]);
+    expect([...new Set(prompts.map((p) => p.day))].sort((x, y) => x - y)).toEqual([2, 3, 6, 7, 9, 10, 11, 16, 18, 19, 20, 21]);
     for (const { b } of prompts) {
       if (b.kind !== 'prompt') continue;
       expect(b.text, b.id).toContain('Never invent a number, a title or a result.');
@@ -114,6 +114,35 @@ describe('what is built into each door', () => {
     expect(fitText.endsWith('Job posting:\n[Paste the job posting here]')).toBe(true);
     const gap = adventTools[21].find((b) => b.kind === 'prompt');
     expect(gap && gap.kind === 'prompt' && gap.attach).toEqual(['gaps', 'fit']);
+  });
+
+  it('keeps no prompts in the old copy-snippet style', () => {
+    for (const block of Object.values(adventTools).flat()) {
+      if (block.kind !== 'snippets') continue;
+      for (const item of block.items) expect(item.text, block.id).not.toMatch(/in this project/i);
+    }
+  });
+
+  it('has one prompt on day 21, covering the gaps and the objections', () => {
+    const prompts = adventTools[21].filter((b) => b.kind === 'prompt');
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0].kind === 'prompt' && prompts[0].text).toContain('top 5 objections');
+  });
+
+  it('puts the micro-ask on day 15, saved under day 15', () => {
+    const micro = adventTools[15].find((b) => b.id === 'micro-ask');
+    expect(micro && 'save' in micro && micro.save).toBe('Day 15: My micro-ask');
+    expect(adventTools[15].some((b) => b.id === 'micro-ask-loop')).toBe(true);
+  });
+
+  it('opens with job titles and alerts on day 2, with wins on day 6 and the three texts on day 16', () => {
+    expect(adventTools[2].map((b) => b.kind)).toEqual(['prompt', 'titles']);
+    expect(adventTools[6].some((b) => b.kind === 'impact')).toBe(true);
+    expect(adventTools[16].some((b) => b.id === 'ask-three')).toBe(true);
+    expect(adventChallenges.map((c) => c.icon)).toHaveLength(new Set(adventChallenges.map((c) => c.icon)).size);
+    const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
+    // Wins live on day 6 now, and what people said lives on day 16.
+    expect(everything).not.toMatch(/wins from day 2|numbers from day 2|said about me on day 6/);
   });
 
   it('uses unique ids, so saved work never collides', () => {

@@ -12,11 +12,11 @@ Send each one as a scheduled Brevo campaign to the list "Advent Calendar 2026" (
 | Door | Send (Toronto) | Subject | Preview text | File |
 |---|---|---|---|---|
 | 1 | 2026-12-01 07:00 ET | Door 1: give your search a home | One project, one prompt, one map. About 20 minutes. | advent-01.html |
-| 2 | 2026-12-02 07:00 ET | The $67 million bullet | David had no idea. Let's find yours. | advent-02.html |
+| 2 | 2026-12-02 07:00 ET | The job you want has a different name | Find the titles you missed. Then let the postings come to you. | advent-02.html |
 | 3 | 2026-12-03 07:00 ET | Stop looking for jobs. Start picking companies. | One prompt gets you a list in about two minutes. | advent-03.html |
 | 4 | 2026-12-04 07:00 ET | Your search, in numbers | Two routes to the same goal. Very different weeks. | advent-04.html |
 | 5 | 2026-12-05 07:00 ET | What does one more month cost you? | One number. One sticky note. And a question for you. | advent-05.html |
-| 6 | 2026-12-06 07:00 ET | Three texts. That's all today. | Let the people who know your work tell you what they see. | advent-06.html |
+| 6 | 2026-12-06 07:00 ET | The $67 million bullet | David had no idea. Let's find yours. | advent-06.html |
 | 7 | 2026-12-07 07:00 ET | How much of your resume is selling? | Paste your bullets. Get the honest report. | advent-07.html |
 | 8 | 2026-12-08 07:00 ET | One bullet. That's it. | Achieved X, as measured by Y, by doing Z. | advent-08.html |
 | 9 | 2026-12-09 07:00 ET | Score it before you apply | Six parts. 12 points. One honest call. | advent-09.html |
@@ -26,7 +26,7 @@ Send each one as a scheduled Brevo campaign to the list "Advent Calendar 2026" (
 | 13 | 2026-12-13 07:00 ET | Two settings, 15 minutes | A new photo and Open to Work. Then enjoy your Sunday. | advent-13.html |
 | 14 | 2026-12-14 07:00 ET | Five comments before any messages | People reply to names they recognise. | advent-14.html |
 | 15 | 2026-12-15 07:00 ET | 27 emails beat 200 applications | Today we send your first three. | advent-15.html |
-| 16 | 2026-12-16 07:00 ET | Ask one small question | Small asks get answered. | advent-16.html |
+| 16 | 2026-12-16 07:00 ET | Three texts. That's all today. | Let the people who know your work tell you what they see. | advent-16.html |
 | 17 | 2026-12-17 07:00 ET | The easiest networking day of the year | Three notes. No ask. | advent-17.html |
 | 18 | 2026-12-18 07:00 ET | They handed me a Pikachu costume | How to get into a conference without buying a ticket. | advent-18.html |
 | 19 | 2026-12-19 07:00 ET | Your biggest win, in 90 seconds | The first of four stories you'll use in every interview. | advent-19.html |

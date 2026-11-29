@@ -45,7 +45,8 @@ export interface WorksheetBlock {
   kind: 'worksheet';
   id: string;
   label: string;
-  groups: { title: string; hint?: string; lines: string[] }[];
+  /** suggestions: tap-to-add answers, so nobody has to start from a blank line. */
+  groups: { title: string; hint?: string; lines: string[]; suggestions?: string[] }[];
   hint?: string;
   /**
    * Title it's saved under in the career project (day 1), e.g. "Day 8: Resume bullet (XYZ)".
@@ -60,7 +61,8 @@ export interface ChecklistBlock {
   kind: 'checklist';
   id: string;
   label: string;
-  items: { title: string; detail?: string }[];
+  /** uses: show something saved on an earlier door under this step, ready to copy. */
+  items: { title: string; detail?: string; uses?: 'titles' }[];
   /** Shown after the tally, e.g. "3 of 6 in your summary". */
   tally: string;
 }
@@ -112,7 +114,8 @@ export interface CustomBlock {
     | 'keywordcheck'
     | 'people'
     | 'gaps'
-    | 'floor';
+    | 'floor'
+    | 'titles';
   id: string;
   label: string;
   email: string[];
@@ -223,69 +226,98 @@ export const adventTools: Record<number, ToolBlock[]> = {
       kind: 'worksheet',
       id: 'map',
       label: 'Your 5-column career map',
-      hint: 'Three per column. First thing that comes to mind wins.',
+      hint: 'Three per column. Tap a suggestion or type your own. First thing that comes to mind wins.',
       save: 'Day 1: My career map',
       saveHint: `Then add it to your career project. ${PROJECT_SAVE_HOW}`,
       groups: [
-        { title: 'Must Haves', hint: 'The non-negotiables in your next role.', lines: ['A minimum salary to live on. What is the number?', 'Remote, hybrid, or in-office', ''] },
-        { title: 'Types of Work', hint: 'What makes you lose track of time?', lines: ['Managing people and building teams', 'Doing research and analysis', ''] },
-        { title: 'Companies and Industries', hint: 'Who do you admire? What fascinates you?', lines: ['A product you use every day', 'An industry you keep reading about', ''] },
-        { title: 'What I Want to Learn', hint: 'Your next job is a chance to get paid to grow.', lines: ['Leadership and people management', 'Public speaking or presentation skills', ''] },
-        { title: 'Dealbreakers', hint: 'If these show up, you walk.', lines: ['Long commutes. Over 45 minutes?', 'Micromanagement', ''] },
+        {
+          title: 'Must Haves',
+          hint: 'The non-negotiables in your next role.',
+          lines: ['A minimum salary to live on. What is the number?', 'Remote, hybrid, or in-office', ''],
+          suggestions: ['Fully remote', 'Hybrid, 2 or 3 days in', 'Benefits from day one', 'Flexible hours', 'A manager who coaches', 'Room to grow into a lead role'],
+        },
+        {
+          title: 'Types of Work',
+          hint: 'What makes you lose track of time?',
+          lines: ['Managing people and building teams', 'Doing research and analysis', ''],
+          suggestions: ['Leading a team', 'Solving messy problems', 'Working with customers', 'Building something new', 'Data and analysis', 'Making things run smoothly'],
+        },
+        {
+          title: 'Companies and Industries',
+          hint: 'Who do you admire? What fascinates you?',
+          lines: ['A product you use every day', 'An industry you keep reading about', ''],
+          suggestions: ['Tech and software', 'Financial services', 'Health care', 'Public sector', 'Non-profit', 'Retail and consumer brands'],
+        },
+        {
+          title: 'What I Want to Learn',
+          hint: 'Your next job is a chance to get paid to grow.',
+          lines: ['Leadership and people management', 'Public speaking or presentation skills', ''],
+          suggestions: ['People leadership', 'AI tools in my field', 'Public speaking', 'Strategy and planning', 'Budgets and P&L', 'A new industry'],
+        },
+        {
+          title: 'Dealbreakers',
+          hint: 'If these show up, you walk.',
+          lines: ['Long commutes. Over 45 minutes?', 'Micromanagement', ''],
+          suggestions: ['A commute over 45 minutes', 'Micromanagement', 'Five days in the office', 'Commission-only pay', 'Constant overtime', 'No room to grow'],
+        },
       ],
     },
+  
   ],
   2: [
     {
-      kind: 'worksheet',
-      id: 'werent-there',
-      label: 'The "If You Weren\'t There" test',
-      hint: 'Would things have fallen apart? Would deadlines have been missed? Would errors have gone uncaught? Would customers have been lost?',
-      groups: [1, 2, 3, 4, 5].map((n) => ({
-        title: `Win ${n}`,
-        lines: ['Something you did that you call "not a big deal"', "What would have happened if you weren't there?"],
-      })),
-    },
-    {
-      kind: 'impact',
-      id: 'impact',
-      label: 'The Impact Calculator',
-      save: 'Day 2: My wins, with numbers',
-      email: [
-        'Pick the kind of win, then multiply.',
-        'Time saved: people × times a week × minutes saved × 48 working weeks ÷ 60 = hours a year.',
-        'Money: dollars a month × 12. Revenue: deals × average value. Errors avoided: (before minus after) a month × 12.',
-        'Example: 40 people × 2 times a week × 25 minutes × 48 ÷ 60 = 1,600 hours a year.',
-        "Round down to two significant figures: 1,543 becomes 1,500. That's the number you can defend in any interview.",
-      ],
-    },
-    {
       kind: 'prompt',
-      id: 'impact-check',
-      label: 'Or let your career project interview you for the numbers',
-      hint: 'Paste it into a new chat inside your career project, after you add your five wins.',
-      text: `Help me put numbers on my wins from day 2 in this project.
+      id: 'titles-prompt',
+      label: 'Find your titles',
+      hint: 'Paste it into a new chat inside your career project. It reads your resume and your career map.',
+      text: `Read my resume and my career map in this project. Find the job titles I should be searching for, including the ones I might not know to look for.
 
-Take them one at a time. For each win, ask me up to 3 short questions to find a number I could defend: how many people, how often, how much time or money, what it was before and after.
+Give me 6 to 8 titles in four groups:
+- Direct (2 or 3): the job I do now, under the names employers actually use.
+- Adjacent (1 or 2): a neighbouring role that uses most of my skills in a different function or industry.
+- Emerging (1): a newer title that fits my skills.
+- Stretch (1): a level up, or a bigger scope.
 
-Then do the math out loud:
-- Time saved: people x times a week x minutes saved x 48 working weeks / 60 = hours a year.
-- Money: dollars a month x 12.
-- Revenue: deals or customers x average value.
-- Errors avoided: (before minus after) a month x 12.
+For each title:
+- Why it fits, with one piece of evidence from my resume.
+- The 3 qualifications postings for it ask for most, and whether I have each one.
+- The seniority words that come with it, like "senior", "lead" or "manager".
 
-Round down to two significant figures. Before you keep a number, ask me if I could explain it in an interview. If I hesitate, make it smaller.
+Use titles exactly as they appear in real job postings where I'm searching, 2 to 4 words each. No made-up or rare titles.
+
+Then pick my top 3 to set job alerts for, and say why.
 
 Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
+    },
+    {
+      kind: 'titles',
+      id: 'titles',
+      label: 'Your 3 titles, and your alerts',
+      save: 'Day 2: My job titles and alerts',
+      email: [
+        'Pick your top 3 titles from the list. Keep each one 2 to 4 words.',
+        'LinkedIn Jobs: type "Title 1" OR "Title 2" OR "Title 3" in the search box. Quotes around each title, OR in capitals, nothing else. Add your location, set Date posted to Past week, then switch on Set alert.',
+        'Want remote only, or a certain level? Use the filters. Extra words in the search box are what break LinkedIn searches.',
+        'Indeed: the same search, with your city in Where. Sort by date, then turn on email alerts for the search.',
+        'Google Alerts (google.com/alerts): one alert per title, like "Product Manager" hiring "Toronto". Set it to at most once a day.',
+      ],
     },
   ],
   3: [
     {
-      kind: 'template',
+      kind: 'prompt',
       id: 'company-prompt',
       label: 'The company list prompt',
-      hint: 'Paste it into a new chat inside your career project.',
-      text: "I'm looking for a new role as a [your target title] in [your industry or interest area]. Create a prospective company list of organizations I should target. Include: company name, URL, brief description, and location. Format as a table.",
+      hint: 'Paste it into a new chat inside your career project. It knows your map and your day 2 titles.',
+      text: `Using my resume, my career map and the job titles I saved on day 2 in this project, build me a list of 25 companies I should target.
+
+Fit them to my must-haves and steer clear of my dealbreakers. Mix well-known names, mid-size companies and smaller ones people overlook.
+
+Make a table: company, website, what they do in one line, where they hire (city or remote), and why they fit me in one line.
+
+Only list real companies you're confident about. Leave a cell blank rather than guess, and tell me which ones to double-check.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
     {
       kind: 'snippets',
@@ -306,6 +338,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       save: 'Day 3: My target companies',
       fields: [{ label: 'The 10 companies you picked, one per line', rows: 6 }],
     },
+  
   ],
   4: [
     {
@@ -334,6 +367,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         },
       ],
     },
+  
   ],
   5: [
     {
@@ -359,32 +393,52 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       program: { label: 'See Land and Level Up', href: '/land-and-level-up' },
       call: { lead: "Not sure it's a fit? Let's talk it through.", label: 'Book a free fit call', href: '/book-a-call' },
     },
+  
   ],
   6: [
     {
-      kind: 'snippets',
-      id: 'ask-three',
-      label: 'The text to send',
-      items: [{ text: "Quick favour. I'm updating my resume. What's one thing you think I'm great at?" }],
-    },
-    {
       kind: 'worksheet',
-      id: 'evidence',
-      save: "Day 6: What people say I'm great at",
-      label: 'Your Evidence note',
-      hint: 'Paste each reply here as it comes in.',
-      groups: [{ title: 'What they said', lines: ['Reply 1', 'Reply 2', 'Reply 3'] }],
+      id: 'werent-there',
+      label: 'The "If You Weren\'t There" test',
+      hint: "One line per win. For each, ask: what would have happened if I wasn't there? Deadlines missed, errors uncaught, customers lost?",
+      groups: [1, 2, 3, 4, 5].map((n) => ({
+        title: `Win ${n}`,
+        lines: ['Something you did that you call "not a big deal"'],
+      })),
     },
     {
-      kind: 'snippets',
-      id: 'strengths-prompt',
-      label: 'Then ask your project for the pattern',
-      items: [
-        {
-          text: "Look at my wins from day 2 and what people said about me on day 6. Give me my top 3 strengths, each with one piece of proof from my notes, one line each. Then write one sentence I could open 'tell me about yourself' with.",
-        },
+      kind: 'impact',
+      id: 'impact',
+      label: 'The Impact Calculator',
+      save: 'Day 6: My wins, with numbers',
+      email: [
+        'Pick the kind of win, then multiply.',
+        'Time saved: people × times a week × minutes saved × 48 working weeks ÷ 60 = hours a year.',
+        'Money: dollars a month × 12. Revenue: deals × average value. Errors avoided: (before minus after) a month × 12.',
+        'Example: 40 people × 2 times a week × 25 minutes × 48 ÷ 60 = 1,600 hours a year.',
+        "Round down to two significant figures: 1,543 becomes 1,500. That's the number you can defend in any interview.",
       ],
     },
+    {
+      kind: 'prompt',
+      id: 'impact-check',
+      label: 'Or let your career project interview you for the numbers',
+      hint: 'Paste it into a new chat inside your career project, after you add your five wins.',
+      text: `Help me put numbers on my wins from day 6 in this project.
+
+Take them one at a time. For each win, ask me up to 3 short questions to find a number I could defend: how many people, how often, how much time or money, what it was before and after.
+
+Then do the math out loud:
+- Time saved: people x times a week x minutes saved x 48 working weeks / 60 = hours a year.
+- Money: dollars a month x 12.
+- Revenue: deals or customers x average value.
+- Errors avoided: (before minus after) a month x 12.
+
+Round down to two significant figures. Before you keep a number, ask me if I could explain it in an interview. If I hesitate, make it smaller.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
+    },
+  
   ],
   7: [
     {
@@ -418,6 +472,7 @@ Then take my 3 lowest-scoring bullets one at a time. Before you rewrite anything
 
 Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
+  
   ],
   8: [
     {
@@ -451,6 +506,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         'Then write both: "Increased by 40%, from 50,000 to 70,000."',
       ],
     },
+  
   ],
   9: [
     {
@@ -492,6 +548,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
 Job posting:
 [Paste the job posting here]`,
     },
+  
   ],
   10: [
     {
@@ -535,6 +592,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         },
       ],
     },
+  
   ],
   11: [
     {
@@ -576,6 +634,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         { before: 'Financial Analyst', after: 'Senior Financial Analyst · FP&A, Financial Modeling, Power BI · Managed Portfolios Worth $200M+' },
       ],
     },
+  
   ],
   12: [
     {
@@ -590,6 +649,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         'One person, one best guess, one email. Never send to five guesses at once.',
       ],
     },
+  
   ],
   13: [
     {
@@ -614,11 +674,12 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         { title: 'Open your LinkedIn profile' },
         { title: 'Click "Open to" under your name' },
         { title: 'Choose "Finding a new job"' },
-        { title: 'Add your target job titles and locations' },
+        { title: 'Add your target job titles and locations', uses: 'titles' },
         { title: 'Choose who sees it', detail: '"All LinkedIn members" adds the green banner. "Recruiters only" keeps it quiet. Actively searching? Use both: the signal, plus a post telling people what you want next.' },
         { title: 'Save' },
       ],
     },
+  
   ],
   14: [
     {
@@ -639,6 +700,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       tally: 'comments done',
       items: [1, 2, 3, 4, 5].map((n) => ({ title: `Comment ${n}` })),
     },
+  
   ],
   15: [
     {
@@ -652,14 +714,13 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       count: { unit: 'words', max: 100, note: 'Under 100 words gets read.' },
       slots: 3,
     },
-  ],
-  16: [
+  
     {
       kind: 'template',
       id: 'micro-ask',
-      save: 'Day 16: My micro-ask',
-      label: 'Your micro-ask',
-      hint: 'One specific question they can answer in a line or two.',
+      save: 'Day 15: My micro-ask',
+      label: 'Or just one question: the micro-ask',
+      hint: "For someone you don't know yet. One specific question they can answer in a line or two. Small asks get answered.",
       text: "Hi [Name], I'm researching companies in [industry] and your background caught my attention. Quick question: what were some of the top competitors you considered before joining [Company]?",
       count: { unit: 'characters', max: 300, note: 'LinkedIn connection notes stop at 300 characters.' },
     },
@@ -669,6 +730,37 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       label: 'When they answer, close the loop',
       items: [{ text: "Thanks so much. I looked into [Company X] based on your suggestion and found out they're hiring for a role that's a great fit. Really appreciate the tip." }],
     },
+  
+  ],
+  16: [
+    {
+      kind: 'snippets',
+      id: 'ask-three',
+      label: 'The text to send',
+      items: [{ text: "Quick favour. I'm updating my resume. What's one thing you think I'm great at?" }],
+    },
+    {
+      kind: 'worksheet',
+      id: 'evidence',
+      save: "Day 16: What people say I'm great at",
+      label: 'Your Evidence note',
+      hint: 'Paste each reply here as it comes in.',
+      groups: [{ title: 'What they said', lines: ['Reply 1', 'Reply 2', 'Reply 3'] }],
+    },
+    {
+      kind: 'prompt',
+      id: 'strengths-prompt',
+      label: 'Then ask your project for the pattern',
+      hint: 'Paste it into a new chat inside your career project once the replies are in.',
+      text: `Look at my wins from day 6 and what people said about me on day 16 in this project.
+
+Give me my top 3 strengths, one line each, with one piece of proof from my notes for each.
+
+Then write one sentence I could open "Tell me about yourself" with.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
+    },
+  
   ],
   17: [
     {
@@ -682,14 +774,23 @@ Only use what's in this project. Never invent a number, a title or a result. If 
         { label: 'The thank-you', text: 'Hi [Name], I was thinking about [project you worked on together] the other day. I still use what you taught me about [specific thing]. Thank you for that. Happy holidays!' },
       ],
     },
+  
   ],
   18: [
     {
-      kind: 'template',
+      kind: 'prompt',
       id: 'event-prompt',
       label: 'Find the event',
-      hint: 'Paste it into a new chat inside your career project.',
-      text: 'Make a list of conferences and events related to [your industry] in [your city]. Output the result as a 5 column table: Name, Location, Date, Description, Website URL.',
+      hint: "Paste it into a new chat inside your career project. AI tools sometimes get event dates wrong, so check each website before you plan around it.",
+      text: `Find 10 conferences, meetups and industry events in January or February 2027 that people in my field go to, near where I'm searching or online. Use my career map and the job titles in this project.
+
+Make a table: event name, city (or online), date, who goes, and the website.
+
+Only list events you're confident are real and happening on those dates. Mark how sure you are about each one. If you can search the web, check the dates before you answer.
+
+Then, for your top 3, tell me 2 kinds of people I'd want to meet there.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
     {
       kind: 'template',
@@ -699,6 +800,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       hint: 'Still employed? Swap the "between jobs" line for your own reason the ticket is out of reach.',
       text: "Hi [organizer name],\n\nI hope you're having a nice week!\n\nI wanted to reach out because I just came across the upcoming [event name] event in [city] on [date]. I'm a [profession] looking to learn from the industry leaders in [industry or field].\n\nI'm currently between jobs, which makes the admission price a barrier for me to attend. Knowing that, I would still love to be involved. Are there any opportunities to volunteer with the event?\n\nThanks for your time! I'm excited to find ways to bring value to this incredible event! I look forward to hearing from you!\n\n[Your name]\n[Job title]\n[LinkedIn URL]",
     },
+  
   ],
   19: [
     {
@@ -716,15 +818,19 @@ Only use what's in this project. Never invent a number, a title or a result. If 
     },
     { kind: 'timer', id: 'star-timer', label: 'Say it out loud', seconds: 90 },
     {
-      kind: 'snippets',
+      kind: 'prompt',
       id: 'story-ideas',
       label: 'Want the other three stories? Ask your project',
-      items: [
-        {
-          text: 'Using my wins and notes in this project, give me 10 specific stories I could tell in STAR format. For each one: the skill it shows, and the interview questions it answers.',
-        },
-      ],
+      hint: 'Paste it into a new chat inside your career project.',
+      text: `Using my wins and notes in this project, give me 10 specific stories I could tell in STAR format (Situation, Task, Action, Result).
+
+For each one: the skill it shows, and the interview questions it answers.
+
+Then tell me which 3 to write up next, so that together with my biggest-success story they cover the most common questions.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
+  
   ],
   20: [
     {
@@ -741,15 +847,19 @@ Only use what's in this project. Never invent a number, a title or a result. If 
     },
     { kind: 'timer', id: 'tmay-timer', label: 'Say it out loud', seconds: 60 },
     {
-      kind: 'snippets',
+      kind: 'prompt',
       id: 'tmay-prompt',
-      label: 'Stuck? Ask your career project for a first draft, then rewrite it in your own words',
-      items: [
-        {
-          text: 'Using my resume and my notes in this project, write a 60-second "tell me about yourself" answer following this structure: who I am, what I\'ve done, and why I\'m excited about this role.',
-        },
-      ],
+      label: 'Stuck? Ask your career project for a first draft',
+      hint: 'Paste it into a new chat inside your career project. Then rewrite it in your own words.',
+      text: `Using my resume and my notes in this project, write a 60-second "Tell me about yourself" answer, 110 to 150 words.
+
+Three parts: who I am, what I've done (my top 2 or 3 wins, with their real numbers), and why I'm excited about the kind of role I'm going after.
+
+Write it the way I'd say it out loud. Short sentences. No buzzwords.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
+  
   ],
   21: [
     {
@@ -766,7 +876,7 @@ Only use what's in this project. Never invent a number, a title or a result. If 
     {
       kind: 'prompt',
       id: 'gap-check',
-      label: 'Or let your career project find the gaps against your resume',
+      label: 'Or let your career project find the gaps, and their objections',
       hint: 'Paste it into a new chat inside your career project.',
       attach: ['gaps', 'fit'],
       text: `Compare this job posting with my resume and notes in this project.
@@ -774,21 +884,12 @@ Only use what's in this project. Never invent a number, a title or a result. If 
 1. List every requirement, one per line. Mark each one HAVE (with the evidence from my resume), PARTLY (with what's close) or GAP.
 2. Give me my match: requirements I have, divided by the total.
 3. For every GAP and PARTLY, write a redirect I could say in an interview: "I don't have direct experience with X, but I DO have experience with Y, which is similar because Z." If there's no honest Y, say so instead of stretching.
+4. Then give me the top 5 objections a hiring manager might have about me for this role, each with a short, honest answer I could give.
 
 Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.
 
 Job posting:
 [Paste the job posting here]`,
-    },
-    {
-      kind: 'snippets',
-      id: 'objections-prompt',
-      label: 'Then ask your project for their objections',
-      items: [
-        {
-          text: 'Based on this job description and my resume in this project, what are the top 5 objections a hiring manager might have about my candidacy? For each objection, give me a strong response I can use in the interview. Only use real experience from my notes.',
-        },
-      ],
     },
     {
       kind: 'snippets',
@@ -806,6 +907,7 @@ Job posting:
         },
       ],
     },
+  
   ],
   22: [
     {
@@ -831,6 +933,7 @@ Job posting:
         "If your floor is above the market's low end, that's a mismatch. Better to know now than at the offer stage.",
       ],
     },
+  
   ],
   23: [
     {
@@ -850,6 +953,7 @@ Job posting:
         'Example: $10,000 more, with 3% raises, adds up to about $53,000 over 5 years and about $115,000 over 10.',
       ],
     },
+  
   ],
   24: [
     {
@@ -867,6 +971,7 @@ Job posting:
         'Did the search math on day 4? Use the number of emails a week it gave you for outreach.',
       ],
     },
+  
   ],
 };
 
