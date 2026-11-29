@@ -473,3 +473,73 @@ export function adventUnlockedThrough(now: Date = new Date()): number {
   if (month < 12) return 0;
   return Math.min(day, 24);
 }
+
+/* ── What you leave with ──────────────────────────────────────────────── */
+
+export interface AdventOutcome {
+  title: string;
+  /** The doors that build it. The card's icon is the first door's. */
+  days: number[];
+  body: string;
+}
+
+/** What someone has by Christmas Eve, for the landing page. Day 24 gets its own line after these. */
+export const ADVENT_OUTCOMES: AdventOutcome[] = [
+  {
+    title: 'A career project that knows you',
+    days: [1],
+    body: 'A Claude or ChatGPT project that holds your resume and everything you build this month, plus prompts that check your work against your own resume. Ask it for a cover letter in March and it already knows your wins.',
+  },
+  {
+    title: 'Your numbers, worked out',
+    days: [2, 4, 5, 22],
+    body: "Five wins with numbers you can defend. Your reply rate against the 8.5% average. What one more month of searching costs you. Your salary target, and the floor you won't go under.",
+  },
+  {
+    title: 'A resume that earns the call',
+    days: [7, 8, 10],
+    body: 'Every bullet scored, your weakest rewritten with real numbers, and a summary that says who you are in three sentences.',
+  },
+  {
+    title: 'A filter for which jobs are worth it',
+    days: [9, 21],
+    body: 'The Fit Score: apply, consider or skip, in 15 minutes. Every gap spotted, with an honest answer ready before the interview.',
+  },
+  {
+    title: 'Conversations already started',
+    days: [3, 11, 12, 13, 14, 15, 16, 17, 18],
+    body: "10 target companies, a headline with the right keywords, the right person and their email, 3 emails that aren't applications, and one January event on your calendar.",
+  },
+  {
+    title: "Interview answers you've said out loud",
+    days: [6, 19, 20, 23],
+    body: 'What three people say you\'re best at, your biggest-success story, a 60-second "Tell me about yourself", and your salary ask, practised until it doesn\'t feel weird.',
+  },
+];
+
+export const ADVENT_FINALE_OUTCOME = 'And on Christmas Eve: your first week of January, planned day by day from your own numbers.';
+
+/** "Day 1", "Days 2, 4, 5 and 22", "Days 3 and 11 to 18". Runs of three or more collapse. */
+export function adventDayList(days: number[]): string {
+  const sorted = [...days].sort((a, b) => a - b);
+  const parts: string[] = [];
+  for (let i = 0; i < sorted.length; ) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
+    if (j - i >= 2) parts.push(`${sorted[i]} to ${sorted[j]}`);
+    else for (let k = i; k <= j; k++) parts.push(String(sorted[k]));
+    i = j + 1;
+  }
+  if (sorted.length === 1) return `Day ${parts[0]}`;
+  const last = parts.pop();
+  return `Days ${parts.join(', ')} and ${last}`;
+}
+
+/** The time the whole month takes, from the doors themselves. */
+export function adventTime(): { min: number; max: number; hours: string } {
+  const minutes = adventChallenges.map((c) => c.minutes);
+  const total = minutes.reduce((a, b) => a + b, 0);
+  const halves = Math.round(total / 30);
+  const hours = `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''}`;
+  return { min: Math.min(...minutes), max: Math.max(...minutes), hours };
+}

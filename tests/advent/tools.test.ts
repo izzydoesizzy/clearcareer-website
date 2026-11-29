@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { adventChallenges } from '../../src/data/advent';
+import { ADVENT_FINALE_OUTCOME, ADVENT_OUTCOMES, adventChallenges, adventDayList, adventTime } from '../../src/data/advent';
 import { adventTools, templateBlanks } from '../../src/data/advent-tools';
 import { scoreText } from '../../src/lib/bullet-score';
 import { cumulativeEarnings, dollars, opportunityCost, parseRange, percentChange } from '../../src/lib/salary-math';
@@ -134,5 +134,40 @@ describe('what is built into each door', () => {
     const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
     expect(everything).not.toMatch(/[—–]/);
     expect(everything).not.toMatch(/\b(leverage|utilize|delve|robust|seamless|compelling|comprehensive|innovative|impactful|facilitate)\b/i);
+  });
+});
+
+describe('what the landing page promises', () => {
+  it('points every outcome at real doors, and covers the doors that make something', () => {
+    const days = ADVENT_OUTCOMES.flatMap((o) => o.days);
+    for (const d of days) expect(d >= 1 && d <= 23, String(d)).toBe(true);
+    const saved = Object.entries(adventTools)
+      .filter(([, blocks]) => blocks.some((b) => 'save' in b && b.save))
+      .map(([day]) => Number(day))
+      .filter((d) => d < 24);
+    for (const d of saved) expect(days, `door ${d} makes something but no outcome mentions it`).toContain(d);
+    expect(ADVENT_FINALE_OUTCOME).toContain('first week of January');
+    expect(adventChallenges[23].title).toBe('Plan your first week of January');
+  });
+
+  it('writes the door lists the way a person would', () => {
+    expect(adventDayList([1])).toBe('Day 1');
+    expect(adventDayList([2, 4, 5, 22])).toBe('Days 2, 4, 5 and 22');
+    expect(adventDayList([3, 11, 12, 13, 14, 15, 16, 17, 18])).toBe('Days 3 and 11 to 18');
+    expect(adventDayList([9, 21])).toBe('Days 9 and 21');
+  });
+
+  it('works out the time from the doors themselves', () => {
+    const total = adventChallenges.reduce((sum, c) => sum + c.minutes, 0);
+    const time = adventTime();
+    expect(time.min).toBe(Math.min(...adventChallenges.map((c) => c.minutes)));
+    expect(time.max).toBe(Math.max(...adventChallenges.map((c) => c.minutes)));
+    expect(Math.abs(parseFloat(time.hours) + (time.hours.endsWith('½') ? 0.5 : 0) - total / 60)).toBeLessThanOrEqual(0.25);
+  });
+
+  it('keeps to the copy rules', () => {
+    const words = JSON.stringify(ADVENT_OUTCOMES) + ADVENT_FINALE_OUTCOME;
+    expect(words).not.toMatch(/[—–]/);
+    expect(words).not.toMatch(/\b(leverage|utilize|delve|robust|seamless|compelling|comprehensive|innovative|impactful|facilitate|unlock|journey)\b/i);
   });
 });

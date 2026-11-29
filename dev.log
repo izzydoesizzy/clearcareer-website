@@ -1,0 +1,252 @@
+[vite] connected.
+13:13:00 [types] Generated 1ms
+[vite] connected.
+13:13:01 [content] Syncing content
+13:13:01 [content] Synced content
+13:13:01 [WARN] [vite] [plugin:astro:scripts] context method emitFile() is not supported in serve mode. This plugin is likely not vite-compatible.
+13:13:01 [vite] Re-optimizing dependencies because vite config has changed
+ astro  v6.0.8 ready in 2796 ms
+┃ Local    http://127.0.0.1:4391/
+13:13:01 watching for file changes...
+13:13:06 [200] /advent 184ms
+13:13:08 [vite] ✨ new dependencies optimized: astro/runtime/client/dev-toolbar/entrypoint.js, @vercel/analytics, @vercel/speed-insights
+13:13:08 [vite] ✨ optimized dependencies changed. reloading
+13:13:08 [200] /advent 70ms
+13:13:11 [200] /advent 53ms
+13:13:20 [watch] /src/styles/advent.css, /src/styles/global.css
+13:13:20 [watch] src/styles/advent.css
+[vite] program reload
+13:13:23 [200] /advent 72ms
+13:13:25 [200] /advent 36ms
+13:13:37 [watch] .vercel/output/static/clear-gate.html
+13:13:37 [watch] .vercel/output/static/index.html
+13:13:37 [watch] .vercel/output/static/404.html
+13:13:37 [watch] .vercel/output/static/about/index.html
+13:13:37 [watch] .vercel/output/static/advent/index.html
+13:13:37 [watch] .vercel/output/static/affiliates/index.html
+13:13:37 [watch] .vercel/output/static/book-a-call/index.html
+13:13:37 [watch] .vercel/output/static/community-preview/index.html
+13:13:37 [watch] .vercel/output/static/booked/index.html
+13:13:37 [watch] .vercel/output/static/blog/index.html
+13:13:37 [watch] .vercel/output/static/contact/index.html
+13:13:37 [watch] .vercel/output/static/email-preview/bold-conversion-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/bold-conversion-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/bold-conversion-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/email-preview/dark-native-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/dark-native-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/dark-native-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/email-preview/editorial-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/editorial-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/editorial-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/email-preview/index.html
+13:13:37 [watch] .vercel/output/static/email-preview/premium-minimal-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/premium-minimal-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/premium-minimal-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/email-preview/split-hero-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/split-hero-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/split-hero-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/email-preview/warm-branded-lead-magnet.html
+13:13:37 [watch] .vercel/output/static/email-preview/warm-branded-paid-product.html
+13:13:37 [watch] .vercel/output/static/email-preview/warm-branded-spreadsheet.html
+13:13:37 [watch] .vercel/output/static/free-tools/index.html
+13:13:37 [watch] .vercel/output/static/onboarding/index.html
+13:13:37 [watch] .vercel/output/static/land-and-level-up/index.html
+13:13:37 [watch] .vercel/output/static/outcomes/index.html
+13:13:37 [watch] .vercel/output/static/playbooks/index.html
+13:13:37 [watch] .vercel/output/static/privacy/index.html
+13:13:37 [watch] .vercel/output/static/layoff-survival-kit/index.html
+13:13:37 [watch] .vercel/output/static/roi/index.html
+13:13:37 [watch] .vercel/output/static/resources/index.html
+13:13:37 [watch] .vercel/output/static/shop/index.html
+13:13:37 [watch] .vercel/output/static/team/advent-emails-ab9c9334f9c6.html
+13:13:37 [watch] .vercel/output/static/team/emails-c48bc1d56fe6.html
+13:13:37 [watch] .vercel/output/static/testimonial-variations/index.html
+13:13:37 [watch] .vercel/output/static/terms/index.html
+13:13:37 [watch] .vercel/output/static/testimonials/index.html
+13:13:37 [watch] .vercel/output/static/tools/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/index.html
+13:13:37 [watch] .vercel/output/static/welcome/index.html
+13:13:37 [watch] .vercel/output/static/blog/200-applications-got-nowhere-then-27-emails-changed-everything/index.html
+13:13:37 [watch] .vercel/output/static/blog/achievement-mining-how-to-quantify-your-resume-bullets/index.html
+13:13:37 [watch] .vercel/output/static/blog/linkedin-profile-optimization-the-full-audit/index.html
+13:13:37 [watch] .vercel/output/static/blog/make-it-count-quantify-your-career-impact/index.html
+13:13:37 [watch] .vercel/output/static/blog/parental-leave-planning-the-career-conversation-nobody-is-having/index.html
+13:13:37 [watch] .vercel/output/static/blog/resume-is-an-ad-not-a-biography/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/contract-vs-salary-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/financial-runway-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/linkedin-job-search-builder/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/linkedin-recruiter-finder/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/linkedin-job-search-builder-old/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/linkedin-xray-search-old/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/networking-message-builder/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/opportunity-cost-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/parental-leave-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/salary-negotiation-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/resume-bullet-scorer/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/salary-negotiation-companion/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/salary-negotiation-dashboard/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/salary-negotiation-story/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/severance-calculator/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/star-story-builder/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/weekly-job-search-planner/index.html
+13:13:37 [watch] .vercel/output/static/free-tools/weekly-job-search-planner-old/index.html
+13:13:37 [watch] .vercel/output/static/layoff-survival-kit/severance-calculator/index.html
+13:13:37 [watch] .vercel/output/static/products/all-access/index.html
+13:13:37 [watch] .vercel/output/static/products/career-clarity-audit/index.html
+13:13:37 [watch] .vercel/output/static/products/career-suite/index.html
+13:13:37 [watch] .vercel/output/static/products/complete-toolkit/index.html
+13:13:37 [watch] .vercel/output/static/products/interview-confidence/index.html
+13:13:37 [watch] .vercel/output/static/products/linkedin-launch/index.html
+13:13:37 [watch] .vercel/output/static/products/interview-dossier/index.html
+13:13:37 [watch] .vercel/output/static/products/outreach-templates/index.html
+13:13:37 [watch] .vercel/output/static/products/research-outreach/index.html
+13:13:37 [watch] .vercel/output/static/products/salary-generator/index.html
+13:13:37 [watch] .vercel/output/static/products/resume-linkedin-audit/index.html
+13:13:37 [watch] .vercel/output/static/products/salary-negotiation/index.html
+13:13:37 [watch] .vercel/output/static/resources/2026-salary-guide/index.html
+13:13:37 [watch] .vercel/output/static/resources/canadian-banking-fintech-companies/index.html
+13:13:37 [watch] .vercel/output/static/resources/canadian-remote-companies/index.html
+13:13:37 [watch] .vercel/output/static/resources/email-templates/index.html
+13:13:37 [watch] .vercel/output/static/resources/layoff-checklist/index.html
+13:13:37 [watch] .vercel/output/static/resources/layoff-survival-kit/index.html
+13:13:37 [watch] .vercel/output/static/resources/hidden-job-titles/index.html
+13:13:37 [watch] .vercel/output/static/resources/linkedin-boolean-search/index.html
+13:13:37 [watch] .vercel/output/static/resources/linkedin-headshot-guide/index.html
+13:13:37 [watch] .vercel/output/static/resources/quantified-achievements/index.html
+13:13:37 [watch] .vercel/output/static/resources/linkedin-banners/index.html
+13:13:37 [watch] .vercel/output/static/tools/career-prompt-vault/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/career-dna/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/privacy/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/roast/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/terms/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/worth/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/five-cards/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/demo/five-cards/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/demo/roast/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/demo/worth/index.html
+13:13:37 [watch] .vercel/output/static/wrapped/demo/career-dna/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/financial-runway-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/linkedin-job-search-builder/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/linkedin-job-search-builder-old/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/opportunity-cost-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/resume-bullet-scorer/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/salary-negotiation-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/linkedin-xray-search-old/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/salary-negotiation-companion/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/salary-negotiation-dashboard/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/salary-negotiation-story/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/weekly-job-search-planner/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/weekly-job-search-planner-old/index.html
+13:14:01 [watch] .vercel/output/static/team/advent-emails-ab9c9334f9c6.html
+13:14:01 [watch] .vercel/output/static/team/emails-c48bc1d56fe6.html
+13:14:01 [watch] .vercel/output/static/free-tools/contract-vs-salary-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/linkedin-recruiter-finder/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/networking-message-builder/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/parental-leave-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/severance-calculator/index.html
+13:14:01 [watch] .vercel/output/static/free-tools/star-story-builder/index.html
+13:14:01 [watch] .vercel/output/static/404.html
+13:14:01 [watch] .vercel/output/static/index.html
+13:14:01 [watch] .vercel/output/static/clear-gate.html
+13:14:01 [watch] .vercel/output/static/blog/index.html
+13:14:01 [watch] .vercel/output/static/community-preview/index.html
+13:14:01 [watch] .vercel/output/static/layoff-survival-kit/index.html
+13:14:01 [watch] .vercel/output/static/email-preview/bold-conversion-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/bold-conversion-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/bold-conversion-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/email-preview/dark-native-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/dark-native-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/dark-native-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/email-preview/editorial-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/editorial-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/editorial-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/email-preview/index.html
+13:14:01 [watch] .vercel/output/static/email-preview/premium-minimal-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/premium-minimal-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/premium-minimal-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/email-preview/split-hero-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/split-hero-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/split-hero-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/email-preview/warm-branded-lead-magnet.html
+13:14:01 [watch] .vercel/output/static/email-preview/warm-branded-paid-product.html
+13:14:01 [watch] .vercel/output/static/email-preview/warm-branded-spreadsheet.html
+13:14:01 [watch] .vercel/output/static/roi/index.html
+13:14:01 [watch] .vercel/output/static/contact/index.html
+13:14:01 [watch] .vercel/output/static/playbooks/index.html
+13:14:01 [watch] .vercel/output/static/resources/index.html
+13:14:01 [watch] .vercel/output/static/terms/index.html
+13:14:01 [watch] .vercel/output/static/testimonials/index.html
+13:14:01 [watch] .vercel/output/static/tools/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/index.html
+13:14:01 [watch] .vercel/output/static/about/index.html
+13:14:01 [watch] .vercel/output/static/advent/index.html
+13:14:01 [watch] .vercel/output/static/affiliates/index.html
+13:14:01 [watch] .vercel/output/static/book-a-call/index.html
+13:14:01 [watch] .vercel/output/static/booked/index.html
+13:14:01 [watch] .vercel/output/static/land-and-level-up/index.html
+13:14:01 [watch] .vercel/output/static/onboarding/index.html
+13:14:01 [watch] .vercel/output/static/outcomes/index.html
+13:14:01 [watch] .vercel/output/static/privacy/index.html
+13:14:01 [watch] .vercel/output/static/shop/index.html
+13:14:01 [watch] .vercel/output/static/testimonial-variations/index.html
+13:14:01 [watch] .vercel/output/static/welcome/index.html
+13:14:01 [watch] .vercel/output/static/blog/200-applications-got-nowhere-then-27-emails-changed-everything/index.html
+13:14:01 [watch] .vercel/output/static/blog/achievement-mining-how-to-quantify-your-resume-bullets/index.html
+13:14:01 [watch] .vercel/output/static/blog/linkedin-profile-optimization-the-full-audit/index.html
+13:14:01 [watch] .vercel/output/static/blog/make-it-count-quantify-your-career-impact/index.html
+13:14:01 [watch] .vercel/output/static/blog/parental-leave-planning-the-career-conversation-nobody-is-having/index.html
+13:14:01 [watch] .vercel/output/static/blog/resume-is-an-ad-not-a-biography/index.html
+13:14:01 [watch] .vercel/output/static/layoff-survival-kit/severance-calculator/index.html
+13:14:01 [watch] .vercel/output/static/products/career-clarity-audit/index.html
+13:14:01 [watch] .vercel/output/static/products/all-access/index.html
+13:14:01 [watch] .vercel/output/static/products/interview-confidence/index.html
+13:14:01 [watch] .vercel/output/static/products/interview-dossier/index.html
+13:14:01 [watch] .vercel/output/static/products/linkedin-launch/index.html
+13:14:01 [watch] .vercel/output/static/products/outreach-templates/index.html
+13:14:01 [watch] .vercel/output/static/products/research-outreach/index.html
+13:14:01 [watch] .vercel/output/static/products/resume-linkedin-audit/index.html
+13:14:01 [watch] .vercel/output/static/products/complete-toolkit/index.html
+13:14:01 [watch] .vercel/output/static/products/salary-generator/index.html
+13:14:01 [watch] .vercel/output/static/resources/2026-salary-guide/index.html
+13:14:01 [watch] .vercel/output/static/resources/canadian-banking-fintech-companies/index.html
+13:14:01 [watch] .vercel/output/static/resources/email-templates/index.html
+13:14:01 [watch] .vercel/output/static/resources/hidden-job-titles/index.html
+13:14:01 [watch] .vercel/output/static/resources/layoff-checklist/index.html
+13:14:01 [watch] .vercel/output/static/resources/layoff-survival-kit/index.html
+13:14:01 [watch] .vercel/output/static/resources/linkedin-banners/index.html
+13:14:01 [watch] .vercel/output/static/resources/linkedin-boolean-search/index.html
+13:14:01 [watch] .vercel/output/static/resources/linkedin-headshot-guide/index.html
+13:14:01 [watch] .vercel/output/static/resources/quantified-achievements/index.html
+13:14:01 [watch] .vercel/output/static/resources/canadian-remote-companies/index.html
+13:14:01 [watch] .vercel/output/static/tools/career-prompt-vault/index.html
+13:14:01 [watch] .vercel/output/static/products/career-suite/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/career-dna/index.html
+13:14:01 [watch] .vercel/output/static/products/salary-negotiation/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/five-cards/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/roast/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/privacy/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/worth/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/terms/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/demo/five-cards/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/demo/career-dna/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/demo/roast/index.html
+13:14:01 [watch] .vercel/output/static/wrapped/demo/worth/index.html
+13:14:02 [200] /advent 49ms
+13:14:17 [200] /advent 38ms
+13:14:36 [200] /advent 76ms
+13:14:39 [200] /advent 70ms
+13:14:43 [200] /advent 56ms
+13:14:50 [200] /advent 52ms
+13:14:55 [200] /advent 50ms
+13:14:57 [200] /advent 47ms
+13:15:06 [200] /advent 70ms
+13:15:08 [200] /advent 44ms
+13:15:10 [200] /advent 55ms
+13:15:14 [200] /advent 82ms
+13:15:18 [200] /advent 51ms
+13:15:26 [200] /advent 63ms
+13:15:35 [200] /advent 57ms
+13:15:52 [200] /advent 82ms
+13:15:57 [200] /advent 55ms
+13:16:03 [200] /advent 55ms
