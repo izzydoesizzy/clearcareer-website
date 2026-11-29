@@ -4,6 +4,7 @@ import { adventEmailCopy, ADVENT_INVITATION } from '../../src/data/advent-emails
 import { adventChallenges } from '../../src/data/advent';
 import { adventTools } from '../../src/data/advent-tools';
 import { ADVENT_CONSENT_TEXT } from '../../src/lib/consent';
+import { buildAdventGallery } from '../../src/lib/email/advent-gallery';
 
 const emails = adventEmails();
 /** What a reader sees: tags and entities stripped back to text. */
@@ -102,5 +103,29 @@ describe('advent daily emails', () => {
 
   it('stays small enough for inboxes not to clip it', () => {
     for (const e of emails) expect(e.html.length, `door ${e.day}`).toBeLessThan(100_000);
+  });
+});
+
+describe('private page with all the advent emails', () => {
+  const page = buildAdventGallery();
+
+  it('shows all 24, in order, with subject and preview text', () => {
+    expect((page.match(/<section id="door-/g) || []).length).toBe(24);
+    expect((page.match(/<iframe /g) || []).length).toBe(24);
+    for (const e of emails) {
+      expect(page).toContain(`<section id="door-${e.day}">`);
+      expect(page).toContain(`href="#door-${e.day}"`);
+    }
+    expect(page.indexOf('id="door-1"')).toBeLessThan(page.indexOf('id="door-24"'));
+  });
+
+  it('tells search engines to stay away', () => {
+    expect(page).toContain('<meta name="robots" content="noindex, nofollow">');
+  });
+
+  it('shows the greeting a subscriber would see, not the raw tags', () => {
+    expect(page).not.toContain('{{ contact.FIRSTNAME');
+    expect(page).not.toContain('{{ unsubscribe }}');
+    expect(page).toContain('Hey friend,');
   });
 });
