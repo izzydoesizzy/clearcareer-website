@@ -17,8 +17,11 @@ export const CONSENT_TEXT =
 export const NEWSLETTER_CONSENT_TEXT =
   'By subscribing, you agree to get weekly career tips and occasional emails from ClearCareer about its programs, including Land and Level Up. Unsubscribe any time.';
 
-/** Shown on the advent calendar signup. The calendar opens whether or not the box is ticked. */
+/**
+ * Shown on the advent calendar signup. The calendar opens whether or not the box is ticked.
+ * The daily emails carry an invitation to Land and Level Up, so the wording names it.
+ */
 export const ADVENT_CONSENT_TEXT =
-  "Yes, email me each day's challenge and career tips from ClearCareer. I can unsubscribe at any time.";
+  "Yes, email me each day's challenge, plus career tips and news about ClearCareer's programs, including Land and Level Up. I can unsubscribe at any time.";
 
 export const CONSENT_SENDER_LINE = 'Sent by ClearCareer, 710-20 Tubman Ave, Toronto, ON M5A 0M8, Canada.';

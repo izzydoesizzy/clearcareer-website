@@ -9,6 +9,8 @@ export const prerender = false;
 const BREVO_API_KEY = import.meta.env.BREVO_API_KEY;
 // Brevo list that starts the week-long nurture automation. Only people who ticked the box go on it.
 const NURTURE_LIST_ID = Number(import.meta.env.BREVO_NURTURE_LIST_ID) || 0;
+// Brevo list the 24 daily advent emails are sent to ("Advent Calendar 2026"). Only people who ticked the box.
+const ADVENT_LIST_ID = Number(import.meta.env.BREVO_ADVENT_LIST_ID) || 0;
 
 const LIST_IDS: Record<string, number> = {
   'make-it-count': 3,
@@ -219,7 +221,7 @@ const LEAD_MAGNETS: Record<string, {
   'advent-2026': {
     subject: 'Your advent calendar is open',
     playbook: 'The ClearCareer Advent Calendar: 24 Days of Small Career Wins',
-    webUrl: `${SITE_URL}/advent`,
+    webUrl: `${SITE_URL}/advent?sub=1`,
     ctaText: 'Open the Calendar',
     ctaGroup: 'strategy',
   },
@@ -334,7 +336,9 @@ export const POST: APIRoute = async ({ request }) => {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
     };
-    const listIds = consent && NURTURE_LIST_ID ? [listId, NURTURE_LIST_ID] : [listId];
+    // Advent signups who opt in get the daily advent emails, not the launch sequence as well.
+    const optInListId = source === 'advent-2026' ? ADVENT_LIST_ID : NURTURE_LIST_ID;
+    const listIds = consent && optInListId ? [listId, optInListId] : [listId];
     const consentWording =
       source === 'newsletter' ? NEWSLETTER_CONSENT_TEXT
       : source === 'advent-2026' ? ADVENT_CONSENT_TEXT

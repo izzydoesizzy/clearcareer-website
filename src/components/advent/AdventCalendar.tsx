@@ -12,6 +12,7 @@ import { ADVENT_CONSENT_TEXT } from '../../lib/consent';
 import { AdventIconSvg, starPath } from './icons';
 import { CornerStars, Garland, LightString, Padlock, Seal, Snowdrift } from './decor';
 import { Sparkles } from './Sparkles';
+import { AdventTools, clearWork } from './tools';
 
 /** Door colours, laid out so no two neighbours match in the six-column grid. */
 const COLOURS = [0, 1, 2, 3, 1, 0, 2, 0, 1, 0, 3, 1, 1, 3, 0, 2, 0, 2, 3, 2, 1, 3, 1, 0];
@@ -88,10 +89,14 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   const firstSync = useRef(true);
   const returnFocus = useRef<HTMLElement | null>(null);
   const restoreFocus = useRef(false);
+  /** A door asked for in the address bar (?door=8), waiting until it can be opened. */
+  const wantedDoor = useRef<number | null>(null);
   const openedRef = useRef<number[]>([]);
   openedRef.current = opened;
 
   const unlockedThrough = preview && previewDay !== null ? previewDay : realDay;
+  const unlockedThroughRef = useRef(0);
+  unlockedThroughRef.current = unlockedThrough;
   const gated = !unlocked;
   const doneSet = useMemo(() => new Set(done), [done]);
   const openedSet = useMemo(() => new Set(opened), [opened]);
@@ -108,6 +113,20 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
       const day = params.get('day');
       if (day !== null && day !== '') setPreviewDay(Math.max(0, Math.min(TOTAL, Number(day) || 0)));
       if (params.get('gate') === 'skip') setUnlocked(true);
+    }
+    // Links in the daily emails look like /advent?door=8&sub=1. "sub" means this person already
+    // signed up, so they aren't asked for their email again on a new device.
+    const door = Number(params.get('door'));
+    if (Number.isInteger(door) && door >= 1 && door <= TOTAL) wantedDoor.current = door;
+    if (params.get('sub') === '1') {
+      writeStore(ADVENT_STORAGE.unlocked, 'true');
+      setUnlocked(true);
+    }
+    if (params.has('door') || params.has('sub')) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('door');
+      url.searchParams.delete('sub');
+      window.history.replaceState(null, '', url);
     }
     try {
       if (localStorage.getItem(ADVENT_STORAGE.unlocked) === 'true') setUnlocked(true);
@@ -507,6 +526,28 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
     return () => window.clearInterval(id);
   }, [mounted, gated, overlayOpen, today, openedSet]);
 
+  /* ── A door asked for by link ────────────────────────────────────────── */
+
+  useEffect(() => {
+    const day = wantedDoor.current;
+    if (!mounted || gated || day === null || overlayOpen || busyDay.current !== null) return;
+    const cell = cells.current.get(day);
+    if (!cell) return;
+    // Give the page a beat to settle (and the gate a moment to lift) before the door swings.
+    const timer = window.setTimeout(() => {
+      wantedDoor.current = null;
+      cell.scrollIntoView({ block: 'center', behavior: reduced.current ? 'auto' : 'smooth' });
+      window.setTimeout(
+        () => {
+          if (day > unlockedThroughRef.current) rattle(day);
+          else openDoor(day);
+        },
+        reduced.current ? 0 : 650,
+      );
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [mounted, gated, overlayOpen, openDoor, rattle]);
+
   /* ── Signup gate ─────────────────────────────────────────────────────── */
 
   useEffect(() => {
@@ -573,6 +614,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
     try {
       localStorage.removeItem(ADVENT_STORAGE.opened);
       localStorage.removeItem(ADVENT_STORAGE.done);
+      clearWork();
     } catch {
       /* ignore */
     }
@@ -862,6 +904,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
                   </li>
                 ))}
               </ol>
+              <AdventTools day={challenge.day} />
               {challenge.example && (
                 <div className="adv-example" data-rise>
                   <div className="adv-example-before">
@@ -886,11 +929,6 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
                 >
                   {doneSet.has(challenge.day) ? 'Done. Nice work!' : 'Mark as done'}
                 </button>
-                {challenge.link && (
-                  <a className="adv-btn adv-btn--ghost" href={challenge.link.href} target="_blank" rel="noopener">
-                    {challenge.link.label}
-                  </a>
-                )}
               </div>
             </div>
           </article>

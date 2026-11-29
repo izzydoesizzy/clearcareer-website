@@ -1,9 +1,9 @@
 /**
  * ClearCareer Advent Calendar: 24 small job-search challenges, December 1 to 24.
  *
- * Every challenge comes from something ClearCareer already teaches (blog playbooks, free tools,
- * resource guides). Links point only at pages that are live on the site. Most blog posts are
- * still drafts, so each challenge has to stand on its own inside the door.
+ * Every challenge comes from something ClearCareer already teaches (playbooks, free tools,
+ * resource guides). Nothing links out: the calculator, prompt or template a challenge needs is
+ * built into its door. Those live in src/data/advent-tools.ts, keyed by day.
  *
  * Copy rules: Izzy's voice, no em or en dashes, Canadian spelling, one micro-action per day.
  */
@@ -34,7 +34,6 @@ export interface AdventChallenge {
   example?: { before: string; after: string };
   /** The one-line send-off. Short. */
   closer: string;
-  link?: { label: string; href: string };
   icon: AdventIcon;
 }
 
@@ -43,6 +42,8 @@ export const ADVENT_STORAGE = {
   unlocked: 'advent_2026_unlocked',
   opened: 'advent_2026_opened',
   done: 'advent_2026_done',
+  /** What people type into the tools inside the doors. */
+  work: 'advent_2026_work',
 } as const;
 export const ADVENT_SOURCE = 'advent-2026';
 
@@ -55,9 +56,9 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "Most job searches stall because the target is fuzzy. Let's fix that on one sheet of paper before we touch a resume.",
     steps: [
-      'Grab a sheet of paper and draw five columns: Must Haves, Types of Work, Companies and Industries, What I Want to Learn, Dealbreakers.',
+      'Fill in the five columns below: Must Haves, Types of Work, Companies and Industries, What I Want to Learn, Dealbreakers.',
       'Write at least 3 things in each column. First thing that comes to mind wins.',
-      'Take a photo and email it to yourself.',
+      'Hit Copy and email it to yourself.',
       'Next job posting you see, check it against the map before you spend a minute applying.',
     ],
     closer: "One map. Five columns. That's your starting point.",
@@ -71,13 +72,11 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "Here's a number most people never look at: what one more month of searching costs you.",
     steps: [
-      'Write down your target salary.',
-      "Divide it by 12. At $100K, that's $8,333 a month.",
-      'Plug your numbers into the Opportunity Cost Calculator to see it by week and by day.',
-      'Write the monthly number on a sticky note and stick it to your monitor.',
+      'Type your target salary into the calculator below.',
+      "Look at the monthly number. At $100K, that's $8,333.",
+      'Write it on a sticky note and stick it to your monitor.',
     ],
     closer: "That number is why 15 minutes a day is worth it this month.",
-    link: { label: 'Open the Opportunity Cost Calculator', href: '/free-tools/opportunity-cost-calculator' },
     icon: 'bell',
   },
   {
@@ -88,12 +87,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'Target companies beat target jobs. Pick the companies first and you stop competing with everyone else on the job boards.',
     steps: [
-      'Open ChatGPT or Claude and type: "I\'m looking for a new role as a [your title] in [your industry]. Create a prospective company list with company name, URL, brief description, and location."',
+      'Fill in your title and industry below, then copy the prompt.',
+      'Paste it into ChatGPT, Claude or any AI assistant.',
       'Paste the results into a Google Sheet and add a checkbox column.',
       "Check off the 10 that get you excited. Hiring right now or not, doesn't matter.",
     ],
     closer: "Ten companies. That's more leads than a month of scrolling job boards.",
-    link: { label: 'Browse 194 Canadian remote and hybrid companies', href: '/resources/canadian-remote-companies' },
     icon: 'star',
   },
   {
@@ -104,7 +103,7 @@ export const adventChallenges: AdventChallenge[] = [
     intro: "Let's run this search like a paid project. And every project has a tracker.",
     steps: [
       'Open a new Google Sheet.',
-      'Add seven columns: Company, Role, Contact, Status, Next Action, Date, Notes.',
+      'Copy the seven column headings below and paste them into row 1.',
       "Add 5 companies from yesterday's list.",
       'Give each one a Next Action. Small is fine: "find one person on the marketing team."',
     ],
@@ -119,13 +118,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'You\'ve done more than your resume says. Most people wave off their best work with "that was my job."',
     steps: [
-      'Write down 5 things from your last role you\'d call "not a big deal."',
+      'In the boxes below, write down 5 things from your last role you\'d call "not a big deal."',
       "For each one, ask: what would have happened if I wasn't there?",
       'Write the answer in one line. Lost revenue, missed deadlines, unhappy clients, a mess someone else had to clean up.',
-      'Star the one that surprises you most.',
+      'Notice which one surprises you most.',
     ],
     closer: "The gap between with you and without you is your value. We put numbers on it next week.",
-    link: { label: 'Read the Achievement Mining playbook', href: '/blog/achievement-mining-how-to-quantify-your-resume-bullets' },
     icon: 'gift',
   },
   {
@@ -136,8 +134,8 @@ export const adventChallenges: AdventChallenge[] = [
     intro: 'Job searching does a number on your confidence. So today we collect evidence.',
     steps: [
       "Pick 3 people who've worked with you. A former boss, a teammate, a client.",
-      'Text each one: "Quick favour. I\'m updating my resume. What\'s one thing you think I\'m great at?"',
-      'Save every reply in a note called Evidence.',
+      'Copy the text below and send it to each one.',
+      'Paste every reply into the Evidence note below.',
     ],
     closer: "Read the replies twice. They see what you've stopped noticing.",
     icon: 'mug',
@@ -149,13 +147,12 @@ export const adventChallenges: AdventChallenge[] = [
     minutes: 10,
     intro: 'Your resume is an ad, not a biography. And good ads have numbers in them.',
     steps: [
-      'Open your resume. Print it if you can.',
-      'Highlight every number: dollars, percentages, headcounts, timelines.',
-      'Count the bullets with zero highlights.',
-      'Circle the 3 you most want to fix this week.',
+      'Paste your resume bullets into the box below.',
+      'Every number lights up: dollars, percentages, headcounts, timelines.',
+      'Look at how many bullets have nothing highlighted.',
+      'Pick the 3 you most want to fix this week.',
     ],
     closer: "No rewriting today. We're only counting. Tomorrow we fix the first one.",
-    link: { label: 'See 1,600+ quantified bullets for 80+ job titles', href: '/resources/quantified-achievements' },
     icon: 'candle',
   },
   {
@@ -167,16 +164,10 @@ export const adventChallenges: AdventChallenge[] = [
     steps: [
       'Pick a bullet that starts with "Responsible for" or "Managed."',
       'Ask five questions: How many? How fast? How much money? How big? How did I compare?',
-      'Rewrite it: Achieved X, as measured by Y, by doing Z.',
-      'Paste it into the Resume Bullet Scorer and see how it lands.',
+      'Fill in X, Y and Z below: what you achieved, how it was measured, what you did.',
+      'Check the score. Fix whatever shows a miss.',
     ],
-    example: {
-      before: 'Detail-oriented.',
-      after:
-        'Achieved $1.5M in cost savings over 2 years by identifying and correcting price discrepancies for over 350 SKUs.',
-    },
     closer: 'One bullet. One number. Start there.',
-    link: { label: 'Score your bullet for free', href: '/free-tools/resume-bullet-scorer' },
     icon: 'mitten',
   },
   {
@@ -188,7 +179,8 @@ export const adventChallenges: AdventChallenge[] = [
       '"Increased sales by 30%" tells me nothing. 30% of what? My client David did the math on a bullet like that and found $67 million hiding in it.',
     steps: [
       'Search your resume for the % sign.',
-      'Beside each one, add the raw numbers: "Increased by 40%, from 50,000 to 70,000."',
+      'For each one, type the before and after numbers into the calculator below.',
+      'Copy the sentence it gives you into your bullet.',
       "Don't have the exact figure? Estimate, then use the low end so you're comfortable defending it.",
     ],
     example: {
@@ -197,7 +189,6 @@ export const adventChallenges: AdventChallenge[] = [
         'Boosted Listerine Go Tab sales by 50%, driving $67 million in additional revenue and 200K units sold, through a guerrilla sampling campaign across 74 events in Toronto and Montreal.',
     },
     closer: "The big number was always there. David hadn't done the math yet. Your turn.",
-    link: { label: 'Read Make It Count', href: '/blog/make-it-count-quantify-your-career-impact' },
     icon: 'snowflake',
   },
   {
@@ -209,12 +200,10 @@ export const adventChallenges: AdventChallenge[] = [
       'The top third of your resume gets 80% of the attention. Your summary lives there, so it has to earn the spot.',
     steps: [
       'Read your professional summary out loud.',
-      'Check for 6 things: job title, years of experience, industry, 2 to 3 in-demand skills, one hook achievement with a number, and social proof.',
-      "Count what's missing.",
+      'Tick off each of the 6 elements below that you can find in it.',
       'Add one missing piece today. The hook achievement is the best place to start.',
     ],
     closer: 'Six boxes. Tick one more than you had this morning.',
-    link: { label: 'Read Your Resume Is an Ad, Not a Biography', href: '/blog/resume-is-an-ad-not-a-biography' },
     icon: 'wreath',
   },
   {
@@ -224,13 +213,12 @@ export const adventChallenges: AdventChallenge[] = [
     minutes: 15,
     intro: "Your LinkedIn headline isn't a job title. It's a billboard.",
     steps: [
-      'Write 3 versions with this formula: Target Role + Key Skills + Who You Help.',
+      'Write 3 versions in the builder below.',
       'Read each one out loud. Would a recruiter searching for your target role find it?',
-      'Pick one and publish it.',
+      'Copy the best one and publish it.',
       'Run the search test: type your target title into LinkedIn search and see who shows up.',
     ],
     closer: 'One headline, rewritten today. More recruiters find you tomorrow.',
-    link: { label: 'Read the full LinkedIn profile audit', href: '/blog/linkedin-profile-optimization-the-full-audit' },
     icon: 'candycane',
   },
   {
@@ -240,12 +228,11 @@ export const adventChallenges: AdventChallenge[] = [
     minutes: 10,
     intro: 'No photographer needed. A window and your phone will do it.',
     steps: [
-      'Stand facing a window. Daylight on your face, plain wall behind you.',
-      'Prop up your phone or hand it to someone. Take 20 shots. Smile in most of them.',
-      'Pick the best one and upload it to LinkedIn.',
+      'Grab your phone and find a window.',
+      'Work through the five steps below. Tick each one off.',
+      'Upload the winner to LinkedIn.',
     ],
     closer: "Ten minutes. That's it.",
-    link: { label: 'Get the DIY headshot guide', href: '/resources/linkedin-headshot-guide' },
     icon: 'bauble',
   },
   {
@@ -256,13 +243,11 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "If people don't know you're looking, they can't help you. And yes, the quiet version counts.",
     steps: [
-      'Go to your LinkedIn profile and click "Open to."',
-      'Choose "Finding a new job" and add your target titles.',
-      'Pick who sees it. Employed and keeping it quiet? Choose recruiters only.',
-      "Bonus: put up a fresh banner while you're in there.",
+      'Follow the six clicks below.',
+      'Employed and keeping it quiet? Choose "Recruiters only."',
+      'Actively searching? Use both: the recruiter signal and a post saying what you want next.',
     ],
     closer: 'Visibility creates opportunity. Silence never will.',
-    link: { label: 'Grab one of 33 free LinkedIn banners', href: '/resources/linkedin-banners' },
     icon: 'holly',
   },
   {
@@ -274,8 +259,9 @@ export const adventChallenges: AdventChallenge[] = [
       "Before we send a single message this week, let's warm things up. People reply to names they recognise.",
     steps: [
       'Find 5 people at your target companies who post on LinkedIn. Follow them.',
-      "Leave one comment on each person's latest post.",
+      "Leave one comment on each person's latest post. The starters below will get you going.",
       'Make it a real one: add your take, share an experience, or ask a specific question. "Great post!" doesn\'t count.',
+      'Tick them off as you go.',
     ],
     closer: "Five comments. Fifteen minutes. Now you're a familiar name.",
     icon: 'toque',
@@ -289,12 +275,11 @@ export const adventChallenges: AdventChallenge[] = [
       'Blake sent 200+ applications and got nowhere. Then he sent 27 emails and got 13 replies. Today we send your first 3.',
     steps: [
       "Pick 3 companies from your list. Find one person on or near the team you'd join.",
-      'Line 1: something specific you noticed about their work.',
-      "Line 2: one relevant thing you've accomplished. Use a bullet from last week.",
-      'Line 3: ask for 15 minutes. Keep the whole thing under 100 words.',
+      'Fill in the email below: something specific you noticed, one thing you accomplished, a 15-minute ask.',
+      'Keep it under 100 words. The counter will tell you.',
+      'Copy it, send it, and do it twice more.',
     ],
     closer: "Three emails. That's it. You'd be surprised what comes back.",
-    link: { label: "Read Blake's story", href: '/blog/200-applications-got-nowhere-then-27-emails-changed-everything' },
     icon: 'letter',
   },
   {
@@ -306,12 +291,11 @@ export const adventChallenges: AdventChallenge[] = [
       'Asking for a job is a big ask. Asking one good question is a small one, and small asks get answered.',
     steps: [
       "Pick one person doing work you'd love to do.",
-      'Write one question about their own experience they could answer in a line or two.',
-      'Start the message with "you," not "I."',
+      'Fill in the message below. One question they can answer in a line or two.',
       "Send it. Don't wait until your profile is perfect.",
+      'When they reply, close the loop. That message is below too.',
     ],
     closer: 'One question. One real connection.',
-    link: { label: 'Draft it with the Networking Message Builder', href: '/free-tools/networking-message-builder' },
     icon: 'gingerbread',
   },
   {
@@ -323,11 +307,10 @@ export const adventChallenges: AdventChallenge[] = [
       'December is the easiest month of the year to reconnect. Nobody questions a holiday hello. So we give first and ask for nothing.',
     steps: [
       "Pick 3 past colleagues or managers you haven't talked to in a while.",
-      "Send each a short note with something for them: congrats on a new role, an article they'd like, or one specific thing you appreciated about working with them.",
+      'Choose one of the three notes below for each person and fill in the details.',
       'No ask. No resume. No "by the way, I\'m looking."',
     ],
     closer: 'Three seeds planted. January-you says thanks.',
-    link: { label: 'Get 7 job-search email templates', href: '/resources/email-templates' },
     icon: 'bow',
   },
   {
@@ -338,10 +321,10 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "I've walked into conferences for free by sending one short email asking to volunteer. Let's line one up for the new year.",
     steps: [
-      'Search Eventbrite, Meetup or LinkedIn Events for one event in your field in January or February.',
-      "Look up the speakers and pick 2 people you'd want to meet.",
-      'Ticket costs money? Email the organizer and ask if they need volunteers.',
-      'Put it in your calendar.',
+      'Copy the first prompt below into an AI assistant to find events in your field for January or February.',
+      "Pick one. Look up the speakers and choose 2 people you'd want to meet.",
+      'Ticket costs money? Fill in the volunteer email below and send it to the organizer.',
+      'Put the event in your calendar.',
     ],
     closer: 'One event. One email. Start there.',
     icon: 'cabin',
@@ -354,13 +337,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'Four stories cover most behavioural interview questions. Today we draft the first one: your biggest professional win.',
     steps: [
-      'Open a notes app. Write four bullet points: Situation, Task, Action, Result.',
+      'Fill in the four boxes below: Situation, Task, Action, Result.',
       'Put a number in the Result.',
-      'Say it out loud once and time it.',
-      'Over 90 seconds? Trim it.',
+      'Start the 90-second timer and say it out loud.',
+      'Ran over? Trim it. Aim for 150 to 200 words.',
     ],
     closer: "Ten minutes, and you're more ready than most people walking into interviews this week.",
-    link: { label: 'Build it in the STAR Story Builder', href: '/free-tools/star-story-builder' },
     icon: 'cracker',
   },
   {
@@ -371,10 +353,9 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "Nearly every interview opens with this one, so it's the answer most worth rehearsing. Three parts, under a minute.",
     steps: [
-      'Who you are: your title and what you do.',
-      "What you've done: your top 2 or 3 achievements, with numbers.",
-      "Why this role: what excites you about the work you're going after.",
-      'Say it out loud 3 times. Record the last one on your phone.',
+      'Fill in the three parts below.',
+      'Start the 60-second timer and say it out loud.',
+      'Do it 3 times. Record the last one on your phone.',
     ],
     closer: 'It should sound like you talking, not you reading.',
     icon: 'snowman',
@@ -388,7 +369,7 @@ export const adventChallenges: AdventChallenge[] = [
       'Every posting has that one requirement where you think "aah crap, I don\'t have that." Here\'s what we say when it comes up.',
     steps: [
       "Open a posting you like. Find one requirement you don't have.",
-      'Fill in the blanks: "I don\'t have direct experience with X, but I DO have experience with Y, which is similar because Z."',
+      'Fill in X, Y and Z below.',
       'Say it out loud twice.',
     ],
     closer: 'Honest, specific, and ready before they ask.',
@@ -402,13 +383,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'Always negotiate. The first offer is never the final offer. But you need your numbers before the call, not during it.',
     steps: [
-      'Look up your target role in 3 places: Glassdoor, Payscale and the 2026 Salary Guide.',
-      'Write down the low, middle and high from each.',
-      'Set your three numbers: walk-away (the low end), target (the middle) and opening ask (the high end).',
+      'Find your role, level and city in the salary lookup below.',
+      'Want a second opinion? Check Glassdoor or Payscale, then adjust the numbers.',
+      'Low end is your walk-away. Middle is your target. High end is your opening ask.',
       'Put all three on a sticky note.',
     ],
     closer: 'Three numbers. One sticky note. Now you know what yes looks like.',
-    link: { label: 'Open the 2026 Salary Guide', href: '/resources/2026-salary-guide' },
     icon: 'moon',
   },
   {
@@ -419,13 +399,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       'Knowing your number and saying your number are two different skills. Most people have never said theirs out loud.',
     steps: [
-      'Fill in this line: "Based on my research and the scope of this role, I was hoping we could get closer to [your number]. Is there flexibility there?"',
-      'Say it out loud 3 times. Time it. Aim for 30 seconds or less.',
+      'Put your number and two data points into the script below.',
+      'Start the 30-second timer and say it out loud. Do it 3 times.',
       'Then practise the hardest part: stop talking.',
-      'See what that gap adds up to in the Salary Negotiation Calculator.',
+      'Put the offer and your ask into the calculator to see what the gap adds up to.',
     ],
     closer: 'No apologies. State the number. Ask the question. Let the silence do the work.',
-    link: { label: 'Open the Salary Negotiation Calculator', href: '/free-tools/salary-negotiation-calculator' },
     icon: 'pudding',
   },
   {
@@ -436,13 +415,12 @@ export const adventChallenges: AdventChallenge[] = [
     intro:
       "Last door. You've got a map, a target list, real numbers on your resume, a sharper LinkedIn and messages out in the world. Let's make sure January-you picks it right back up.",
     steps: [
-      'Open the Weekly Job Search Planner.',
-      'Book your minimum for the week of January 4: 5 to 10 outreach messages, 2 to 3 tailored applications, 1 to 2 informational chats and 3 to 5 real LinkedIn comments.',
-      'Put each block in your calendar with a time.',
+      'Use the planner below to set your minimum for the week of January 4.',
+      'Give each item a day.',
+      'Copy the plan and put each block in your calendar with a time.',
       'Then close the laptop. Go be with your people.',
     ],
     closer: 'Consistent beats ambitious. Happy holidays, friend.',
-    link: { label: 'Open the Weekly Job Search Planner', href: '/free-tools/weekly-job-search-planner' },
     icon: 'tree',
   },
 ];

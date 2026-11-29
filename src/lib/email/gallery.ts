@@ -9,6 +9,7 @@ import * as call from '../call-emails.js';
 import * as onb from '../onboarding-emails.js';
 import { cleanIntake } from '../onboarding.js';
 import { nurtureEmails } from './nurture.js';
+import { adventEmails } from './advent.js';
 
 export function buildGallery(opts: { previewImages?: boolean } = {}): string {
   const { data: a } = cleanAnswers({
@@ -55,6 +56,7 @@ export function buildGallery(opts: { previewImages?: boolean } = {}): string {
       ['Week 5: renewal ($49/mo)', ...Object.values(onb.renewalEmail({ firstName: 'Sam', renewalUrl: 'https://buy.stripe.com/example-renewal' })) as [string, string]],
     ]],
     ['Launch sequence (Brevo campaigns)', nurtureEmails().map((e) => [`${e.n}. ${e.sendAt} ET`, e.subject, e.html.replace(/\{\{ contact\.FIRSTNAME[^}]*\}\}/g, 'Sam').replace(/\{\{ unsubscribe \}\}/g, '#')] as [string, string, string])],
+    ['Advent calendar: daily emails (Brevo campaigns)', adventEmails().map((e) => [`Door ${e.day}. ${e.sendAt} ET`, e.subject, e.html.replace(/\{\{ contact\.FIRSTNAME[^}]*\}\}/g, 'Sam').replace(/\{\{ unsubscribe \}\}/g, '#')] as [string, string, string])],
   ];
 
   // Off the live site (a local file), load the headshot from GitHub instead.
