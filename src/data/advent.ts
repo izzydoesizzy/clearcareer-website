@@ -473,3 +473,49 @@ export function adventUnlockedThrough(now: Date = new Date()): number {
   if (month < 12) return 0;
   return Math.min(day, 24);
 }
+
+/* ── What you leave with ──────────────────────────────────────────────── */
+
+export interface AdventOutcome {
+  title: string;
+  /** The doors that build it. The card's icon is the first door's. */
+  days: number[];
+  body: string;
+}
+
+/** What someone has by Christmas Eve, for the landing page. Day 24 gets its own line after these. */
+export const ADVENT_OUTCOMES: AdventOutcome[] = [
+  { title: 'A career project that knows you', days: [1], body: 'Your resume and every answer in one AI project.' },
+  { title: 'Your numbers', days: [2, 4, 5, 22], body: 'Wins with real numbers, your reply rate and your salary floor.' },
+  { title: 'A sharper resume', days: [7, 8, 10], body: 'Every bullet scored, the weakest rewritten, a new summary.' },
+  { title: 'A filter for jobs', days: [9, 21], body: 'Apply, consider or skip, in 15 minutes.' },
+  { title: 'Conversations started', days: [3, 11, 12, 13, 14, 15, 16, 17, 18], body: '10 target companies, the right people, 3 emails sent.' },
+  { title: 'Interview answers', days: [6, 19, 20, 23], body: 'Your best story and your salary ask, said out loud.' },
+];
+
+export const ADVENT_FINALE_OUTCOME = 'Plus your first week of January, planned.';
+
+/** "Day 1", "Days 2, 4, 5 and 22", "Days 3 and 11 to 18". Runs of three or more collapse. */
+export function adventDayList(days: number[]): string {
+  const sorted = [...days].sort((a, b) => a - b);
+  const parts: string[] = [];
+  for (let i = 0; i < sorted.length; ) {
+    let j = i;
+    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
+    if (j - i >= 2) parts.push(`${sorted[i]} to ${sorted[j]}`);
+    else for (let k = i; k <= j; k++) parts.push(String(sorted[k]));
+    i = j + 1;
+  }
+  if (sorted.length === 1) return `Day ${parts[0]}`;
+  const last = parts.pop();
+  return `Days ${parts.join(', ')} and ${last}`;
+}
+
+/** The time the whole month takes, from the doors themselves. */
+export function adventTime(): { min: number; max: number; hours: string } {
+  const minutes = adventChallenges.map((c) => c.minutes);
+  const total = minutes.reduce((a, b) => a + b, 0);
+  const halves = Math.round(total / 30);
+  const hours = `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''}`;
+  return { min: Math.min(...minutes), max: Math.max(...minutes), hours };
+}

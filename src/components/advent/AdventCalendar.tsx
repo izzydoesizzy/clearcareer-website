@@ -2,9 +2,13 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { CSSProperties, FormEvent, ReactNode } from 'react';
 import gsap from 'gsap';
 import {
+  ADVENT_FINALE_OUTCOME,
+  ADVENT_OUTCOMES,
   ADVENT_SOURCE,
   ADVENT_STORAGE,
   adventChallenges,
+  adventDayList,
+  adventTime,
   adventUnlockedThrough,
   adventWeekday,
 } from '../../data/advent';
@@ -25,6 +29,8 @@ const OPEN_ANGLE = -80;
 const TOTAL = adventChallenges.length;
 /** Doors to click, in order, to open everything early. */
 const PASSCODE = [1, 3, 3, 7];
+
+const TIME = adventTime();
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -751,6 +757,12 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
             One door a day until Christmas Eve. Behind each one: a small job-search challenge you can finish in 15
             minutes or less.
           </p>
+          <a className="adv-hero-link" href="#what-you-get">
+            See what you'll have by Christmas Eve
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" />
+            </svg>
+          </a>
         </section>
 
         <div className="adv-progress">
@@ -839,6 +851,9 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
                   <p className="adv-gate-copy">
                     Pop in your email and the doors are yours. A new one opens every morning until Christmas Eve.
                   </p>
+                  <p className="adv-gate-copy adv-gate-payoff">
+                    By Christmas Eve: your numbers, a sharper resume, and conversations already started.
+                  </p>
                   <form className="adv-gate-form" onSubmit={submitGate}>
                     <label className="sr-only" htmlFor="adv-email">
                       Email address
@@ -884,6 +899,42 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
 
           <p className="adv-notice" aria-live="polite">
             {notice}
+          </p>
+        </section>
+
+        <section className="adv-outcomes" id="what-you-get" aria-labelledby="adv-outcomes-title">
+          <p className="adv-eyebrow">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d={starPath(6, 6, 6, 2, 4)} />
+            </svg>
+            <span>By Christmas Eve</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d={starPath(6, 6, 6, 2, 4)} />
+            </svg>
+          </p>
+          <h2 className="adv-outcomes-title" id="adv-outcomes-title">
+            What you'll walk into January with
+          </h2>
+          <p className="adv-outcomes-sub">
+            {TOTAL} doors, {TIME.min} to {TIME.max} minutes each.
+          </p>
+          <ul className="adv-outcome-grid">
+            {ADVENT_OUTCOMES.map((o) => (
+              <li className="adv-outcome" key={o.title}>
+                <span className="adv-outcome-icon" aria-hidden="true">
+                  <AdventIconSvg name={adventChallenges[o.days[0] - 1].icon} />
+                </span>
+                <p className="adv-outcome-days">{adventDayList(o.days)}</p>
+                <h3 className="adv-outcome-title">{o.title}</h3>
+                <p className="adv-outcome-body">{o.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="adv-outcomes-finale">
+            <span className="adv-outcome-icon" aria-hidden="true">
+              <AdventIconSvg name={adventChallenges[TOTAL - 1].icon} />
+            </span>
+            <span>{ADVENT_FINALE_OUTCOME}</span>
           </p>
         </section>
 
