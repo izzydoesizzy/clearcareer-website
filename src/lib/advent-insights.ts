@@ -243,11 +243,16 @@ export const FIT_PARTS = [
 
 export type FitVerdict = 'APPLY' | 'CONSIDER' | 'SKIP';
 
-export function fitScore(parts: number[]): { total: number; verdict: FitVerdict; advice: string } {
+/**
+ * Six parts, 0 to 2 each, shown as a score out of 100 (total / 12 x 100).
+ * 75 or more: apply. 50 to 74: consider. Under 50: skip.
+ */
+export function fitScore(parts: number[]): { total: number; score: number; verdict: FitVerdict; advice: string } {
   const total = parts.reduce((sum, p) => sum + Math.max(0, Math.min(2, p)), 0);
-  if (total >= 9) return { total, verdict: 'APPLY', advice: 'A strong match. Apply this week, then find the hiring manager and send a short email.' };
-  if (total >= 6) return { total, verdict: 'CONSIDER', advice: 'Worth applying, with gaps. Look at where you lost points and close one with a strong example.' };
-  return { total, verdict: 'SKIP', advice: 'A weak match. Spend the hour on a better one.' };
+  const score = Math.round((total / 12) * 100);
+  if (score >= 75) return { total, score, verdict: 'APPLY', advice: 'A strong match. Apply this week, then find the hiring manager and send a short email.' };
+  if (score >= 50) return { total, score, verdict: 'CONSIDER', advice: 'Worth applying, with gaps. Look at where you lost points and close one with a strong example.' };
+  return { total, score, verdict: 'SKIP', advice: 'A weak match. Spend the hour on a better one.' };
 }
 
 /** Skills match from ticked requirements: 80%+ scores 2, 50% to 79% scores 1. Same bands as the Fit Score. */
@@ -399,4 +404,68 @@ export function salaryFloor(monthly: number[]): { monthly: number; annual: numbe
   const total = monthly.reduce((s, n) => s + (Number.isFinite(n) && n > 0 ? n : 0), 0);
   if (!total) return null;
   return { monthly: total, annual: total * 12, floor: Math.round(total * 12 * 1.15) };
+}
+
+/* ── Job titles and alerts (day 2) ────────────────────────────────────── */
+
+/** Most titles a search may hold. More than this and LinkedIn searches start to misbehave. */
+export const MAX_ALERT_TITLES = 3;
+/** Longest title kept, in words. Real titles are 2 to 4. */
+export const MAX_TITLE_WORDS = 5;
+
+export interface AlertSearches {
+  titles: string[];
+  /** Titles past the first three, left out on purpose. */
+  dropped: string[];
+  /** True when a title was cut down to five words. */
+  trimmed: boolean;
+  city: string;
+  remote: boolean;
+  /** "Title 1" OR "Title 2" OR "Title 3". Nothing else: filters do the rest. */
+  linkedin: string;
+  indeed: string;
+  /** One Google Alert per title, three parts at most. */
+  google: string[];
+}
+
+/** A title as a search box wants it: no quotes, brackets, wildcards or Boolean words of its own. */
+export function cleanTitle(raw: string): { title: string; trimmed: boolean } {
+  const words = raw
+    .replace(/["“”'‘’()[\]{}*]/g, ' ')
+    .replace(/\b(AND|OR|NOT)\b/g, ' ')
+    .replace(/[,;:.!?]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+  return { title: words.slice(0, MAX_TITLE_WORDS).join(' '), trimmed: words.length > MAX_TITLE_WORDS };
+}
+
+/** "Toronto, or remote" → city Toronto, remote true. */
+export function parsePlace(place: string): { city: string; remote: boolean } {
+  const remote = /\bremote\b/i.test(place);
+  const city =
+    place
+      .split(/,|\/|\(|\)|\bor\b|\band\b/i)
+      .map((p) => p.replace(/["']/g, '').trim())
+      .find((p) => p && !/^(remote|hybrid|anywhere)$/i.test(p)) ?? '';
+  return { city, remote };
+}
+
+export function alertSearches(raw: string[], place: string): AlertSearches {
+  let trimmed = false;
+  const seen = new Set<string>();
+  const all: string[] = [];
+  for (const r of raw) {
+    const c = cleanTitle(r ?? '');
+    if (!c.title || seen.has(c.title.toLowerCase())) continue;
+    seen.add(c.title.toLowerCase());
+    trimmed ||= c.trimmed;
+    all.push(c.title);
+  }
+  const titles = all.slice(0, MAX_ALERT_TITLES);
+  const { city, remote } = parsePlace(place);
+  const either = titles.map((t) => `"${t}"`).join(' OR ');
+  const google = titles.map((t) => (city ? `"${t}" hiring "${city}"` : remote ? `"${t}" remote hiring` : `"${t}" hiring`));
+  return { titles, dropped: all.slice(MAX_ALERT_TITLES), trimmed, city, remote, linkedin: either, indeed: either, google };
 }

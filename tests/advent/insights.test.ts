@@ -73,9 +73,13 @@ describe('runway', () => {
 
 describe('Fit Score', () => {
   it('uses the guide bands', () => {
-    expect(fitScore([2, 2, 2, 1, 1, 1])).toMatchObject({ total: 9, verdict: 'APPLY' });
-    expect(fitScore([2, 1, 1, 1, 1, 0])).toMatchObject({ total: 6, verdict: 'CONSIDER' });
-    expect(fitScore([1, 1, 1, 1, 1, 0])).toMatchObject({ total: 5, verdict: 'SKIP' });
+    // Shown out of 100. The cut-offs land where 9 and 6 out of 12 always did.
+    expect(fitScore([2, 2, 2, 1, 1, 1])).toMatchObject({ total: 9, score: 75, verdict: 'APPLY' });
+    expect(fitScore([2, 2, 2, 2, 2, 2])).toMatchObject({ score: 100, verdict: 'APPLY' });
+    expect(fitScore([2, 2, 2, 2, 1, 1])).toMatchObject({ score: 83, verdict: 'APPLY' });
+    expect(fitScore([2, 1, 1, 1, 1, 0])).toMatchObject({ total: 6, score: 50, verdict: 'CONSIDER' });
+    expect(fitScore([2, 2, 1, 1, 1, 1])).toMatchObject({ score: 67, verdict: 'CONSIDER' });
+    expect(fitScore([1, 1, 1, 1, 1, 0])).toMatchObject({ total: 5, score: 42, verdict: 'SKIP' });
   });
 
   it('scores skills match the same way', () => {

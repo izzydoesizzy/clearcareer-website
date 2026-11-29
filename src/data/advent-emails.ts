@@ -42,12 +42,14 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 2,
-    subject: 'The $67 million bullet',
-    preheader: "David had no idea. Let's find yours.",
+    subject: 'The job you want has a different name',
+    preheader: 'Find the titles you missed. Then let the postings come to you.',
     note: [
-      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
-      'So I asked what 30% meant in real numbers, and we did the math on the spot. 200,000 extra units. $67 million in additional revenue. He had no idea.',
-      'Most people have a number like that hiding behind "that was just my job." Today we catch five of your wins and do the math on each one. Rounded down, so you can defend every number in an interview.',
+      'Searching one job title is like fishing with one hook.',
+      "The same work gets posted under different names. Client Partner, Account Manager, Customer Success Manager. If you only search one, you never see the others.",
+      'So today your career project reads your resume and finds the names employers actually use. Then we set alerts on LinkedIn, Indeed and Google, and new postings come to you.',
+      "Keep the searches simple: three titles, quotes around each, OR in capitals. Pile on more and LinkedIn quietly stops working.",
+      'Then we put an AI on the morning shift. It finds new postings every weekday and scores each one out of 100, so you only open the good ones.',
     ],
   },
   {
@@ -84,18 +86,19 @@ export const adventEmailCopy: AdventEmailCopy[] = [
   },
   {
     day: 6,
-    subject: "Three texts. That's all today.",
-    preheader: 'Let the people who know your work tell you what they see.',
+    subject: 'The $67 million bullet',
+    preheader: "David had no idea. Let's find yours.",
     note: [
-      'My wife once slipped a note into my lunch box. "I believe in you." I still think about that note.',
-      "Job searching is lonely, and it does a number on your confidence. So today we borrow some from people who've seen you work.",
-      'Send the three texts. Then go enjoy your Sunday.',
+      'David came to a group session with this on his resume: "Increased Listerine Go Tab sales by 30%."',
+      'So I asked what 30% meant in real numbers, and we did the math on the spot. 200,000 extra units. $67 million in additional revenue. He had no idea.',
+      'Most people have a number like that hiding behind "that was just my job." Today we catch five of your wins and do the math on each one. Rounded down, so you can defend every number in an interview.',
+      'Grab a coffee. It\'s Sunday, and this one is worth it.',
     ],
   },
   {
     day: 7,
     subject: 'How much of your resume is selling?',
-    preheader: 'Paste your bullets. Get the honest report.',
+    preheader: 'One prompt. The honest report.',
     note: [
       'New week. This is the week your resume starts sounding like you.',
       'Your resume is an ad, not a biography. And the ads that work have numbers in them.',
@@ -108,18 +111,18 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     preheader: 'Achieved X, as measured by Y, by doing Z.',
     note: [
       'Yesterday we counted. Today we fix one. ONE.',
-      'Pick the bullet that starts with "Responsible for." We all have one. Run it through X, Y and Z, then check the score.',
+      'Your career project picks the weakest bullet from yesterday, asks you five quick questions, and rewrites it with X, Y and Z.',
       'If the first try comes out clunky, good. First pancake. Flip it and go again.',
     ],
   },
   {
     day: 9,
     subject: 'Score it before you apply',
-    preheader: 'Six parts. 12 points. One honest call.',
+    preheader: 'Six quick calls. One score out of 100.',
     note: [
       "Here's a pattern I see all the time. Someone applies to everything that looks close. Forty applications, fifty, sixty. Each one gets a rushed resume and no follow-up. Nothing comes back, and they decide the problem is them.",
       "The problem usually isn't you. It's the spread.",
-      'So today you get the tool I use to decide: six parts, 0 to 2 points each. A 9 or higher, go all in. Under 6, let it go without guilt.',
+      'So today you get the tool I use to decide: six quick calls, turned into a score out of 100. 75 or higher, go all in. Under 50, let it go without guilt.',
     ],
   },
   {
@@ -129,17 +132,17 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     note: [
       "Here's the thing about your professional summary. It sits in the top third of the page, and that's where 80% of the attention goes.",
       'So every word up there has to earn its spot. "Experienced professional seeking a challenging opportunity" earns nothing.',
-      'Today you fill in six pieces and the summary builds itself. Your keywords from day 9 and your numbers from day 2 are right there to pick from.',
+      'Today your career project drafts three versions from your resume, your wins and the posting you scored. You pick the one that sounds like you.',
     ],
   },
   {
     day: 11,
     subject: 'Your headline is a billboard',
-    preheader: 'Write three. Keep one.',
+    preheader: 'Five drafts. Keep one.',
     note: [
       "Go look at your LinkedIn headline. If it's your job title and nothing else, we've got a low-hanging fruit situation.",
       "It's the first thing a recruiter reads when your name comes up in a search. So let's make it say what you do and who you do it for.",
-      'Write three versions. Read them out loud. Publish the best one before lunch.',
+      'Your career project drafts five. Pick one, read it out loud, and publish it before lunch.',
     ],
     signoff: 'Have a great weekend,',
   },
@@ -181,17 +184,18 @@ export const adventEmailCopy: AdventEmailCopy[] = [
       'Blake was changing fields. Over 200 applications, 10 interviews, zero offers.',
       'Then he sent 27 targeted emails. 13 people replied.',
       'Sending the first one is the scary part. That is TOTALLY normal. Nearly everyone I work with feels it. Send it anyway. Three emails, under 100 words each.',
+      "Not ready to pitch a stranger? There's a one-question version in the door too.",
     ],
     signoff: 'Fortune favours the bold,',
   },
   {
     day: 16,
-    subject: 'Ask one small question',
-    preheader: 'Small asks get answered.',
+    subject: "Three texts. That's all today.",
+    preheader: 'Let the people who know your work tell you what they see.',
     note: [
-      '"Can I pick your brain over coffee?" is a big ask from a stranger. Most people don\'t answer it.',
-      '"What were the top competitors you looked at before joining?" takes them one line. So they answer.',
-      "One person. One question. And when they reply, you've got a real conversation going.",
+      'My wife once slipped a note into my lunch box. "I believe in you." I still think about that note.',
+      "Job searching is lonely, and it does a number on your confidence. So today we borrow some from people who've seen you work.",
+      'Send the three texts today. The replies are worth the wait.',
     ],
   },
   {
@@ -221,7 +225,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     preheader: "The first of four stories you'll use in every interview.",
     note: [
       "No interview on the calendar yet? Perfect. This is the time to build your stories, while nobody's waiting on the other side of a video call.",
-      'Start with the easy one: your biggest professional win. Four boxes, one number, 90 seconds out loud.',
+      'Start with the easy one: your biggest professional win. Your career project drafts it from your wins. You say it out loud, 90 seconds.',
       "It'll feel awkward talking to your empty living room. Do it anyway.",
     ],
   },
@@ -242,7 +246,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
     note: [
       'Every posting has those lines that make your stomach drop. "Aah crap, I don\'t have that."',
       'The reality is, almost nobody has everything on the list. The people who get the offer have an honest answer ready.',
-      "Today we tick off what you've got, see your real match, and write an answer for every gap. Then your career project tells you the five objections they'll have, and how to answer each one.",
+      "Today your career project checks every requirement against your resume, writes an honest answer for every gap, and tells you the five objections they'll have.",
     ],
   },
   {

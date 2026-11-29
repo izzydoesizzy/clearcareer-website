@@ -99,7 +99,7 @@ describe('what is built into each door', () => {
 
   it('gives the analysis doors a prompt to run against their own resume', () => {
     const prompts = Object.entries(adventTools).flatMap(([day, blocks]) => blocks.filter((b) => b.kind === 'prompt').map((b) => ({ day: Number(day), b })));
-    expect(prompts.map((p) => p.day).sort((x, y) => x - y)).toEqual([2, 7, 9, 10, 11, 21]);
+    expect([...new Set(prompts.map((p) => p.day))].sort((x, y) => x - y)).toEqual([2, 3, 6, 7, 8, 9, 10, 11, 15, 16, 18, 19, 20, 21]);
     for (const { b } of prompts) {
       if (b.kind !== 'prompt') continue;
       expect(b.text, b.id).toContain('Never invent a number, a title or a result.');
@@ -110,10 +110,74 @@ describe('what is built into each door', () => {
     expect(fit && fit.kind === 'prompt' && fit.text).toBeTruthy();
     const fitText = fit && fit.kind === 'prompt' ? fit.text : '';
     for (const part of ['Skills match', 'Experience level', 'Industry fit', 'Location or remote', 'Growth potential', 'Compensation']) expect(fitText).toContain(part);
-    expect(fitText).toContain('9 to 12 APPLY, 6 to 8 CONSIDER, 0 to 5 SKIP');
+    expect(fitText).toContain('75 to 100 APPLY, 50 to 74 CONSIDER, under 50 SKIP');
+    expect(JSON.stringify(adventTools) + JSON.stringify(adventChallenges)).not.toMatch(/out of 12|9 to 12|\/12\b/);
     expect(fitText.endsWith('Job posting:\n[Paste the job posting here]')).toBe(true);
     const gap = adventTools[21].find((b) => b.kind === 'prompt');
     expect(gap && gap.kind === 'prompt' && gap.attach).toEqual(['gaps', 'fit']);
+  });
+
+  it('keeps no prompts in the old copy-snippet style', () => {
+    for (const block of Object.values(adventTools).flat()) {
+      if (block.kind !== 'snippets') continue;
+      for (const item of block.items) expect(item.text, block.id).not.toMatch(/in this project/i);
+    }
+  });
+
+  it('lets the career project do the heavy lifting: prompt first, the do-it-yourself tools folded away', () => {
+    const typingKinds = new Set(['template', 'worksheet', 'story', 'notes', 'impact', 'audit', 'xyz', 'summary', 'gaps', 'titles', 'percent']);
+    for (const day of [2, 6, 7, 8, 10, 11, 15, 18, 19, 20, 21]) {
+      const blocks = adventTools[day];
+      expect(blocks[0].kind, `day ${day}`).toBe('prompt');
+      for (const b of blocks) if (typingKinds.has(b.kind)) expect(b.fold, `day ${day} ${b.id}`).toBeTruthy();
+      // The prompt tells the project to hand back something worth saving, under the door's heading.
+      const first = blocks[0];
+      expect(first.kind === 'prompt' && first.text, `day ${day}`).toMatch(new RegExp(`"Day ${day}: [^"]+"`));
+    }
+  });
+
+  it('writes every alert search in the day 2 prompt, so nobody types the titles in', () => {
+    const p = adventTools[2][0];
+    const text = p.kind === 'prompt' ? p.text : '';
+    expect(text).toContain('"Title A" OR "Title B" OR "Title C"');
+    expect(text).toContain('Nothing else in it.');
+    expect(text).toContain('"Title A" hiring "Toronto"');
+    expect(adventTools[2].find((b) => b.kind === 'titles')?.fold).toBeTruthy();
+  });
+
+  it('writes a daily job scout that works on its own and scores every posting out of 100', () => {
+    const scout = adventTools[2].find((b) => b.id === 'scout-prompt');
+    const text = scout && scout.kind === 'prompt' ? scout.text : '';
+    expect(text).toContain("A scheduled task can't see this project or ask me questions");
+    expect(text).toContain('every weekday morning');
+    expect(text).toContain('Never make up a posting.');
+    for (const part of ['skills match', 'experience level', 'industry fit', 'location or remote', 'growth potential', 'pay']) expect(text).toContain(part);
+    expect(text).toContain('divide by 12 and multiply by 100 for a score out of 100');
+    expect(text).toContain('Show only the postings that score 50 or more');
+    const setup = adventTools[2].find((b) => b.id === 'alerts-setup');
+    expect(setup && setup.kind === 'checklist' && setup.items.some((i) => i.detail?.includes('open Scheduled in the sidebar'))).toBe(true);
+  });
+
+  it('has one prompt on day 21, covering the gaps and the objections', () => {
+    const prompts = adventTools[21].filter((b) => b.kind === 'prompt');
+    expect(prompts).toHaveLength(1);
+    expect(prompts[0].kind === 'prompt' && prompts[0].text).toContain('top 5 objections');
+  });
+
+  it('puts the micro-ask on day 15, saved under day 15', () => {
+    const micro = adventTools[15].find((b) => b.id === 'micro-ask');
+    expect(micro && 'save' in micro && micro.save).toBe('Day 15: My micro-ask');
+    expect(adventTools[15].some((b) => b.id === 'micro-ask-loop')).toBe(true);
+  });
+
+  it('opens with job titles and alerts on day 2, with wins on day 6 and the three texts on day 16', () => {
+    expect(adventTools[2].map((b) => b.kind)).toEqual(['prompt', 'prompt', 'checklist', 'titles']);
+    expect(adventTools[6].some((b) => b.kind === 'impact')).toBe(true);
+    expect(adventTools[16].some((b) => b.id === 'ask-three')).toBe(true);
+    expect(adventChallenges.map((c) => c.icon)).toHaveLength(new Set(adventChallenges.map((c) => c.icon)).size);
+    const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
+    // Wins live on day 6 now, and what people said lives on day 16.
+    expect(everything).not.toMatch(/wins from day 2|numbers from day 2|said about me on day 6/);
   });
 
   it('uses unique ids, so saved work never collides', () => {
