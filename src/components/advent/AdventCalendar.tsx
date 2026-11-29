@@ -93,6 +93,9 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   const firstSync = useRef(true);
   const returnFocus = useRef<HTMLElement | null>(null);
   const restoreFocus = useRef(false);
+  /** Pending "close the card after it's marked done", so a manual close can cancel it. */
+  const doneTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(doneTimer.current), []);
   /** A door asked for in the address bar (?door=8), waiting until it can be opened. */
   const wantedDoor = useRef<number | null>(null);
   const openedRef = useRef<number[]>([]);
@@ -468,6 +471,7 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
 
   const closeCard = useCallback(
     (then?: () => void) => {
+      window.clearTimeout(doneTimer.current);
       const card = cardRef.current;
       const backdrop = backdropRef.current;
       const day = active;
@@ -516,15 +520,31 @@ export default function AdventCalendar({ proof, allowPreview = false }: Props) {
   }, [overlayOpen, closeCard]);
 
   const toggleDone = (day: number) => {
+    window.clearTimeout(doneTimer.current);
     const was = doneSet.has(day);
     const next = was ? done.filter((d) => d !== day) : [...done, day];
     setDone(next);
     writeStore(ADVENT_STORAGE.done, JSON.stringify(next));
     if (was) return;
     setSealPulse((n) => n + 1);
-    if (next.length === TOTAL) {
-      window.setTimeout(() => closeCard(() => setFinale(true)), 1500);
-    }
+    // Let the seal land, then fold the card back into its door. The last one opens the finale.
+    const all = next.length === TOTAL;
+    doneTimer.current = window.setTimeout(
+      () => {
+        if (all) {
+          closeCard(() => setFinale(true));
+          return;
+        }
+        closeCard();
+        doneTimer.current = window.setTimeout(() => {
+          const seal = cells.current.get(day)?.querySelector('.adv-door-seal');
+          if (!seal || reduced.current) return;
+          const c = centreOf(seal);
+          sparkles.current?.ring(c.x, c.y, c.w * 0.45, 22);
+        }, 480);
+      },
+      reduced.current ? 400 : all ? 1500 : 1100,
+    );
   };
 
   // Press the wax seal onto the card, with a ring of sparkles where it lands.

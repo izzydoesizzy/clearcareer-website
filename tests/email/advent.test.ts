@@ -51,17 +51,23 @@ describe('advent daily emails', () => {
         if (block.kind === 'template') expect(seen, `door ${e.day} ${block.id}`).toContain(squash(block.text));
         if (block.kind === 'snippets') for (const item of block.items) expect(seen, `door ${e.day} ${block.id}`).toContain(squash(item.text));
         if ('email' in block) for (const line of block.email) expect(seen, `door ${e.day} ${block.id}`).toContain(line);
+        if (block.kind === 'pitch') for (const para of block.body) expect(seen, `door ${e.day} pitch`).toContain(para);
+        if (block.kind === 'prompt') expect(seen, `door ${e.day} ${block.id}`).toContain(squash(block.text));
+        if (block.kind === 'notes') for (const field of block.fields) expect(seen, `door ${e.day} ${block.id}`).toContain(field.label);
       }
     }
   });
 
-  it('only links to the door and to Land and Level Up', () => {
+  it('only links to the door and to Land and Level Up (and, on day 5, the free call)', () => {
     for (const e of emails) {
       const body = e.html.slice(e.html.indexOf('<body'), e.html.indexOf('<!-- Social Links -->'));
       const links = [...body.matchAll(/href="([^"]+)"/g)].map((m) => m[1].split('?')[0]);
+      const allowed = ['https://joinclearcareer.com/advent', 'https://joinclearcareer.com/land-and-level-up'];
+      if (e.day === 5) allowed.push('https://joinclearcareer.com/book-a-call');
       for (const link of links) {
-        expect(['https://joinclearcareer.com/advent', 'https://joinclearcareer.com/land-and-level-up'], `door ${e.day}: ${link}`).toContain(link);
+        expect(allowed, `door ${e.day}: ${link}`).toContain(link);
       }
+      if (e.day === 5) expect(links).toContain('https://joinclearcareer.com/book-a-call');
       expect(links).toContain('https://joinclearcareer.com/land-and-level-up');
     }
   });
@@ -71,8 +77,15 @@ describe('advent daily emails', () => {
     for (const e of emails) {
       // The header carries the day's own date (door 7 is December 7), which is fine.
       const seen = visible(e.html).replace(/Door \d+ of 24 \w+, December \d+/, '');
-      expect(seen).toContain(ADVENT_INVITATION.heading);
-      expect(seen).toContain(ADVENT_INVITATION.body);
+      // Day 5 carries its own invitation inside the challenge, so the standing one is left off.
+      if (e.day === 5) {
+        expect(seen).not.toContain(ADVENT_INVITATION.body);
+        expect(seen).toContain('Want to make that number smaller?');
+        expect(seen).toContain('Book a free fit call');
+      } else {
+        expect(seen).toContain(ADVENT_INVITATION.heading);
+        expect(seen).toContain(ADVENT_INVITATION.body);
+      }
       expect(seen, `door ${e.day}`).not.toMatch(stale);
     }
   });
@@ -103,6 +116,21 @@ describe('advent daily emails', () => {
 
   it('stays small enough for inboxes not to clip it', () => {
     for (const e of emails) expect(e.html.length, `door ${e.day}`).toBeLessThan(100_000);
+  });
+});
+
+describe('the career project', () => {
+  it('gives day 1 the project instructions to paste in', () => {
+    const seen = visible(emails[0].html);
+    expect(seen).toContain("You're my job search coach.");
+    expect(seen).toContain("In Claude, add it to the project's knowledge as text.");
+  });
+
+  it('reminds people to save their work on the days that make something', () => {
+    for (const e of emails) {
+      const keeps = e.day > 1 && adventTools[e.day].some((b) => 'save' in b && b.save);
+      expect(visible(e.html).includes('copy it into your career project, the one we set up on day 1'), `door ${e.day}`).toBe(keeps);
+    }
   });
 });
 
