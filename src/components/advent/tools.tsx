@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ADVENT_STORAGE } from '../../data/advent';
-import { adventTools, templateBlanks, WEEKDAYS, WEEKLY_CADENCE } from '../../data/advent-tools';
+import { adventTools, PASTE_POSTING, templateBlanks, WEEKDAYS, WEEKLY_CADENCE } from '../../data/advent-tools';
 import type {
   ChecklistBlock,
   CustomBlock,
   ExamplesBlock,
   NotesBlock,
   PitchBlock,
+  PromptBlock,
   SnippetsBlock,
   StoryBlock,
   TemplateBlock,
@@ -325,6 +326,55 @@ function TemplateTool({ block }: { block: TemplateBlock }) {
 }
 
 /* ── Things to copy ───────────────────────────────────────────────────── */
+
+/* ── Prompts to run inside the career project ─────────────────────────── */
+
+/** The first job posting saved by any of these doors. */
+function useSavedPosting(ids: string[] | undefined): string {
+  const key = (ids ?? []).join(',');
+  const read = () => (ids ?? []).map((id) => (readWork()[id]?.posting ?? '').trim()).find(Boolean) ?? '';
+  const [posting, setPosting] = useState(read);
+  useEffect(() => {
+    const refresh = () => setPosting(read());
+    refresh();
+    window.addEventListener(WORK_EVENT, refresh);
+    return () => window.removeEventListener(WORK_EVENT, refresh);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return posting;
+}
+
+function ProjectPromptTool({ block }: { block: PromptBlock }) {
+  const [open, setOpen] = useState(false);
+  const posting = useSavedPosting(block.attach);
+  const needsPosting = block.text.includes(PASTE_POSTING);
+  const text = needsPosting && posting ? block.text.replace(PASTE_POSTING, posting) : block.text;
+  const lines = block.text.split('\n');
+  const preview = open ? block.text : lines.slice(0, 4).join('\n');
+
+  return (
+    <Block label={block.label} hint={block.hint}>
+      <div className="adv-preview adv-prompt" data-open={open ? 'true' : 'false'}>
+        <p>
+          <Blanks text={preview} />
+        </p>
+        {lines.length > 4 && (
+          <button type="button" className="adv-link" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? 'Hide the full prompt' : 'Show the full prompt'}
+          </button>
+        )}
+        <div className="adv-preview-foot">
+          {needsPosting && (
+            <span className="adv-count" data-ok={posting ? 'true' : 'false'}>
+              {posting ? 'Includes the posting you pasted above.' : 'Paste the posting after it in the chat, or paste it above first.'}
+            </span>
+          )}
+          <CopyButton text={text} label="Copy prompt" />
+        </div>
+      </div>
+    </Block>
+  );
+}
 
 function SnippetsTool({ block }: { block: SnippetsBlock }) {
   return (
@@ -1781,6 +1831,8 @@ function ToolView({ block, day }: { block: ToolBlock; day: number }) {
       return <NotesTool block={block} />;
     case 'pitch':
       return <PitchTool block={block} day={day} />;
+    case 'prompt':
+      return <ProjectPromptTool block={block} />;
     case 'template':
       return <TemplateTool block={block} />;
     case 'snippets':

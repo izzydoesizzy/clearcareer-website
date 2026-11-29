@@ -149,6 +149,23 @@ export interface PitchBlock {
   call: { lead: string; label: string; href: string };
 }
 
+/**
+ * A prompt to run inside the career project, so the AI checks the work against the person's own
+ * resume. Where the door has a job posting, Copy brings it along under "Job posting:".
+ */
+export interface PromptBlock {
+  kind: 'prompt';
+  id: string;
+  label: string;
+  hint?: string;
+  text: string;
+  /** Work ids to take a job posting from, first one that has it wins. */
+  attach?: string[];
+}
+
+/** How a prompt that needs a posting ends when there isn't one yet. */
+export const PASTE_POSTING = '[Paste the job posting here]';
+
 export type ToolBlock =
   | TemplateBlock
   | SnippetsBlock
@@ -159,7 +176,8 @@ export type ToolBlock =
   | ExamplesBlock
   | CustomBlock
   | NotesBlock
-  | PitchBlock;
+  | PitchBlock
+  | PromptBlock;
 
 /** The minimum weekly cadence from "Project-Manage Your Job Search". Used by door 24. */
 export const WEEKLY_CADENCE = [
@@ -240,6 +258,25 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'Example: 40 people × 2 times a week × 25 minutes × 48 ÷ 60 = 1,600 hours a year.',
         "Round down to two significant figures: 1,543 becomes 1,500. That's the number you can defend in any interview.",
       ],
+    },
+    {
+      kind: 'prompt',
+      id: 'impact-check',
+      label: 'Or let your career project interview you for the numbers',
+      hint: 'Paste it into a new chat inside your career project, after you add your five wins.',
+      text: `Help me put numbers on my wins from day 2 in this project.
+
+Take them one at a time. For each win, ask me up to 3 short questions to find a number I could defend: how many people, how often, how much time or money, what it was before and after.
+
+Then do the math out loud:
+- Time saved: people x times a week x minutes saved x 48 working weeks / 60 = hours a year.
+- Money: dollars a month x 12.
+- Revenue: deals or customers x average value.
+- Errors avoided: (before minus after) a month x 12.
+
+Round down to two significant figures. Before you keep a number, ask me if I could explain it in an interview. If I hesitate, make it smaller.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
   ],
   3: [
@@ -361,6 +398,26 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'Circle your three lowest scores. Those are the ones we fix tomorrow.',
       ],
     },
+    {
+      kind: 'prompt',
+      id: 'audit-check',
+      label: 'Or let your career project audit the resume you uploaded',
+      hint: 'Paste it into a new chat inside your career project.',
+      text: `Audit every bullet on the resume in this project.
+
+Score each bullet out of 5, one point for each:
+1. It starts with a strong action verb, not "responsible for", "helped", "worked on" or "assisted".
+2. It has a number: money, a percentage, time, volume or scale.
+3. It shows a result: what happened because of the work.
+4. It runs 10 to 30 words.
+5. It has no weak phrases.
+
+Give me a table: the bullet, its score and what's missing. Then tell me what share of my bullets have a number.
+
+Then take my 3 lowest-scoring bullets one at a time. Before you rewrite anything, ask me: How many? How fast? How much money? How big? How did I compare?
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
+    },
   ],
   8: [
     {
@@ -409,14 +466,31 @@ export const adventTools: Record<number, ToolBlock[]> = {
       ],
     },
     {
-      kind: 'snippets',
-      id: 'fit-prompt',
-      label: 'Scored it 6 or more? Ask your project',
-      items: [
-        {
-          text: "Here's a job posting I scored [your score] out of 12. Using my resume and notes in this project, tell me the 3 changes that would make my resume a stronger match. Only use real experience from my notes.",
-        },
-      ],
+      kind: 'prompt',
+      id: 'fit-check',
+      label: 'Or let your career project score it against your resume',
+      hint: 'Paste it into a new chat inside your career project. It reads your resume and shows its evidence for every score.',
+      attach: ['fit'],
+      text: `Score this job posting against my resume and notes in this project, using the Fit Score.
+
+Score six parts, 0 to 2 each. If you're stuck between two scores, pick the lower one.
+1. Skills match. List the required skills only (skip the nice-to-haves). Mark each one I can back up with something real from my resume. 2 = 80% or more, 1 = 50% to 79%, 0 = under 50%.
+2. Experience level. Years, title level and scope (team size, budget, who I'd report to). 2 = matches, 1 = one level up or down, 0 = two or more levels off.
+3. Industry fit. 2 = direct experience in this industry, 1 = a close industry where my knowledge transfers, 0 = no overlap.
+4. Location or remote, against my career map. 2 = matches what I want, 1 = a partial match, 0 = I'd have to move, or it contradicts what I want.
+5. Growth potential. 2 = a clear path to the role I want next, 1 = a sideways move that builds useful skills, 0 = a dead end or a step down.
+6. Compensation, against my target salary. 2 = meets or beats it, 1 = within 15% below it or not listed, 0 = more than 15% below.
+
+Then give me:
+- A table: each part, its score, and one line of evidence from my resume.
+- The total out of 12 and the call: 9 to 12 APPLY, 6 to 8 CONSIDER, 0 to 5 SKIP.
+- The required skills I'm missing, each with the closest real experience I have.
+- The words this posting keeps repeating that aren't in my resume, and which ones I can honestly add.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.
+
+Job posting:
+[Paste the job posting here]`,
     },
   ],
   10: [
@@ -429,6 +503,25 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'Six pieces: your job title, years of experience, industry, 2 or 3 in-demand skills from real postings, one hook achievement with a number, and names people recognise.',
         'The shape: [Title] with [years] years in [industry]. [Hook achievement]. Specializes in [skills]. Previously at [names].',
       ],
+    },
+    {
+      kind: 'prompt',
+      id: 'summary-check',
+      label: 'Or let your career project draft it from your notes',
+      hint: 'Paste it into a new chat inside your career project. Then make the best one sound like you.',
+      text: `Write my professional summary using my resume, my wins and my Fit Score notes in this project.
+
+Give me 3 versions. Each one is 3 sentences and 40 to 70 words, with all six pieces:
+1. My job title.
+2. My years of experience.
+3. My industry.
+4. 2 or 3 in-demand skills, taken from the postings I've scored.
+5. One hook achievement with a real number from my wins.
+6. Companies or names people recognise.
+
+No buzzwords like "results-driven", "detail-oriented" or "proven track record".
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
     {
       kind: 'examples',
@@ -459,6 +552,19 @@ export const adventTools: Record<number, ToolBlock[]> = {
       id: 'headline-keywords',
       label: 'Keywords from day 9',
       email: ["Check your headline against the words the posting you scored on day 9 kept repeating. Recruiters search for those exact words."],
+    },
+    {
+      kind: 'prompt',
+      id: 'headline-check',
+      label: 'Or let your career project draft five',
+      hint: 'Paste it into a new chat inside your career project.',
+      text: `Write 5 LinkedIn headlines for me using my notes in this project.
+
+Use this shape: Target role | Key skills or tools | Who I help or what I deliver. Add one real number if it fits.
+
+Use the words the postings I've scored keep repeating, but only the ones that are true for me. Keep each one under 220 characters. No "Open to opportunities", and nothing like "ninja", "wizard" or "guru".
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.`,
     },
     {
       kind: 'examples',
@@ -656,6 +762,23 @@ export const adventTools: Record<number, ToolBlock[]> = {
         'Your match: ticked ÷ total. 80% or more is a strong match. 50% to 79% is worth applying, with a plan for the gaps.',
         'For each gap: "I don\'t have direct experience with X, but I DO have experience with Y, which is similar because Z."',
       ],
+    },
+    {
+      kind: 'prompt',
+      id: 'gap-check',
+      label: 'Or let your career project find the gaps against your resume',
+      hint: 'Paste it into a new chat inside your career project.',
+      attach: ['gaps', 'fit'],
+      text: `Compare this job posting with my resume and notes in this project.
+
+1. List every requirement, one per line. Mark each one HAVE (with the evidence from my resume), PARTLY (with what's close) or GAP.
+2. Give me my match: requirements I have, divided by the total.
+3. For every GAP and PARTLY, write a redirect I could say in an interview: "I don't have direct experience with X, but I DO have experience with Y, which is similar because Z." If there's no honest Y, say so instead of stretching.
+
+Only use what's in this project. Never invent a number, a title or a result. If something is missing, ask me instead of guessing.
+
+Job posting:
+[Paste the job posting here]`,
     },
     {
       kind: 'snippets',

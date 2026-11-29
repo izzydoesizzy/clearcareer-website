@@ -97,6 +97,25 @@ describe('what is built into each door', () => {
     expect(adventTools[5][0].kind).toBe('cost');
   });
 
+  it('gives the analysis doors a prompt to run against their own resume', () => {
+    const prompts = Object.entries(adventTools).flatMap(([day, blocks]) => blocks.filter((b) => b.kind === 'prompt').map((b) => ({ day: Number(day), b })));
+    expect(prompts.map((p) => p.day).sort((x, y) => x - y)).toEqual([2, 7, 9, 10, 11, 21]);
+    for (const { b } of prompts) {
+      if (b.kind !== 'prompt') continue;
+      expect(b.text, b.id).toContain('Never invent a number, a title or a result.');
+      expect(b.text, b.id).not.toMatch(/[—–]/);
+      expect(b.text, b.id).not.toMatch(/\b(leverage|utilize|delve|robust|seamless)\b/i);
+    }
+    const fit = adventTools[9].find((b) => b.kind === 'prompt');
+    expect(fit && fit.kind === 'prompt' && fit.text).toBeTruthy();
+    const fitText = fit && fit.kind === 'prompt' ? fit.text : '';
+    for (const part of ['Skills match', 'Experience level', 'Industry fit', 'Location or remote', 'Growth potential', 'Compensation']) expect(fitText).toContain(part);
+    expect(fitText).toContain('9 to 12 APPLY, 6 to 8 CONSIDER, 0 to 5 SKIP');
+    expect(fitText.endsWith('Job posting:\n[Paste the job posting here]')).toBe(true);
+    const gap = adventTools[21].find((b) => b.kind === 'prompt');
+    expect(gap && gap.kind === 'prompt' && gap.attach).toEqual(['gaps', 'fit']);
+  });
+
   it('uses unique ids, so saved work never collides', () => {
     const ids = Object.values(adventTools).flat().map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);

@@ -52,6 +52,7 @@ describe('advent daily emails', () => {
         if (block.kind === 'snippets') for (const item of block.items) expect(seen, `door ${e.day} ${block.id}`).toContain(squash(item.text));
         if ('email' in block) for (const line of block.email) expect(seen, `door ${e.day} ${block.id}`).toContain(line);
         if (block.kind === 'pitch') for (const para of block.body) expect(seen, `door ${e.day} pitch`).toContain(para);
+        if (block.kind === 'prompt') expect(seen, `door ${e.day} ${block.id}`).toContain(squash(block.text));
         if (block.kind === 'notes') for (const field of block.fields) expect(seen, `door ${e.day} ${block.id}`).toContain(field.label);
       }
     }

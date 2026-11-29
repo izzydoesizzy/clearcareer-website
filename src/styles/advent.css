@@ -2343,6 +2343,20 @@
   }
 }
 
+/* Prompts to run inside the career project */
+.adv-prompt p {
+  font-size: 0.875rem;
+}
+
+.adv-prompt[data-open='false'] p {
+  color: var(--adv-ink-soft);
+}
+
+.adv-prompt .adv-count[data-ok='true'] {
+  font-weight: 700;
+  color: #1f5a3f;
+}
+
 /* ── Closing section and footer ───────────────────────────────────────── */
 
 .adv-cta {

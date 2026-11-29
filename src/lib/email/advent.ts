@@ -143,6 +143,8 @@ function toolHtml(block: ToolBlock): string {
       return LABEL(block.label) + (block.hint ? HINT(block.hint) : '') + BULLETS(block.fields.map((f) => esc(f.label)));
     case 'pitch':
       return PITCH(block);
+    case 'prompt':
+      return LABEL(block.label) + (block.hint ? HINT(block.hint) : '') + BOX(text(block.text));
     default:
       return LABEL(block.label) + BULLETS(block.email.map(esc)) + (block.saveHint ? HINT(block.saveHint) : '');
   }
