@@ -25,7 +25,7 @@ const pages: Record<string, { title: string; description: string }> = {
   },
   "land-and-level-up": {
     title: "Land and Level Up",
-    description: "A job search community for experienced professionals between roles. Founding group starts December 7, 2026.",
+    description: "A job search community for experienced professionals between roles. A 6-week group program, 16 seats.",
   },
   // Blog post OG images
   ...Object.fromEntries(

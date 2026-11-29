@@ -10,7 +10,7 @@ const tiers = [
 <section class="llu-band llu-band--navy" id="pricing">
   <div class="llu-wrap">
     <div class="llu-head">
-      <p class="llu-eyebrow">{offer.dealLive ? <>Black Friday pricing<span class="llu-md-only">, until {offer.dealEndsShort}</span></> : "Pricing"}</p>
+      <p class="llu-eyebrow">{offer.dealLive ? <>{offer.dealName} pricing<span class="llu-md-only">, until {offer.dealEndsShort}</span></> : "Pricing"}</p>
       <h2 class="llu-h2">Choose your room.</h2>
       {offer.dealLive && <p class="llu-lead">Use code <strong class="llu-code">{offer.promoCode}</strong> at checkout for 20% off. {offer.regularFrom}</p>}
       {offer.dealLive && <p class="llu-lead">“{offer.dealLine}”</p>}
@@ -27,7 +27,7 @@ const tiers = [
       </div>
       <div>
         <dt class="llu-stat__fig">{offer.group.price}</dt>
-        <dd class="llu-stat__label">{offer.dealLive ? "The group cohort with code BLACKFRIDAY, for the full 6 weeks." : "The group cohort, for the full 6 weeks."} CAD plus HST.</dd>
+        <dd class="llu-stat__label">{offer.dealLive ? `The group cohort with code ${offer.promoCode}, for the full 6 weeks.` : "The group cohort, for the full 6 weeks."} CAD plus HST.</dd>
       </div>
     </dl>
 
@@ -53,9 +53,9 @@ const tiers = [
               {lead && <li>Plus call recordings, templates, scripts and trackers. <a class="llu-link" href="#toolkit">See every tool</a></li>}
             </ul>
             <div>
-              <a class="llu-btn llu-btn--wide" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{href.startsWith("http") ? CTA_LABEL : "Book your free fit call"}</a>
+              <a class="llu-btn llu-btn--wide" href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{href.startsWith("http") ? "Join now" : CTA_LABEL}</a>
               <p class="llu-cap llu-mt-16">
-                <span class="llu-num">{t.seatsLeft} of {t.seatsTotal}</span> seats left.{offer.dealLive && <>{" "}{t.regular} plus HST from December 1.</>}
+                <span class="llu-num">{t.seatsLeft} of {t.seatsTotal}</span> seats left.{offer.dealLive && <>{" "}{t.regular} plus HST after {offer.dealEndsShort}.</>}
               </p>
             </div>
           </div>
@@ -65,8 +65,8 @@ const tiers = [
 
     <div class="llu-ruled llu-ruled--3 llu-mt-48">
       <div>
-        <p class="llu-eyebrow">{offer.dealLive ? "The deadline" : "When we start"}</p>
-        <p class="llu-mt-8">{offer.dealLive ? `Black Friday pricing ends ${offer.dealEndsLong}. No extensions.` : `${offer.startDateLong}.`}</p>
+        <p class="llu-eyebrow">{offer.dealLive ? "The deadline" : "The program"}</p>
+        <p class="llu-mt-8">{offer.dealLive ? `${offer.dealName} pricing ends ${offer.dealEndsLong}.` : "Six live calls over 6 weeks."}</p>
       </div>
       <div>
         <p class="llu-eyebrow">Ways to pay</p>

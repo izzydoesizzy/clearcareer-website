@@ -13,6 +13,7 @@ import LluDealBar from "@components/llu/LluDealBar.astro";
 import LluNav from "@components/llu/LluNav.astro";
 import LluHero from "@components/llu/LluHero.astro";
 import LluMethod from "@components/llu/LluMethod.astro";
+import LluGlowUp from "@components/llu/LluGlowUp.astro";
 import LluPlan from "@components/llu/LluPlan.astro";
 import LluToolkit from "@components/llu/LluToolkit.astro";
 import AiToolsGrid from "@components/AiToolsGrid.astro";
@@ -32,7 +33,7 @@ import ProofToast from "@components/proof/ProofToast.astro";
 
 const title = "Land and Level Up | A job search community by ClearCareer";
 const description =
-  "A 6-week small group with Izzy for experienced professionals between roles. Get clear on your next role, rebuild your resume and LinkedIn, then go straight to hiring managers. 16 seats. Starts December 7, 2026.";
+  "A 6-week small group with Izzy for experienced professionals between roles. Get clear on your next role, rebuild your resume and LinkedIn, then go straight to hiring managers. 16 seats.";
 ---
 
 <BaseLayout title={title} description={description} image="/open-graph/land-and-level-up.png">
@@ -41,6 +42,7 @@ const description =
     <LluNav />
     <main id="main-content">
       <LluHero />
+      <LluGlowUp />
       <LluWhy />
       <LluMethod />
       <LluWho />

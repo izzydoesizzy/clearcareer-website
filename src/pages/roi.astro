@@ -57,7 +57,7 @@ const prices = {
                 <ul class="llu-list">{NEGOTIATION_EXAMPLES.map((e) => <li><strong>{e.name}</strong>: {e.result}</li>)}</ul>
                 <p class="llu-cap">From public reviews and client testimonials. Not typical, not promised.</p>
               </div>
-              <p class="llu-cap">Before tax, at 260 working days a year. A raise is paid every year, so it keeps paying after year one. Prices are CAD plus HST{live ? `, Black Friday pricing until ${offer.dealEndsShort}` : ""}. {RESULTS_VARY}</p>
+              <p class="llu-cap">Before tax, at 260 working days a year. A raise is paid every year, so it keeps paying after year one. Prices are CAD plus HST{live ? `, ${offer.dealName} pricing until ${offer.dealEndsShort}` : ""}. {RESULTS_VARY}</p>
             </div>
           </div>
           <p class="llu-center llu-mt-32"><a class="llu-link" href="/land-and-level-up#pricing">See what's included</a></p>
