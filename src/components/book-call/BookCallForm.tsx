@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  READY, NOT_READY, ALTERNATIVE, PROGRAMS, PROGRAM_CHOICES, COMMIT, SEARCH_LENGTH, APPS_PER_WEEK, STRUGGLES, SITUATION, COUNTRY, DECIDER, START, PAYMENT, cad, PROMO } from '../../lib/book-call';
+  READY, NOT_READY, freeOffer, PROGRAMS, PROGRAM_CHOICES, COMMIT, SEARCH_LENGTH, APPS_PER_WEEK, STRUGGLES, SITUATION, COUNTRY, DECIDER, START, PAYMENT, cad, PROMO } from '../../lib/book-call';
 import { CONSENT_TEXT } from '../../lib/consent';
 import { dealIsLive } from '../../lib/email/deal';
 
@@ -150,7 +150,8 @@ export default function BookCallForm() {
         )}
         <p>I read every answer, and I'll email you with what I'd do in your spot.</p>
         <p>Try this instead while you decide:</p>
-        <p><a className="llu-btn" href={ALTERNATIVE.url}>{ALTERNATIVE.label}</a></p>
+        <p><a className="llu-btn" href={freeOffer().url}>{freeOffer().label}</a></p>
+        <p>{freeOffer().blurb}</p>
         <p><a className="llu-link" href="/resources">Or browse the free resources</a></p>
       </div>
     );

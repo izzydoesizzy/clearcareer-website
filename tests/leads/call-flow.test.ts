@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { dueSteps, noBookSteps, packAnswers, storedAnswers, torontoDay } from '../../src/lib/call-flow';
 import { cleanAnswers, leadScore, READY, STRUGGLES, COMMIT } from '../../src/lib/book-call';
 import { bookedEmail, dayBeforeEmail, morningOfEmail, followUp1Email, followUp2Email, notYetEmail, noBook1Email, noBook2Email, canceledEmail, noShowEmail } from '../../src/lib/call-emails';
@@ -207,5 +207,28 @@ describe('Klarna is Canada only', () => {
   it('drops a Klarna answer from outside Canada', () => {
     expect(cleanAnswers({ country: 'United States', payment: 'Klarna (monthly, up to 12 months)' }).data.payment).toBe('Not sure yet');
     expect(cleanAnswers({ country: 'Canada', payment: 'Klarna (monthly, up to 12 months)' }).data.payment).toBe('Klarna (monthly, up to 12 months)');
+  });
+});
+
+describe('the free offer in the emails that let people go gently', () => {
+  const c = { firstName: 'Sam', email: 'sam@example.com', callAt: at('2026-12-03T19:00:00Z'), answers: data, diagnosisKey: diagnose(data).key, bookUrl: 'https://calendly.com/x?name=Sam' };
+  const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ');
+  afterEach(() => vi.useRealTimers());
+
+  it('offers the advent calendar in December 2026, with tracking', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-02T15:00:00Z'));
+    const notYet = notYetEmail(data, 'not-ready').html;
+    expect(notYet).toMatch(/href="https:\/\/joinclearcareer\.com\/advent\?utm_source=email(&amp;|&)utm_medium=call-journey(&amp;|&)utm_campaign=not-yet"/);
+    expect(text(notYet)).toContain('this is the new version: free, updated, and packed with goodies');
+    for (const e of [noBook2Email(c)]) expect(e.html).toContain('joinclearcareer.com/advent?');
+    for (const e of [notYet, noBook2Email(c).html]) expect(e).not.toContain('gumroad');
+  });
+
+  it('goes back to the Power Prompts in 2027', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-05T15:00:00Z'));
+    expect(notYetEmail(data, 'not-ready').html).toContain('izzydoesizzy.gumroad.com/l/zqvhh');
+    expect(notYetEmail(data, 'not-ready').html).not.toContain('/advent');
   });
 });

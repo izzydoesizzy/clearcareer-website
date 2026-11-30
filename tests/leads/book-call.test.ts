@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanAnswers, scoreLead, bookingUrl, diagnose, QUALIFY, READY, NOT_READY, STRUGGLES } from '../../src/lib/book-call';
+import { cleanAnswers, scoreLead, bookingUrl, diagnose, QUALIFY, READY, NOT_READY, STRUGGLES, freeOffer } from '../../src/lib/book-call';
 
 const good = {
   firstName: 'Sam', lastName: 'Lee', email: 'sam@example.com', phone: '416 555 0100', jobTitles: 'PM', targetSalary: 100000, motivation: 4, offers: 0, yearsExperience: 8,
@@ -74,5 +74,20 @@ describe('diagnosis', () => {
   });
   it('healthy numbers mean fine-tuning', () => {
     expect(d({ totalApplications: 40, interviews: 8, offers: 3 })).toBe('tuning');
+  });
+});
+
+describe('the free offer for people who are not ready', () => {
+  it('is the advent calendar until the end of 2026, then the Power Prompts again', () => {
+    expect(freeOffer(new Date('2026-11-30T12:00:00Z')).url).toBe('https://joinclearcareer.com/advent');
+    expect(freeOffer(new Date('2026-12-31T23:00:00-05:00')).url).toBe('https://joinclearcareer.com/advent');
+    expect(freeOffer(new Date('2027-01-01T00:00:00-05:00')).url).toBe('https://izzydoesizzy.gumroad.com/l/zqvhh');
+  });
+
+  it('says what it is, in the house style', () => {
+    const { blurb } = freeOffer(new Date('2026-12-01T12:00:00Z'));
+    expect(blurb).toContain('Power Prompts');
+    expect(blurb).toContain('before 2027');
+    expect(blurb).not.toMatch(/[–—]/);
   });
 });
