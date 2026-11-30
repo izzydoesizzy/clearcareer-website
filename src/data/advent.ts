@@ -80,7 +80,7 @@ export const adventChallenges: AdventChallenge[] = [
       "Searching one job title is like fishing with one hook. The job you want might be posted under a name you've never typed into a search bar. Today your career project finds those names, sets up your alerts, and writes a daily scout that brings you new postings already scored for fit.",
     steps: [
       "Copy the first prompt into a new chat inside your career project. It finds your titles and writes every alert search for you.",
-      "Paste each search where it goes and switch on the alert.",
+      "Click each link. Your searches open already filled in, so all you do is switch on the alert.",
       "Then copy the second prompt into the same chat. It writes your daily job scout: a task that finds new postings every weekday morning and scores how well each one fits you, out of 100.",
       "Paste the scout into Scheduled in ChatGPT or Claude. Tick everything off below as you go.",
     ],

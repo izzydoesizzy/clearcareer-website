@@ -306,7 +306,12 @@ Then pick my top 3 and write my job alerts. Follow these rules exactly, because 
 - Indeed: the same search, and what to type in Where.
 - Google Alerts: one per title, three parts at most, like "Title A" hiring "Toronto". If I'm searching remote, write "Title A" remote hiring instead.
 
-Put every search on its own line in a code block so I can copy it.
+Put every search on its own line in a code block so I can copy it. Under each one, write a clickable link that opens it already filled in:
+- LinkedIn: [Open in LinkedIn Jobs](https://www.linkedin.com/jobs/search/?keywords=SEARCH&location=PLACE&f_TPR=r604800)
+- Indeed: [Open in Indeed](https://ca.indeed.com/jobs?q=SEARCH&l=PLACE&sort=date). Outside Canada, use www.indeed.com, uk.indeed.com or au.indeed.com instead.
+- Google Alerts, one per title: [Create this alert](https://www.google.com/alerts?q=ALERT)
+
+Swap in my search, my city (or Canada for remote, and add &f_WT=2 to the LinkedIn link) and each alert. Encode every link properly (spaces as %20, quotes as %22) so each one opens with the search filled in. Check every link before you give it to me.
 
 When we're done, give me the final version under the heading "Day 2: My job titles and alerts" so I can save it to this project.
 
@@ -341,9 +346,9 @@ Only use what's in this project. Never invent a number, a title or a result. If 
       label: 'Switch everything on',
       tally: 'done',
       items: [
-        { title: 'LinkedIn: paste the search into Jobs', detail: 'Add your location, set Date posted to Past week, then switch on Set alert at the top of the results. Want remote or a certain level? Use the filters, not extra words.' },
-        { title: 'Indeed: paste the same search into What', detail: 'Your city (or Remote) in Where. Sort by date, then turn on job alerts for the search.' },
-        { title: 'Google Alerts: add one per title', detail: 'Go to google.com/alerts. Show options: At most once a day, Only the best results. Then Create Alert.' },
+        { title: 'LinkedIn: click your Open in LinkedIn Jobs link', detail: 'Your search, place and Past week are already set. Switch on Set alert at the top of the results. Want a certain level? Use the filters, not extra words. Link didn\'t fill in? Paste the search into Jobs.' },
+        { title: 'Indeed: click your Open in Indeed link', detail: 'Your search and place are filled in, newest first. Turn on job alerts for the search. Link didn\'t fill in? Paste the search into What and your city into Where.' },
+        { title: 'Google Alerts: click Create this alert, one per title', detail: 'The alert is already typed in. Show options: At most once a day, Only the best results. Then Create Alert.' },
         { title: 'Set up your daily job scout', detail: 'In ChatGPT or Claude, open Scheduled in the sidebar and create a new task. Paste the task your project wrote, and set it for weekdays at 8 am. No Scheduled option on your plan? Paste it into a new chat every Monday morning instead.' },
         { title: 'Save the titles, searches and scout to your career project' },
       ],

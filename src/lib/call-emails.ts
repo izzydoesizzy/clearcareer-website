@@ -18,7 +18,7 @@
 import { COLORS, FONTS, SITE_URL } from './email/constants.js';
 import { wrapDocument, outerTable, footer } from './email/components.js';
 import { dealIsLive } from './email/deal.js';
-import { PROGRAMS, ALTERNATIVE, QUALIFY, diagnose, cad } from './book-call.js';
+import { PROGRAMS, freeOffer, QUALIFY, diagnose, cad } from './book-call.js';
 import type { BookCallAnswers, DiagnosisKey } from './book-call.js';
 import { offer, RESULTS_VARY } from '../data/llu.js';
 import { storyFor, recommend, IZZY, STORIES, type Story } from './stories.js';
@@ -248,7 +248,7 @@ ${numbersBlock(a)}
 ${P(`That pattern usually means ${esc(DIAGNOSIS_LINE[key])}`)}
 ${H('Two free things I\'d start with')}
 ${list(steps.map(([t, u, d]) => `${link(t, utm(u, 'not-yet'))}. ${esc(d)}`))}
-${P(`And one more: ${link(ALTERNATIVE.label, ALTERNATIVE.url)}. Prompts I use with clients to tighten their resume, LinkedIn and outreach.`)}
+${P(`And one more: ${link(freeOffer().label, utm(freeOffer().url, 'not-yet'))}. ${esc(freeOffer().blurb)}`)}
 ${P(`If things change, the door's open. ${link('Fill out the form again', utm(`${SITE_URL}/book-a-call`, 'not-yet'))} any time.`)}
 ${P('Keep showing up for yourself. Seriously. The people who come out the other side of this are the ones who keep going.')}
 ${sign('Rooting for you,')}`);
@@ -283,7 +283,7 @@ ${storyBlock(s, 'Someone who was where you are')}
 ${P(`Results vary, and I can't promise you the same thing. But the pattern matters. ${esc(PROGRAM_FIX[key])}`)}
 ${P("If you want to talk about whether that's the right move for you, here's your link:")}
 ${c.bookUrl ? button('Pick a time', c.bookUrl) : button('Pick a time', `${SITE_URL}/book-a-call`)}
-${P(`Not the right time? All good. Here's something to keep you moving: ${link(ALTERNATIVE.label, ALTERNATIVE.url)}.`)}
+${P(`Not the right time? All good. Here's something to keep you moving: ${link(freeOffer().label, utm(freeOffer().url, 'story'))}.`)}
 ${sign()}`);
   return { subject, html };
 }
@@ -458,7 +458,7 @@ ${P("This is my last email about the program. I'm not going to keep chasing you.
 ${P(IZZY.selling)}
 ${P(`So here's the plain version. We start ${esc(offer.startDateLong)}.${deadlineLine()} If you want in:`)}
 ${joinLinks(k, c.answers)}
-${P(`If now isn't the time, that's okay. The right program at the wrong time isn't the right program. Here's something to keep you moving: ${link(ALTERNATIVE.label, ALTERNATIVE.url)}.`)}
+${P(`If now isn't the time, that's okay. The right program at the wrong time isn't the right program. Here's something to keep you moving: ${link(freeOffer().label, utm(freeOffer().url, 'last-call'))}.`)}
 ${P('Either way, keep showing up for yourself. My inbox stays open.')}
 ${sign('All the best,')}`);
   return { subject, html };

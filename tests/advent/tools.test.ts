@@ -64,7 +64,10 @@ describe('what is built into each door', () => {
 
   it('never sends anyone to another page', () => {
     const everything = JSON.stringify(adventChallenges) + JSON.stringify(adventTools);
-    expect(everything).not.toMatch(/https?:\/\//);
+    // The only links are the job searches the day 2 prompt fills in (LinkedIn, Indeed, Google Alerts).
+    const hosts = [...everything.matchAll(/https?:\/\/([^/?\s"]+)/g)].map((m) => m[1]);
+    expect(new Set(hosts)).toEqual(new Set(['www.linkedin.com', 'ca.indeed.com', 'www.google.com']));
+    expect(everything.match(/https?:\/\/[^\s)"]+/g)?.every((u) => /linkedin\.com\/jobs\/search\/|indeed\.com\/jobs\?|google\.com\/alerts\?/.test(u))).toBe(true);
     expect(everything).not.toMatch(/joinclearcareer\.com|\/free-tools\/|\/resources\/|\/blog\//);
     for (const c of adventChallenges) expect(c).not.toHaveProperty('link');
   });
@@ -143,6 +146,19 @@ describe('what is built into each door', () => {
     expect(text).toContain('Nothing else in it.');
     expect(text).toContain('"Title A" hiring "Toronto"');
     expect(adventTools[2].find((b) => b.kind === 'titles')?.fold).toBeTruthy();
+  });
+
+  it('has the day 2 prompt write a clickable, pre-filled link for every search', () => {
+    const p = adventTools[2][0];
+    const text = p.kind === 'prompt' ? p.text : '';
+    expect(text).toContain('(https://www.linkedin.com/jobs/search/?keywords=SEARCH&location=PLACE&f_TPR=r604800)');
+    expect(text).toContain('(https://ca.indeed.com/jobs?q=SEARCH&l=PLACE&sort=date)');
+    expect(text).toContain('(https://www.google.com/alerts?q=ALERT)');
+    expect(text).toContain('Encode every link properly (spaces as %20, quotes as %22)');
+    const checklist = adventTools[2].find((b) => b.id === 'alerts-setup');
+    const items = checklist && checklist.kind === 'checklist' ? checklist.items.map((i) => i.title).join(' | ') : '';
+    expect(items).toContain('click your Open in LinkedIn Jobs link');
+    expect(items).toContain('click your Open in Indeed link');
   });
 
   it('writes a daily job scout that works on its own and scores every posting out of 100', () => {

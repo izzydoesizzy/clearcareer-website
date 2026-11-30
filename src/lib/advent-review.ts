@@ -271,7 +271,7 @@ export function buildAdventReview(): string {
 </style>
 </head>
 <body>
-<div class="bar"><strong>24 Days of Small Career Wins: every challenge</strong><a href="#top">Back to the list</a></div>
+<div class="bar"><strong>24 Days of Small Career Wins: every challenge</strong><a href="#top">Back to the list</a><a href="/team/advent-doors-4b656122c00d">See every door as people see it</a></div>
 <main id="top">
 <h1>All 24 challenges, in one scroll</h1>
 <p class="lede">Every door as people see it: the copy, every tool, what it asks them to fill in, and every prompt and template in full. Built from the same data as the calendar and the emails, so it's always current.</p>

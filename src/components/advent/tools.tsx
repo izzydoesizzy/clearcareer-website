@@ -18,7 +18,9 @@ import type {
 } from '../../data/advent-tools';
 import { scoreText, WEAK_PHRASES } from '../../lib/bullet-score';
 import {
+  alertLinks,
   alertSearches,
+  peopleSearchLink,
   BENCHMARKS,
   emailPatterns,
   FIT_PARTS,
@@ -1728,10 +1730,11 @@ function PeopleTool({ block }: { block: CustomBlock }) {
             <span className="adv-filled">{search}</span>
           </p>
           <p className="adv-tool-hint">
-            Paste it into LinkedIn search, choose People, then add the Current company filter{values.company ? `: ${values.company}` : ''}. Look for the
-            person who'd manage the role, not HR.
+            Click Open in LinkedIn to see people with these titles{values.company ? ` at ${values.company}` : ''}. Too many? Add the Current company
+            filter. Look for the person who'd manage the role, not HR.
           </p>
           <div className="adv-preview-foot">
+            <OpenLink href={peopleSearchLink(search, values.company ?? '')}>Open in LinkedIn</OpenLink>
             <CopyButton text={search} label="Copy search" />
           </div>
         </div>
@@ -1776,7 +1779,33 @@ function savedTitles(work: Record<string, string>): string[] {
   return alertSearches([work.t1 ?? '', work.t2 ?? '', work.t3 ?? ''], '').titles;
 }
 
-function SearchPanel({ name, search, steps, note }: { name: string; search: string; steps: string[]; note?: string }) {
+/** A link that opens a search already filled in, in a new tab. */
+function OpenLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="adv-open" href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="adv-open-arrow" aria-hidden="true">
+        →
+      </span>
+    </a>
+  );
+}
+
+function SearchPanel({
+  name,
+  search,
+  steps,
+  note,
+  href,
+  open,
+}: {
+  name: string;
+  search: string;
+  steps: string[];
+  note?: string;
+  href?: string;
+  open?: string;
+}) {
   return (
     <div className="adv-preview adv-alert">
       <span className="adv-snippet-label">{name}</span>
@@ -1790,6 +1819,7 @@ function SearchPanel({ name, search, steps, note }: { name: string; search: stri
       </ol>
       {note && <p className="adv-tool-hint">{note}</p>}
       <div className="adv-preview-foot">
+        {href && open && <OpenLink href={href}>{open}</OpenLink>}
         <CopyButton text={search} label="Copy search" />
       </div>
     </div>
@@ -1800,14 +1830,18 @@ function TitlesTool({ block }: { block: CustomBlock }) {
   const { values, set } = useWork(block.id);
   const place = values.place ?? knownAnswer(block.id, 'your city');
   const s = alertSearches([values.t1 ?? '', values.t2 ?? '', values.t3 ?? ''], place);
+  const links = alertLinks(s, place);
   const where = s.city || (s.remote ? 'Remote' : 'your city');
   const text = s.titles.length
     ? [
         `Job titles I'm watching: ${s.titles.join(', ')}`,
         place ? `Where: ${place}` : '',
         `LinkedIn job alert: ${s.linkedin}`,
+        `LinkedIn link: ${links.linkedin}`,
         `Indeed job alert: ${s.indeed}`,
+        `Indeed link: ${links.indeed}`,
         `Google Alerts: ${s.google.join(' | ')}`,
+        ...links.google.map((g, i) => `Google Alert link ${i + 1}: ${g}`),
       ]
         .filter(Boolean)
         .join('\n')
@@ -1829,36 +1863,40 @@ function TitlesTool({ block }: { block: CustomBlock }) {
           <SearchPanel
             name="LinkedIn job alert"
             search={s.linkedin}
+            href={links.linkedin}
+            open="Open in LinkedIn"
             steps={[
-              'On LinkedIn, click Jobs and paste this into the search box. Nothing else in the box.',
-              s.remote && !s.city ? 'Set the location to your country, then turn on the Remote filter.' : `Type ${where} in the location box.`,
-              'Set Date posted to Past week.',
+              s.remote && !s.city
+                ? 'Click Open in LinkedIn. The search, your country, Remote and Past week are already set.'
+                : `Click Open in LinkedIn. The search, ${where} and Past week are already set.`,
               'Switch on Set alert at the top of the results, and choose daily emails.',
+              "Link didn't fill in? Click Jobs and paste the search into the search box. Nothing else in the box.",
             ]}
             note="Want remote only, or a certain level? Use LinkedIn's filters, not extra words. Too few results, or odd ones? Make one alert per title instead."
           />
           <SearchPanel
             name="Indeed job alert"
             search={s.indeed}
+            href={links.indeed}
+            open="Open in Indeed"
             steps={[
-              'On Indeed, paste this into What.',
-              s.remote && !s.city ? 'Type Remote in Where.' : `Type ${where} in Where.`,
-              'Click Find jobs, then sort by date.',
+              `Click Open in Indeed. The search and ${where} are filled in, newest first.`,
               'Turn on job alerts for this search (the email box near the top of the results), and pick daily.',
+              "Link didn't fill in? Paste the search into What, and type " + where + ' in Where.',
             ]}
           />
           <div className="adv-preview adv-alert">
             <span className="adv-snippet-label">Google Alerts, one per title</span>
             <ul className="adv-alert-list">
-              {s.google.map((g) => (
+              {s.google.map((g, i) => (
                 <li key={g}>
                   <span className="adv-filled">{g}</span>
-                  <CopyButton text={g} label="Copy" quiet />
+                  <OpenLink href={links.google[i]}>Create this alert</OpenLink>
                 </li>
               ))}
             </ul>
             <ol className="adv-plain-list">
-              <li>Go to google.com/alerts and paste one in.</li>
+              <li>Click Create this alert. The alert is already typed in.</li>
               <li>Click Show options: At most once a day, Only the best results, your country.</li>
               <li>Click Create Alert. Then do the next one.</li>
             </ol>

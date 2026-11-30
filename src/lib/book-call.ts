@@ -64,11 +64,27 @@ export const STRUGGLES = [
   'Other',
 ];
 
-/** Shown to people who are not approved. Same free offer your Typeform sends today. */
-export const ALTERNATIVE = {
+/** The old free offer. Back in the rotation once the advent season is over. */
+export const POWER_PROMPTS = {
   label: 'Get the ChatGPT Job Search Power Prompts',
   url: 'https://izzydoesizzy.gumroad.com/l/zqvhh',
+  blurb: 'Prompts I use with clients to tighten their resume, LinkedIn and outreach.',
 };
+
+/** The new free offer: it replaces the Power Prompts, updated and with a lot more in it. */
+export const ADVENT_OFFER = {
+  label: 'Get the free advent calendar',
+  url: 'https://joinclearcareer.com/advent',
+  blurb: 'If you grabbed my Job Search Power Prompts, this is the new version: free, updated, and packed with goodies. 24 small challenges, one a day until Christmas Eve, to supercharge your search before 2027.',
+};
+
+/** The advent calendar is the free offer until the end of 2026 (Toronto time), then the Power Prompts come back. */
+export const ADVENT_OFFER_ENDS = new Date('2027-01-01T05:00:00Z');
+
+/** Shown to people who are not approved, and in the emails that let them go gently. */
+export function freeOffer(now: Date = new Date()): { label: string; url: string; blurb: string } {
+  return now < ADVENT_OFFER_ENDS ? ADVENT_OFFER : POWER_PROMPTS;
+}
 export const SITUATION = ['Laid off in the last 3 months', 'Laid off more than 3 months ago', 'Still employed, quietly searching', 'Other'];
 export const COUNTRY = ['Canada', 'United States', 'Somewhere else'];
 export const DECIDER = ['Just me', 'Me and a partner or family member', 'Someone else is involved'];
