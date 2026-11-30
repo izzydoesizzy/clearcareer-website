@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { adventChallenges } from '../../src/data/advent';
 import { adventTools } from '../../src/data/advent-tools';
 import { ADVENT_FEEDS, buildAdventReview, inputCounts, toolInputs } from '../../src/lib/advent-review';
@@ -30,5 +31,25 @@ describe('private page with every advent challenge', () => {
     for (const [from, to] of Object.entries(ADVENT_FEEDS)) for (const d of to) expect(d).toBeGreaterThan(Number(from));
     expect(inputCounts(2).typed).toBe(0);
     expect(inputCounts(7).typed).toBe(0);
+  });
+});
+
+describe('private page with every door, as people see it', () => {
+  const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+  const page = read('src/pages/team/advent-doors-4b656122c00d.astro');
+
+  it('is noindex, under /team/, and linked from the text version', () => {
+    expect(page).toMatch(/<BaseLayout[^>]*\bnoindex\b/);
+    expect(read('astro.config.mjs')).toContain("!p.startsWith('/team/')");
+    expect(read('vercel.json')).toContain('"source": "/team/(.*)"');
+    expect(buildAdventReview()).toContain('href="/team/advent-doors-4b656122c00d"');
+  });
+
+  it('renders on the client only, so saved answers never clash with the server', () => {
+    expect(page).toContain('client:only="react"');
+  });
+
+  it('never sends ratings', () => {
+    expect(read('src/components/advent/DoorGallery.tsx')).toContain('rateLive={false}');
   });
 });

@@ -1,0 +1,15 @@
+---
+/**
+ * Private, unlisted page: all 24 advent doors stacked in one scroll, exactly as people see them.
+ * Not linked from the site, kept out of the sitemap (the /team/ filter in astro.config.mjs), and
+ * marked noindex (meta tag + the /team/ X-Robots-Tag header in vercel.json).
+ * The address is random on purpose. Don't add it to robots.txt: that would advertise it.
+ */
+import BaseLayout from "@layouts/BaseLayout.astro";
+import DoorGallery from "@components/advent/DoorGallery";
+import "@/styles/advent.css";
+---
+
+<BaseLayout title="Advent calendar: every door" description="Every advent door, for review." noindex>
+  <DoorGallery client:only="react" textPage="/team/advent-challenges-a0f11af552ea.html" />
+</BaseLayout>
