@@ -3028,3 +3028,31 @@
     scroll-margin-top: 130px;
   }
 }
+
+/* A link that opens a search already filled in. */
+.adv-open {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--adv-accent);
+  color: #fff8e8;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.adv-open:hover {
+  background: var(--adv-accent-dark);
+}
+
+.adv-open:focus-visible {
+  outline: 3px solid var(--adv-gold);
+  outline-offset: 2px;
+}
+
+.adv-open-arrow {
+  margin-left: 6px;
+}

@@ -48,7 +48,7 @@ export const adventEmailCopy: AdventEmailCopy[] = [
       'Searching one job title is like fishing with one hook.',
       "The same work gets posted under different names. Client Partner, Account Manager, Customer Success Manager. If you only search one, you never see the others.",
       'So today your career project reads your resume and finds the names employers actually use. Then we set alerts on LinkedIn, Indeed and Google, and new postings come to you.',
-      "Keep the searches simple: three titles, quotes around each, OR in capitals. Pile on more and LinkedIn quietly stops working.",
+      "Your project writes the searches, kept simple so LinkedIn doesn't choke, with a link that opens each one already filled in.",
       'Then we put an AI on the morning shift. It finds new postings every weekday and scores each one out of 100, so you only open the good ones.',
     ],
   },

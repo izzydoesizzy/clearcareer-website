@@ -469,3 +469,47 @@ export function alertSearches(raw: string[], place: string): AlertSearches {
   const google = titles.map((t) => (city ? `"${t}" hiring "${city}"` : remote ? `"${t}" remote hiring` : `"${t}" hiring`));
   return { titles, dropped: all.slice(MAX_ALERT_TITLES), trimmed, city, remote, linkedin: either, indeed: either, google };
 }
+
+export interface AlertLinks {
+  /** LinkedIn Jobs, past week, with the search and place filled in. */
+  linkedin: string;
+  /** Indeed for the right country, newest first. */
+  indeed: string;
+  /** One Google Alerts page per title, with the alert typed in. */
+  google: string[];
+}
+
+const enc = encodeURIComponent;
+
+/** Which Indeed to send people to. Canada unless the place clearly says otherwise. */
+export function indeedHost(place: string): string {
+  const p = ` ${place.toLowerCase()} `;
+  // State codes only in capitals after a comma ("Seattle, WA"). CA is left out: it often means Canada.
+  if (/\b(usa|u\.s\.|united states|america)\b/.test(p) || /,\s*(NY|TX|WA|MA|IL|FL|GA|CO|NC|VA|PA|OH|MI|NJ|AZ|MN)\b/.test(place) || /\b(new york|san francisco|seattle|boston|chicago|los angeles|austin|denver|atlanta|miami|dallas|houston)\b/.test(p)) return 'www.indeed.com';
+  if (/\b(uk|united kingdom|england|scotland|wales|britain|london|manchester|edinburgh)\b/.test(p)) return 'uk.indeed.com';
+  if (/\b(australia|sydney|melbourne|brisbane|perth)\b/.test(p)) return 'au.indeed.com';
+  return 'ca.indeed.com';
+}
+
+/**
+ * Links that open each alert search already filled in, the same way the client manager builds them:
+ * LinkedIn Jobs search with keywords, location and past week (f_TPR=r604800); Indeed with q, l and
+ * newest first; Google Alerts with the alert typed in (google.com/alerts?q= pre-fills the box).
+ */
+export function alertLinks(s: AlertSearches, place = ''): AlertLinks {
+  const remoteOnly = s.remote && !s.city;
+  const host = indeedHost(place || s.city);
+  const country = host === 'www.indeed.com' ? 'United States' : host === 'uk.indeed.com' ? 'United Kingdom' : host === 'au.indeed.com' ? 'Australia' : 'Canada';
+  const linkedin =
+    `https://www.linkedin.com/jobs/search/?keywords=${enc(s.linkedin)}&location=${enc(s.city || country)}&f_TPR=r604800` +
+    (remoteOnly ? '&f_WT=2' : '');
+  const indeed = `https://${host}/jobs?q=${enc(s.indeed)}&l=${enc(s.city || (s.remote ? 'Remote' : ''))}&sort=date`;
+  const google = s.google.map((g) => `https://www.google.com/alerts?q=${enc(g)}`);
+  return { linkedin, indeed, google };
+}
+
+/** LinkedIn people search with the titles (and company) filled in, the client manager's people-search format. */
+export function peopleSearchLink(search: string, company = ''): string {
+  const keywords = [search, company.trim() ? `"${company.trim().replace(/"/g, '')}"` : ''].filter(Boolean).join(' ');
+  return `https://www.linkedin.com/search/results/people/?keywords=${enc(keywords)}&origin=GLOBAL_SEARCH_HEADER`;
+}
