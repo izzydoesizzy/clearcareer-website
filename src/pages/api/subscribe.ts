@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { buildBoldConversion, SITE_URL, DISCOVERY_CALL_URL } from '../../lib/email/index.js';
 import type { EmailData } from '../../lib/email/types.js';
 import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, ADVENT_CONSENT_TEXT, SKILLS_CONSENT_TEXT, CONSENT_VERSION } from '../../lib/consent.js';
-import { ALL_SKILL_PAGES, getSkillBySource } from '../../data/skills.js';
+import { ALL_SKILL_PAGES, getSkillBySource, SKILLS_CTA, skillsCtaUrl } from '../../data/skills.js';
 import { LLU_PITCH } from '../../data/llu-pitch.js';
 
 export const prerender = false;
@@ -59,7 +59,7 @@ const TESTIMONIALS: { quote: string; name: string; outcome: string }[] = [
 // ── Upsell Blocks ─────────────────────────────────────────────────────────
 // Land and Level Up (community) is now promoted by a one-line P.S., and only to people who opted in.
 
-type UpsellGroup = 'vault' | 'jsis' | 'layoff-kit';
+type UpsellGroup = 'vault' | 'jsis' | 'layoff-kit' | 'skills';
 
 interface UpsellBlock {
   quickWinTip: string;
@@ -71,6 +71,15 @@ interface UpsellBlock {
 }
 
 const UPSELL_BLOCKS: Record<UpsellGroup, UpsellBlock> = {
+  // Free Claude skills: everything points to the $50/mo Land and Level Up group.
+  skills: {
+    quickWinTip: '',
+    headline: SKILLS_CTA.headline,
+    description: SKILLS_CTA.description,
+    bullets: SKILLS_CTA.bullets,
+    buttonText: SKILLS_CTA.button,
+    buttonUrl: skillsCtaUrl('email', 'skill-download'),
+  },
   vault: {
     quickWinTip: 'Start with your 3 most recent roles. That\'s where recruiters spend 80% of their time. If you can quantify one achievement per role with a real number, you\'re already ahead of 90% of applicants.',
     headline: 'Want AI to help you write stronger bullets?',
@@ -112,6 +121,7 @@ const CTA_TO_UPSELL: Record<string, UpsellGroup> = {
   'strategy': 'jsis',
   'company-lists': 'jsis',
   'layoff': 'layoff-kit',
+  'skills': 'skills',
 };
 
 // ── Lead Magnet Config ─────────────────────────────────────────────────────
@@ -255,7 +265,7 @@ for (const skill of ALL_SKILL_PAGES) {
         ? "Unzip the download to get 4 skill files, but don't unzip those. In Claude, open Settings, find Skills and choose Upload skill. Upload all 4, then use them in this order: role targeting coach, story bank coach, resume builder, fact checker."
         : `Don't unzip it. In Claude, open Settings, find Skills and choose Upload skill. Pick the zip.${skill.firstPrompt ? ` Then open a new chat and say: "${skill.firstPrompt}"` : ''}`,
     },
-    ctaGroup: 'strategy',
+    ctaGroup: 'skills',
   };
 }
 
@@ -292,13 +302,15 @@ function buildEmailData(magnet: typeof LEAD_MAGNETS[string], index: number, cons
       buttonUrl: upsell.buttonUrl,
     },
     testimonial,
-    discoveryCall: {
+    // Skill emails keep one call to action (the $50/mo group), so no discovery call row.
+    discoveryCall: magnet.ctaGroup === 'skills' ? false : {
       text: 'Want to talk through your job search?',
       url: DISCOVERY_CALL_URL,
     },
     unsubscribeUrl: '{{unsubscribe}}',
     // The Black Friday P.S. is promotional, so it only goes to people who opted in.
-    dealPostscript: consent,
+    // Skill emails point only to the $50/mo group, so they skip the 6-week cohort P.S.
+    dealPostscript: consent && magnet.ctaGroup !== 'skills',
     footerReason: consent
       ? "You're getting this because you asked for a free resource and agreed to get emails from ClearCareer."
       : "You're getting this one email because you asked for a free resource from ClearCareer.",

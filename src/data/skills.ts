@@ -175,3 +175,25 @@ export const ALL_SKILL_PAGES: SkillPage[] = [...SKILLS, SKILLS_TEAM];
 export function getSkillBySource(source: string): SkillPage | undefined {
   return ALL_SKILL_PAGES.find((s) => s.source === source);
 }
+
+/**
+ * Where every call to action on the skill pages and skill emails goes: the $50/mo Land and Level Up group.
+ * One place, so the link can switch to the waitlist page once it exists.
+ * NOTE: /land-and-level-up currently sells the 6-week cohort, not the monthly group.
+ */
+export const SKILLS_CTA = {
+  url: 'https://joinclearcareer.com/land-and-level-up',
+  price: '$50 a month',
+  headline: 'Want me in your corner for the whole search?',
+  description: "Land and Level Up is my job search group, for $50 a month. Leave any time.",
+  bullets: [
+    'A live group call with me every week',
+    'Hot seat coaching: send your question before the call and we work it live',
+    'A group of people doing the same work, so you never search alone',
+  ],
+  button: 'Join Land and Level Up for $50/mo',
+};
+
+export function skillsCtaUrl(medium: string, campaign: string): string {
+  return `${SKILLS_CTA.url}?utm_source=${medium}&utm_medium=skills&utm_campaign=${campaign}`;
+}

@@ -5,10 +5,10 @@
  *
  * Brevo fills in {{ contact.FIRSTNAME }} and {{ unsubscribe }}. No em dashes.
  */
-import { COLORS, FONTS, SITE_URL } from './constants.js';
+import { COLORS, FONTS } from './constants.js';
 import { shell } from './nurture.js';
+import { skillsCtaUrl } from '../../data/skills.js';
 
-const utm = (n: number) => `utm_source=email&utm_medium=nurture&utm_campaign=skills-${n}`;
 const P = (h: string) => `<p style="margin:0 0 16px;font-family:${FONTS.body};font-size:16px;line-height:1.7;color:${COLORS.text};" class="email-text">${h}</p>`;
 const A = (t: string, u: string) => `<a href="${u}" style="color:${COLORS.blue};font-weight:600;text-decoration:underline;">${t}</a>`;
 const OL = (items: string[]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;">${items
@@ -18,6 +18,9 @@ const UL = (items: string[]) => `<table role="presentation" width="100%" cellpad
   .map((it) => `<tr><td style="width:24px;vertical-align:top;padding:4px 0;font-family:${FONTS.body};font-size:16px;font-weight:700;color:${COLORS.blue};">&bull;</td><td style="padding:4px 0;font-family:${FONTS.body};font-size:16px;line-height:1.6;color:${COLORS.text};" class="email-text">${it}</td></tr>`)
   .join('')}</table>`;
 const SIGN = P('Izzy');
+const llu = (n: number) => skillsCtaUrl('email', `skills-${n}`);
+const BTN = (t: string, u: string) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 22px;"><tr><td style="border-radius:8px;background:${COLORS.blue};"><a href="${u}" style="display:inline-block;padding:14px 24px;font-family:${FONTS.body};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">${t}</a></td></tr></table>`;
+const PS = (h: string) => P(`<strong>P.S.</strong> ${h}`);
 
 export interface SkillsEmail {
   n: number;
@@ -45,7 +48,8 @@ export function skillsWelcomeEmails(): SkillsEmail[] {
         P("Here's what I want you to do today. Open a blank doc and write down 3 things you did at your last job that made something better. Don't worry about numbers yet. Just the what.") +
         P("That's the start of your story bank. The skills work way better with it.") +
         P('Hit reply and tell me: what role are you going after? I read every reply.') +
-        SIGN,
+        SIGN +
+        PS(`Want to build your story bank with me live? That's what we do in ${A('Land and Level Up', llu(1))}, my job search group. It's $50 a month.`),
     },
     {
       n: 2, day: 3, name: 'Skills 2 - Find your numbers',
@@ -62,7 +66,8 @@ export function skillsWelcomeEmails(): SkillsEmail[] {
           'Who noticed? A manager, a client, a number on a dashboard.',
         ]) +
         P(`Take one of the 3 wins you wrote down and run it through these. Estimates are fine. "About 150 a week" counts. Just don't round it up.`) +
-        P(`That's exactly what the story bank coach does with you every weekday, about 5 minutes at a time. If you haven't grabbed it yet: ${A('get the story bank coach', `${SITE_URL}/skills/story-bank-coach?${utm(2)}`)}.`) +
+        P("Stuck on one? Bring it to the group. In Land and Level Up, you send me your question before the weekly call and we work it live, as a hot seat. People walk out with numbers they didn't know they had.") +
+        BTN('Join Land and Level Up for $50/mo', llu(2)) +
         P('Keep showing up 💪') +
         SIGN,
     },
@@ -82,8 +87,8 @@ export function skillsWelcomeEmails(): SkillsEmail[] {
           '<strong>Check:</strong> trace every line back to your records before it goes out.',
         ]) +
         P(`When I tested the fact checker, I hid 42 errors in 5 resumes. It caught all 42. Stuff like "mentored" turning into "managed", or a 2nd place finish turning into a win. Small stretches you'd have to defend in an interview.`) +
-        P(`All 4 skills are free here: ${A('get the whole team', `${SITE_URL}/skills?${utm(3)}`)}.`) +
         P("Pick 10 to 15 companies you'd actually want to work at. Fewer applications, better ones.") +
+        P(`Want a second set of eyes on your list before you start? That's the kind of thing we do on the weekly call in ${A('Land and Level Up', llu(3))}. $50 a month, leave any time.`) +
         SIGN,
     },
     {
@@ -100,9 +105,9 @@ export function skillsWelcomeEmails(): SkillsEmail[] {
           'Keep you going in week 6, when the rejections pile up',
           'Sit with you before a salary conversation and walk through what to say',
         ]) +
-        P("That's what Land and Level Up is for. It's my job search group: a live call with me every week, feedback on your actual materials, and a room full of people who get it.") +
-        P(`If you want to see what's inside: ${A('see Land and Level Up', `${SITE_URL}/land-and-level-up?${utm(4)}`)}.`) +
-        P(`Or if you'd rather talk it through first, ${A('book a free 20-minute call', `${SITE_URL}/book-a-call?${utm(4)}`)}.`) +
+        P("That's what Land and Level Up is for. It's my job search group: a live call with me every week, hot seat coaching on your actual questions, and a room full of people who get it.") +
+        P('<strong>$50 a month. Leave any time.</strong>') +
+        BTN('Join Land and Level Up for $50/mo', llu(4)) +
         P('Either way, keep using the skills. And hit reply if you get stuck. I mean it.') +
         SIGN,
     },

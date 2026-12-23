@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { SKILLS_CONSENT_TEXT } from "../../lib/consent";
-import type { SkillPage } from "../../data/skills";
+import { SKILLS_CTA, skillsCtaUrl, type SkillPage } from "../../data/skills";
 
 interface Props {
   skill: SkillPage;
@@ -138,12 +138,13 @@ const currentYear = new Date().getFullYear();
 
     <section class="bg-navy py-12 text-center">
       <div class="mx-auto max-w-[540px] px-4">
-        <h2 class="text-xl font-bold text-white">Want me in your corner for the whole search?</h2>
-        <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-400">
-          Land and Level Up is my job search group. Weekly live calls, real feedback, and people who get it.
-        </p>
-        <a href="/land-and-level-up" class="mt-6 inline-flex items-center justify-center rounded-lg bg-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-dark">
-          See Land and Level Up
+        <h2 class="text-xl font-bold text-white">{SKILLS_CTA.headline}</h2>
+        <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-400">{SKILLS_CTA.description}</p>
+        <ul class="mx-auto mt-4 max-w-sm space-y-1 text-left text-sm text-gray-300">
+          {SKILLS_CTA.bullets.map((b) => <li>✓ {b}</li>)}
+        </ul>
+        <a href={skillsCtaUrl("site", `skill-page-${skill.slug}`)} class="mt-6 inline-flex items-center justify-center rounded-lg bg-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-dark">
+          {SKILLS_CTA.button}
         </a>
       </div>
     </section>
