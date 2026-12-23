@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { ALL_SKILL_PAGES } from "../../data/skills";
+import { renderDeliveryEmail } from "../api/subscribe";
+import { skillsWelcomeEmails } from "../../lib/email/skills-nurture";
+
+export const prerender = true;
+
+const delivery = ALL_SKILL_PAGES.map((s) => ({
+  label: s.slug === "team" ? "All 4 skills (TEAM)" : `${s.name} (${s.keyword})`,
+  ...renderDeliveryEmail(s.source, true)!,
+}));
+const welcome = skillsWelcomeEmails();
+---
+
+<BaseLayout title="Skill emails preview | ClearCareer" description="Internal preview of the skill download emails." noindex>
+  <main class="mx-auto max-w-[760px] px-4 py-10">
+    <h1 class="font-display text-3xl text-navy">Every email from the skill pages</h1>
+    <p class="mt-3 text-text-muted">Internal preview. Nothing on this page sends anything.</p>
+
+    <h2 class="mt-10 text-xl font-bold text-navy">1. Download email (everyone, right away)</h2>
+    <p class="mt-2 text-text-muted">The site sends one of these the moment someone signs up, whether or not they tick the box. People who don't tick the box get the same email without the P.S. at the bottom.</p>
+    {delivery.map((d) => (
+      <section class="mt-8">
+        <p class="text-sm font-semibold uppercase tracking-wide text-blue">{d.label}</p>
+        <p class="mt-1 text-navy"><strong>Subject:</strong> {d.subject}</p>
+        <iframe srcdoc={d.html} title={d.subject} class="mt-3 h-[900px] w-full rounded-lg border border-border bg-white" loading="lazy"></iframe>
+      </section>
+    ))}
+
+    <h2 class="mt-14 text-xl font-bold text-navy">2. Welcome series (only people who tick the box)</h2>
+    <p class="mt-2 text-text-muted">Sent by Brevo after they join the skills nurture list. "Hey there" becomes their first name if Brevo has one.</p>
+    {welcome.map((e) => (
+      <section class="mt-8">
+        <p class="text-sm font-semibold uppercase tracking-wide text-blue">Email {e.n}: day {e.day}</p>
+        <p class="mt-1 text-navy"><strong>Subject:</strong> {e.subject}</p>
+        <p class="text-sm text-text-muted"><strong>Preview text:</strong> {e.preheader}</p>
+        <iframe srcdoc={e.html} title={e.subject} class="mt-3 h-[900px] w-full rounded-lg border border-border bg-white" loading="lazy"></iframe>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

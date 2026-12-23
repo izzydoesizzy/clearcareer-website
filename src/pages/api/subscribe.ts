@@ -305,6 +305,14 @@ function buildEmailData(magnet: typeof LEAD_MAGNETS[string], index: number, cons
   };
 }
 
+/** The delivery email exactly as the site sends it. Used by /skills/email-preview. */
+export function renderDeliveryEmail(source: string, consent: boolean): { subject: string; html: string } | null {
+  const magnet = LEAD_MAGNETS[source];
+  if (!magnet) return null;
+  const index = Object.keys(LEAD_MAGNETS).indexOf(source);
+  return { subject: magnet.subject, html: buildBoldConversion(buildEmailData(magnet, index >= 0 ? index : 0, consent)) };
+}
+
 async function sendDeliveryEmail(email: string, source: string, consent: boolean): Promise<void> {
   const magnet = LEAD_MAGNETS[source];
   if (!magnet) return;

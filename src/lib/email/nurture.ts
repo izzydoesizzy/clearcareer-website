@@ -47,7 +47,7 @@ export interface NurtureEmail {
   html: string;
 }
 
-function shell(n: number, preheader: string, eyebrow: string, headline: string, body: string): string {
+export function shell(n: number, preheader: string, eyebrow: string, headline: string, body: string): string {
   return wrapDocument(
     `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f8fafc;opacity:0;">${esc(preheader)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>` +
       outerTable(`<tr><td>
