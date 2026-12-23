@@ -24,4 +24,11 @@ export const NEWSLETTER_CONSENT_TEXT =
 export const ADVENT_CONSENT_TEXT =
   "Yes, email me each day's challenge, plus career tips and news about ClearCareer's programs, including Land and Level Up. I can unsubscribe at any time.";
 
+/**
+ * Shown on the free Claude skill download pages (/skills). The skill downloads whether or not the box is ticked.
+ * Ticking it adds the person to the skills welcome series, which mentions ClearCareer's programs.
+ */
+export const SKILLS_CONSENT_TEXT =
+  "Yes, also email me a few tips on getting the most out of these skills in my job search, plus career tips and news about ClearCareer's programs, including Land and Level Up. I can unsubscribe at any time.";
+
 export const CONSENT_SENDER_LINE = 'Sent by ClearCareer, 710-20 Tubman Ave, Toronto, ON M5A 0M8, Canada.';

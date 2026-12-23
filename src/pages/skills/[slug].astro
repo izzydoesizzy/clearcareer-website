@@ -1,0 +1,13 @@
+---
+import SkillDownload from "@components/skills/SkillDownload.astro";
+import { SKILLS, SKILLS_TEAM, type SkillPage } from "../../data/skills";
+
+export function getStaticPaths() {
+  return SKILLS.map((skill) => ({ params: { slug: skill.slug }, props: { skill } }));
+}
+
+const { skill } = Astro.props as { skill: SkillPage };
+const others = [...SKILLS.filter((s) => s.slug !== skill.slug), SKILLS_TEAM];
+---
+
+<SkillDownload skill={skill} others={others} />

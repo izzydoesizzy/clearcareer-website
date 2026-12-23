@@ -8,7 +8,8 @@
  * ("Nurture: Land and Level Up (opted in)", "Call booked" and "Book-a-call applicants").
  * Prints the list IDs. Put them in Vercel: BREVO_NURTURE_LIST_ID, BREVO_CALL_LIST_ID ("Call booked"),
  * BREVO_LEADS_LIST_ID ("Book-a-call applicants"), BREVO_CLIENTS_LIST_ID ("Land and Level Up clients")
- * and BREVO_CUSTOMERS_LIST_ID ("Customers: digital products")
+ * and BREVO_CUSTOMERS_LIST_ID ("Customers: digital products"), BREVO_SKILLS_LIST_ID ("Lead magnet: Claude skills")
+ * and BREVO_SKILLS_NURTURE_LIST_ID ("Nurture: Claude skills (opted in)")
  * (the applicants list). Also set BOOK_CALL_NOTIFY_EMAIL if you want notifications elsewhere.
  */
 const KEY = process.env.BREVO_API_KEY;
@@ -80,7 +81,7 @@ for (const [name, type] of attrs) {
 
 const existing = await (await api('/contacts/lists?limit=50')).json();
 const folderId = existing.lists?.[0]?.folderId ?? 1;
-for (const name of ['Nurture: Land and Level Up (opted in)', 'Call booked', 'Book-a-call applicants', 'Land and Level Up clients', 'Customers: digital products']) {
+for (const name of ['Nurture: Land and Level Up (opted in)', 'Call booked', 'Book-a-call applicants', 'Land and Level Up clients', 'Customers: digital products', 'Lead magnet: Claude skills', 'Nurture: Claude skills (opted in)']) {
   const found = existing.lists?.find((l) => l.name === name);
   if (found) { console.log(`list "${name}": already exists, id ${found.id}`); continue; }
   const r = await api('/contacts/lists', { method: 'POST', body: JSON.stringify({ name, folderId }) });

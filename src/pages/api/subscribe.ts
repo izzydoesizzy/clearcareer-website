@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { buildBoldConversion, SITE_URL, DISCOVERY_CALL_URL } from '../../lib/email/index.js';
 import type { EmailData } from '../../lib/email/types.js';
-import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, ADVENT_CONSENT_TEXT, CONSENT_VERSION } from '../../lib/consent.js';
+import { CONSENT_TEXT, NEWSLETTER_CONSENT_TEXT, ADVENT_CONSENT_TEXT, SKILLS_CONSENT_TEXT, CONSENT_VERSION } from '../../lib/consent.js';
+import { ALL_SKILL_PAGES, getSkillBySource } from '../../data/skills.js';
 import { LLU_PITCH } from '../../data/llu-pitch.js';
 
 export const prerender = false;
@@ -11,6 +12,12 @@ const BREVO_API_KEY = import.meta.env.BREVO_API_KEY;
 const NURTURE_LIST_ID = Number(import.meta.env.BREVO_NURTURE_LIST_ID) || 0;
 // Brevo list the 24 daily advent emails are sent to ("Advent Calendar 2026"). Only people who ticked the box.
 const ADVENT_LIST_ID = Number(import.meta.env.BREVO_ADVENT_LIST_ID) || 0;
+// Free Claude skill downloads (/skills). Everyone who downloads goes on the skills list
+// (falls back to the general lead magnet list 3 until a dedicated list exists).
+const SKILLS_LIST_ID = Number(import.meta.env.BREVO_SKILLS_LIST_ID) || 3;
+// People who tick the box on a skill page go here. This list should start the skills welcome
+// automation in Brevo. Falls back to the main nurture list until it exists.
+const SKILLS_NURTURE_LIST_ID = Number(import.meta.env.BREVO_SKILLS_NURTURE_LIST_ID) || NURTURE_LIST_ID;
 
 const LIST_IDS: Record<string, number> = {
   'make-it-count': 3,
@@ -116,6 +123,10 @@ const LEAD_MAGNETS: Record<string, {
   ctaGroup: string;
   /** Button label in the delivery email. Defaults to "Read the Full Playbook". */
   ctaText?: string;
+  /** Label for the second button (pdfUrl). Defaults to "Download PDF Version". */
+  downloadText?: string;
+  /** Replaces the upsell group's quick tip in the delivery email. */
+  quickTip?: { label: string; text: string };
   pdfUrl?: string;
   sheetUrl?: string;
   imageUrl?: string;
@@ -227,6 +238,27 @@ const LEAD_MAGNETS: Record<string, {
   },
 };
 
+// Free Claude skills: one delivery email per skill page. The main button downloads the zip,
+// the second button opens the page with the setup steps.
+for (const skill of ALL_SKILL_PAGES) {
+  const pageUrl = skill.slug === 'team' ? `${SITE_URL}/skills` : `${SITE_URL}/skills/${skill.slug}`;
+  LEAD_MAGNETS[skill.source] = {
+    subject: skill.slug === 'team' ? 'Here are your 4 free job search skills' : `Here's your free ${skill.name.toLowerCase()} skill`,
+    playbook: skill.slug === 'team' ? 'My AI job search team: 4 Claude skills' : `The ${skill.name} (a free Claude skill)`,
+    webUrl: `${SITE_URL}${skill.files[0].file}`,
+    ctaText: skill.slug === 'team' ? 'Download all 4 skills' : 'Download the skill',
+    pdfUrl: pageUrl,
+    downloadText: 'See the 2-minute setup steps',
+    quickTip: {
+      label: 'How to set it up',
+      text: skill.slug === 'team'
+        ? "Unzip the download to get 4 skill files, but don't unzip those. In Claude, open Settings, find Skills and choose Upload skill. Upload all 4, then use them in this order: role targeting coach, story bank coach, resume builder, fact checker."
+        : `Don't unzip it. In Claude, open Settings, find Skills and choose Upload skill. Pick the zip.${skill.firstPrompt ? ` Then open a new chat and say: "${skill.firstPrompt}"` : ''}`,
+    },
+    ctaGroup: 'strategy',
+  };
+}
+
 // ── Email Sending ──────────────────────────────────────────────────────────
 
 function buildEmailData(magnet: typeof LEAD_MAGNETS[string], index: number, consent: boolean): EmailData {
@@ -241,14 +273,14 @@ function buildEmailData(magnet: typeof LEAD_MAGNETS[string], index: number, cons
       url: magnet.webUrl,
     },
     downloadCta: magnet.pdfUrl
-      ? { text: 'Download PDF Version', url: magnet.pdfUrl, variant: 'pdf' as const }
+      ? { text: magnet.downloadText ?? 'Download PDF Version', url: magnet.pdfUrl, variant: 'pdf' as const }
       : magnet.sheetUrl
         ? { text: 'Copy Spreadsheet to Google Drive', url: magnet.sheetUrl, variant: 'sheet' as const }
         : undefined,
     image: magnet.imageUrl
       ? { url: magnet.imageUrl, alt: magnet.playbook }
       : undefined,
-    quickTip: {
+    quickTip: magnet.quickTip ?? {
       label: 'Quick tip',
       text: upsell.quickWinTip,
     },
@@ -320,7 +352,8 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    const listId = LIST_IDS[source] || LIST_IDS['newsletter'];
+    const isSkill = !!getSkillBySource(source);
+    const listId = isSkill ? SKILLS_LIST_ID : (LIST_IDS[source] || LIST_IDS['newsletter']);
 
     if (!BREVO_API_KEY) {
       console.error('BREVO_API_KEY not set');
@@ -337,11 +370,12 @@ export const POST: APIRoute = async ({ request }) => {
       'Accept': 'application/json',
     };
     // Advent signups who opt in get the daily advent emails, not the launch sequence as well.
-    const optInListId = source === 'advent-2026' ? ADVENT_LIST_ID : NURTURE_LIST_ID;
+    const optInListId = source === 'advent-2026' ? ADVENT_LIST_ID : isSkill ? SKILLS_NURTURE_LIST_ID : NURTURE_LIST_ID;
     const listIds = consent && optInListId ? [listId, optInListId] : [listId];
     const consentWording =
       source === 'newsletter' ? NEWSLETTER_CONSENT_TEXT
       : source === 'advent-2026' ? ADVENT_CONSENT_TEXT
+      : isSkill ? SKILLS_CONSENT_TEXT
       : CONSENT_TEXT;
     const attributes: Record<string, string | boolean> = {
       SOURCE: source || 'website',
